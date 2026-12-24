@@ -61,7 +61,7 @@ void datalimit(int mode) {
 
 void sk2(void) {
 	if (randnum(100) < spsc) {
-		printf("\a‘å’n‚Ì‹©‚Ñ‚ª“G‚ğØ‚è—ô‚­B\n");
+		printf("\aå¤§åœ°ã®å«ã³ãŒæ•µã‚’åˆ‡ã‚Šè£‚ãã€‚\n");
 		ene.SetDmg((pla.GetAT() + ene.GetAT()) * (int)((ac + 1) * 0.05), D_PLUS);
 		ene.SetAvoid(1, D_PLUS);
 		ene.SetDmgResistance(5, D_MINUS);
@@ -70,14 +70,14 @@ void sk2(void) {
 	}
 	else {
 		spsc += MAZOKU_SKILL;
-		printf("ƒXƒLƒ‹–½’†‚ÌŠm—¦:%d%%\n", spsc - MAZOKU_SKILL);
+		printf("ã‚¹ã‚­ãƒ«å‘½ä¸­ã®ç¢ºç‡:%d%%\n", spsc - MAZOKU_SKILL);
 	}
 }
 
 void liker(void) {
 }
 
-int dmgd(int hmax, int hp, int AT) {//ƒ_ƒ[ƒW¸“x‰‰Z
+int dmgd(int hmax, int hp, int AT) {//ãƒ€ãƒ¡ãƒ¼ã‚¸ç²¾åº¦æ¼”ç®—
 	float per;
 	per = (float)AT - (float)hp / hmax * AT;
 	return AT - randnum((int)per);
@@ -156,7 +156,7 @@ void dataSave(){
 	}
 	fcclear;
 	if (errorcheck > 0) {
-		printf("ƒGƒ‰[‚ª”­¶‚µ‚½‚½‚ßƒf[ƒ^‚ğƒŠƒZƒbƒg‚µ‚Ü‚·\n");
+		printf("ã‚¨ãƒ©ãƒ¼ãŒç™ºç”Ÿã—ãŸãŸã‚ãƒ‡ãƒ¼ã‚¿ã‚’ãƒªã‚»ãƒƒãƒˆã—ã¾ã™\n");
 		remove("LV.tb");
 		remove("LV2.tb");
 		startWait();
@@ -168,7 +168,7 @@ void startWait(void)
 {
 	int swc;
 	while (1) {
-		printf("1‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢:");
+		printf("1ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„:");
 		connum(&swc);
 		if (swc == 1) {
 			break;
@@ -179,7 +179,7 @@ void startWait(void)
 char menu(void)
 {
 	int yncnt;
-	printf("1:‘Îí\n2:ƒVƒ‡ƒbƒv\n3:ƒf[ƒ^\n4:ƒRƒ}ƒ“ƒh(ã‹‰ÒŒü‚¯)\n");
+	printf("1:å¯¾æˆ¦\n2:ã‚·ãƒ§ãƒƒãƒ—\n3:ãƒ‡ãƒ¼ã‚¿\n4:ã‚³ãƒãƒ³ãƒ‰(ä¸Šç´šè€…å‘ã‘)\n");
 	connum(&yncnt);
 	return yncnt;
 }
@@ -190,7 +190,7 @@ void data_check(void)
 	char moto[] = { "TheBattle" };
 	int len = 0;
 	int a;
-	printf("ƒZ[ƒuƒf[ƒ^‚Ìƒ`ƒFƒbƒN‚ğ‚µ‚Ü‚·B\n");
+	printf("ã‚»ãƒ¼ãƒ–ãƒ‡ãƒ¼ã‚¿ã®ãƒã‚§ãƒƒã‚¯ã‚’ã—ã¾ã™ã€‚\n");
 	timer(300);
 	if (fopen_s(&LV, "LV.tb", "a") != 0) {
 		outFileError();
@@ -200,13 +200,13 @@ void data_check(void)
 		fgets(data, 10, LV);
 		fclose(LV);
 		if (!strcmp(data, moto)) {
-			printf("ƒZ[ƒuƒf[ƒ^‚ªŒ©‚Â‚©‚è‚Ü‚µ‚½B\n");
+			printf("ã‚»ãƒ¼ãƒ–ãƒ‡ãƒ¼ã‚¿ãŒè¦‹ã¤ã‹ã‚Šã¾ã—ãŸã€‚\n");
 		}
 		else {
-			printf("\aƒZ[ƒuƒf[ƒ^‚ª–³‚¢‰Â”\«‚ª‚ ‚è‚Ü‚·B\nƒZ[ƒuƒf[ƒ^‚ğ‰Šú‰»‚µ‚Ü‚·B");
+			printf("\aã‚»ãƒ¼ãƒ–ãƒ‡ãƒ¼ã‚¿ãŒç„¡ã„å¯èƒ½æ€§ãŒã‚ã‚Šã¾ã™ã€‚\nã‚»ãƒ¼ãƒ–ãƒ‡ãƒ¼ã‚¿ã‚’åˆæœŸåŒ–ã—ã¾ã™ã€‚");
 			initFlg = true;
 			do {
-				printf("ƒLƒƒƒ‰ƒNƒ^[‚Ì–¼‘O‚Í‰½‚Å‚·‚©H 6•¶šˆÈ“à‚Å“ü—Í‚µ‚Ä‚­‚¾‚³‚¢B(‘SŠp3•¶š)\n");
+				printf("ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®åå‰ã¯ä½•ã§ã™ã‹ï¼Ÿ 6æ–‡å­—ä»¥å†…ã§å…¥åŠ›ã—ã¦ãã ã•ã„ã€‚(å…¨è§’3æ–‡å­—)\n");
 				gets_s(name, sizeof(name));
 				len = (int)strlen(name);
 			} while (len > 6);
@@ -248,7 +248,7 @@ void calRankBonus(void) {
 		}
 	}
 	fcyellow;
-	printf("ƒ‰ƒ“ƒNƒ{[ƒiƒX *%.1lf", rankn[n]);
+	printf("ãƒ©ãƒ³ã‚¯ãƒœãƒ¼ãƒŠã‚¹ *%.1lf", rankn[n]);
 	totalpo = (unsigned int)(totalpo * rankn[n]);
 	if (oldPoint <= totalpo)printf(" (+%d)\n", totalpo - oldPoint);
 	else printf(" (%d)\n", totalpo - oldPoint);
@@ -361,9 +361,9 @@ void SetColor(void) {
 void Perform(int tag) {
 	struct Cat {
 		char String[CNUM][5] = {
-			"", "–½’†", "‰ñ”ğ", "”½Ë", "‹}Š", "‘Ï‹v", "‘Ï‹v", "Ÿ—˜", "", "‹tã", "”­“®",
-			"Õ’f", "x”z", "M—Š", "I—¹", "‚‘¬", "Œy", "d", "”j‰ó", "–WŠQ", "•ß‘¨", "–³Œø",
-			"’ÇŒ‚", "‰ñ•œ", "•sƒ"
+			"", "å‘½ä¸­", "å›é¿", "åå°„", "æ€¥æ‰€", "è€ä¹…", "è€ä¹…", "å‹åˆ©", "", "é€†ä¸Š", "ç™ºå‹•",
+			"é®æ–­", "æ”¯é…", "ä¿¡é ¼", "çµ‚äº†", "é«˜é€Ÿ", "è»½å‚·", "é‡å‚·", "ç ´å£Š", "å¦¨å®³", "æ•æ‰", "ç„¡åŠ¹",
+			"è¿½æ’ƒ", "å›å¾©", "ä¸ç´”"
 		};
 		int Point[CNUM] = {
 			0, 4, 3, 5, 6, 2, 2, 20, 0, -30, 5,
@@ -440,11 +440,11 @@ void c23ptc(void) {
 		c23pt = 5;
 	}
 	if ((pla.GetSkill(false) == 3) && (c23pt > 0)) {
-		printf("ƒXƒLƒ‹‚É‚æ‚èƒV[ƒ‹ƒh‚ª");
+		printf("ã‚¹ã‚­ãƒ«ã«ã‚ˆã‚Šã‚·ãƒ¼ãƒ«ãƒ‰ãŒ");
 		fccyan;
 		printf("%d", 1 + (1 * data1[Mskc]));
 		SetColor();
-		printf("‘‰Á‚µ‚½!!\n");
+		printf("å¢—åŠ ã—ãŸ!!\n");
 		pla.SetShieldNum(1 + (1 * data1[Mskc]), D_PLUS);
 		if (++data1[Mskc] > ac + 1) {
 			data1[Mskc] = ac + 1;
@@ -463,14 +463,14 @@ void decc23(void) {
 void painin(void) {
 	if (ene.GetSkill(false) == 10) {
 		slowpain = 2;
-		printf("‹ê‚µ‚İ‚Ìô‚¢‚ğ‚©‚¯‚ç‚ê‚½!!‰ñ”ğs“®‚Å‰ğœ‚µ‚æ‚¤!!\n");
+		printf("è‹¦ã—ã¿ã®å‘ªã„ã‚’ã‹ã‘ã‚‰ã‚ŒãŸ!!å›é¿è¡Œå‹•ã§è§£é™¤ã—ã‚ˆã†!!\n");
 	}
 }
 
 void espain(void) {
 	if (slowpain > 0) {
 		slowpain = 0;
-		printf("‹ê‚µ‚İ‚Ìô‚¢‚ğ‰ğœ‚µ‚½!!\n");
+		printf("è‹¦ã—ã¿ã®å‘ªã„ã‚’è§£é™¤ã—ãŸ!!\n");
 	}
 }
 

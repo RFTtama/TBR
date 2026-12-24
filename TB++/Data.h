@@ -556,7 +556,7 @@ class Data
 		void AdjestStrong(void) {
 			bool nsklflg[3] = { false, false, false };
 			const float strength = CompStrength();
-			const char cname[2][11] = { "ƒvƒŒƒCƒ„[", "“G" };
+			const char cname[2][11] = { "ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼", "æ•µ" };
 			if (strength <= -7) {
 				SetRevenge(true);
 				SetDmgBoost(true);
@@ -585,18 +585,18 @@ class Data
 			}
 			if (nsklflg[0] || nsklflg[1] || nsklflg[2]) {
 				fcyellow;
-				printf("\n“ïˆÕ“x’²®");
+				printf("\né›£æ˜“åº¦èª¿æ•´");
 				fcwhite;
 				printf("\n%s\n", cname[this->GetIdentify()]);
 				fcyellow;
 				if (nsklflg[0]) {
-					printf("ƒ_ƒ[ƒWƒu[ƒXƒg[¢]—LŒø\n");
+					printf("ãƒ€ãƒ¡ãƒ¼ã‚¸ãƒ–ãƒ¼ã‚¹ãƒˆ[â–³]æœ‰åŠ¹\n");
 				}
 				if (nsklflg[1]) {
-					printf("ƒV[ƒ‹ƒhƒu[ƒXƒg[ ]—LŒø\n");
+					printf("ã‚·ãƒ¼ãƒ«ãƒ‰ãƒ–ãƒ¼ã‚¹ãƒˆ[â–¡]æœ‰åŠ¹\n");
 				}
 				if (nsklflg[2]) {
-					printf("ƒŠƒxƒ“ƒWƒu[ƒXƒg[¤]—LŒø\n");
+					printf("ãƒªãƒ™ãƒ³ã‚¸ãƒ–ãƒ¼ã‚¹ãƒˆ[â–½]æœ‰åŠ¹\n");
 				}
 				printf("\n");
 				fcclear;

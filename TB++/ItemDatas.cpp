@@ -5,6 +5,6 @@
 ItemClass* ItemPtr = new ItemClass[ITEMNUM];
 
 void InitItems(void) {
-	strcpy_s((ItemPtr + 0)->name, "��Ȑ�");
-	strcpy_s((ItemPtr + 0)->description, "��ȗ͂��󂯂Đk���Ă���B ���؂������ɂ͎育��Ȍ`�B");
+	strcpy_s((ItemPtr + 0)->name, "奇妙な石");
+	strcpy_s((ItemPtr + 0)->description, "奇妙な力を受けて震えている。 水切りをするには手ごろな形。");
 }
