@@ -361,3 +361,8 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Game data / logs
+*.tb
+TB++/ErrorLog.txt
+TB++/Battle.txt
