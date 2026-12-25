@@ -36,7 +36,7 @@ void APSN_Init(APSN* self) {
 		self->streak = 0;
 		self->maxRate = 0;
 		self->AIdecide = NULL;
-		self->maxDecideSerched = false;
+		self->maxDecideSearched = false;
 		self->maxDecideValue = -1;
 		self->maxDecideIden = -1;
 }
@@ -135,16 +135,16 @@ void APSN_MinusStreak(APSN* self) {
 		self->streak--;
 }
 
-void APSN_SerchMaxDecide(APSN* self) {
+void APSN_SearchMaxDecide(APSN* self) {
 
-		if (!self->maxDecideSerched) {
+		if (!self->maxDecideSearched) {
 			for (int i = DECIDE_NUM - 1; i >= 0; i--) {
 				if (APSN_GetAIdecide(self, i) > self->maxDecideValue && APSN_GetAIdecide(self, i) > 0) {
 					self->maxDecideIden = i;
 					self->maxDecideValue = APSN_GetAIdecide(self, i);
 				}
 			}
-			self->maxDecideSerched = true;
+			self->maxDecideSearched = true;
 		}
 }
 
@@ -554,19 +554,19 @@ void APSN_AddAIdecideData(APSN* self) {
 
 int APSN_GetMaxAIdecideRate(APSN* self) {
 
-		APSN_SerchMaxDecide(self);
+		APSN_SearchMaxDecide(self);
 		return (1000 + self->maxDecideIden * 100);
 }
 
 int APSN_GetMaxAIdecideRateValue(APSN* self) {
 
-		APSN_SerchMaxDecide(self);
+		APSN_SearchMaxDecide(self);
 		return self->maxDecideValue;
 }
 
 int APSN_GetMaxAIdecide(APSN* self) {
 
-		APSN_SerchMaxDecide(self);
+		APSN_SearchMaxDecide(self);
 		return self->maxDecideIden;
 }
 

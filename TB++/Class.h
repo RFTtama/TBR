@@ -46,7 +46,7 @@ void SGManage_MinuMaxSG(SGManage* self, int tag);
 void SGManage_PlusMaxSG(SGManage* self, int tag);
 void SGManage_PlusNowSG(SGManage* self, short int value, int tag);
 short int SGManage_GetNowSg(SGManage* self, int tag);
-double SGManage_GerPer(SGManage* self, int tag);
+double SGManage_GetPer(SGManage* self, int tag);
 bool SGManage_GetSf(SGManage* self, int tag);
 void SGManage_ClearSF(SGManage* self, int tag);
 extern SGManage SGM;

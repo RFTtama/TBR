@@ -4,7 +4,7 @@ enum {
 	UN_COMMON = 24,
 	REA = 12,
 	SUPER_REA = 8,
-	EPIQ = 5,
+	EPIC = 5,
 	LEGENDARY = 1,
 };
 

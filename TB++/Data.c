@@ -602,7 +602,7 @@ void Data_SetSkillFlg(Data* self, bool flg) {
 			self->sklflg = flg;
 }
 
-void Data_AdjestStrong(Data* self) {
+void Data_AdjustStrong(Data* self) {
 
 			bool nsklflg[3] = { false, false, false };
 			const float strength = Data_CompStrength(self);
@@ -694,17 +694,17 @@ void Data_Shield(Data* self) {
 
 void Data_Atk(Data* self) {
 
-			Data_SetDmg(self->companion, Data_Dmgd(self, (int)(Data_CalcAT(self) * NOMAL_MAGN)), D_PLUS);
+			Data_SetDmg(self->companion, Data_Dmgd(self, (int)(Data_CalcAT(self) * NORMAL_MAGN)), D_PLUS);
 }
 
 void Data_SpAtk(Data* self) {
 
-			Data_SetDmg(self->companion, Data_Dmgd(self, (int)(Data_CalcAT(self) * SPECL_MAGN)), D_PLUS);
+			Data_SetDmg(self->companion, Data_Dmgd(self, (int)(Data_CalcAT(self) * SPECIAL_MAGN)), D_PLUS);
 }
 
 void Data_Ref(Data* self) {
 
-			Data_SetDmg(self->companion, Data_Dmgd(self->companion, (int)(Data_GetAT(self->companion) * SPECL_MAGN)), D_PLUS);
+			Data_SetDmg(self->companion, Data_Dmgd(self->companion, (int)(Data_GetAT(self->companion) * SPECIAL_MAGN)), D_PLUS);
 }
 
 void Data_Crit(Data* self) {

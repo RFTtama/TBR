@@ -1,6 +1,6 @@
 #pragma once
 /*AI Pattern Systems made by RFTtama*/
-/*RFTtama all rights recieved*/
+/*RFTtama all rights reserved*/
 
 /*define*/
 //#define CHECK_AI_RATE
@@ -46,7 +46,7 @@ typedef struct APSN {
 	int streak;
 	int maxRate;
 	int* AIdecide;
-	bool maxDecideSerched;
+	bool maxDecideSearched;
 	int maxDecideValue;
 	int maxDecideIden;
 	bool screw[4][4];
@@ -60,7 +60,7 @@ void APSN_ReadAIdataAt(APSN* self, int k1, int k2);
 void APSN_ResetStreak(APSN* self);
 void APSN_PlusStreak(APSN* self);
 void APSN_MinusStreak(APSN* self);
-void APSN_SerchMaxDecide(APSN* self);
+void APSN_SearchMaxDecide(APSN* self);
 void APSN_SetAIdata(APSN* self, short int ak1, short int ak2, unsigned long long data);
 void APSN_SetAk(APSN* self, short int* ak1p, short int* ak2p, short int* akp);
 short int APSN_AIpat(APSN* self);
