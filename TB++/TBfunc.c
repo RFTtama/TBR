@@ -114,66 +114,6 @@ void itemc(int iflg) {
 	}
 }
 
-void dataSave(){
-	int errorcheck = 0, a, b;
-	unsigned long long lockeddata = 0;
-	clock_t safetime, starttime;
-	total_b = DifferentManager_GetTotal_b(&DM);
-	if (tb_fopen(&LV, "LV.tb", "w") == 0) {
-		fprintf(LV, savet1, savepatt1);
-		APSN_CalAIrate(&APS);
-		for (a = 0; a < 4; a++) {
-			for (b = 0; b < 4; b++) {
-				fprintf(LV, "%lld ", APSN_AIout(&APS, a, b));
-			}
-		}
-		unsigned long long firstCont = APSN_GetFirstCont(&APS);
-		fprintf(LV, savet2, savepatt2);
-		tb_fclose(&LV);
-	}
-	else {
-		outFileError();
-	}
-	if (tb_fopen(&LV, "LV.tb", "r") == 0) {
-		fseek(LV, 18L, SEEK_SET);
-		starttime = clock();
-		safetime = starttime;
-		if (tb_fopen(&LV2, "LV2.tb", "w") == 0) {
-			fcred;
-			if (unlock_key == 0) {
-				tb_strcpy(erstr, sizeof(erstr), "Unknown cipher key");
-				errorOutput();
-				errorcheck++;
-			}
-			while (fscanf(LV, "%lld", &lockeddata) != EOF) {
-				fprintf(LV2, "%lld ", lockeddata ^ unlock_key);
-				safetime = clock();
-				if (safetime - starttime > 2000) {
-					tb_strcpy(erstr, sizeof(erstr), "Process timed out");
-					errorOutput();
-					errorcheck++;
-					break;
-				}
-			}
-			tb_fclose(&LV2);
-		}
-		else {
-			outFileError();
-		}
-		tb_fclose(&LV);
-	}
-	else {
-		outFileError();
-	}
-	fcclear;
-	if (errorcheck > 0) {
-		printf("エラーが発生したためデータをリセットします\n");
-		remove("LV.tb");
-		remove("LV2.tb");
-		startWait();
-		exit(1);
-	}
-}
 
 void startWait(void)
 {
@@ -195,154 +135,6 @@ char menu(void)
 	return yncnt;
 }
 
-void data_check(void)
-{
-	char data[10] = { 0 };
-	char moto[] = { "TheBattle" };
-	int len = 0;
-	int a;
-	printf("セーブデータのチェックをします。\n");
-	timer(300);
-	if (tb_fopen(&LV, "LV.tb", "a") != 0) {
-		outFileError();
-	}
-	tb_fclose(&LV);
-	if (tb_fopen(&LV, "LV.tb", "r") == 0) {
-		if (fgets(data, sizeof(data), LV) == NULL) {
-			data[0] = '\0';
-		}
-		tb_fclose(&LV);
-		if (!strcmp(data, moto)) {
-			printf("セーブデータが見つかりました。\n");
-		}
-		else {
-			printf("\aセーブデータが無い可能性があります。\nセーブデータを初期化します。");
-			initFlg = true;
-			do {
-				printf("キャラクターの名前は何ですか？ 6文字以内で入力してください。(全角3文字)\n");
-				tb_gets(name, sizeof(name));
-				len = (int)strlen(name);
-			} while (len > 6);
-			for (len = 0; len < 6; len++) {
-				if (name[len] == '\0') {
-					for (a = len; a < 6; a++) {
-						name[a] = ' ';
-					}
-					break;
-				}
-				name[6] = '\0';
-			}
-			unlock_key = randnum(keysize) + 1;
-			oldver = VERSION;
-			startWait();
-			dataSave();
-		}
-	}
-	else {
-		outFileError();
-	}
-}
-
-void calLV(int xp, int* lv) {
-	*lv = 1;
-	while ((xp >= *lv * Nxp)) {
-		xp -= *lv * Nxp;
-		*lv += 1;
-	}
-}
-
-void calRankBonus(void) {
-	double rankn[RANK_NUM] = { 0.6, 1.0, 1.4, 1.8, 2.2, 2.6, 3.0, 3.4 };
-	int oldPoint = totalpo;
-	int n = 0;
-	for (int i = 1000; i <= 3100; i += 300, n++) {
-		if (APSN_GetAIrate(&APS) < i) {
-			break;
-		}
-	}
-	fcyellow;
-	printf("ランクボーナス *%.1lf", rankn[n]);
-	totalpo = (unsigned int)(totalpo * rankn[n]);
-	if (oldPoint <= totalpo)printf(" (+%d)\n", totalpo - oldPoint);
-	else printf(" (%d)\n", totalpo - oldPoint);
-	fcclear;
-}
-
-int rank(void)
-{
-	int n = 0;
-	for (int i = 1000; i <= 3100; i += 300, n++) {
-		if (APSN_GetAIrate(&APS) < i) {
-			break;
-		}
-	}
-	switch (n) {
-	case 0:
-		break;
-
-	case 1:
-		fcgreen;
-		break;
-
-	case 2:
-		fcwhite;
-		break;
-
-	case 3:
-		fcyellow;
-		break;
-
-	case 4:
-		fcwhite;
-		break;
-
-	case 5:
-		fcblue;
-		break;
-
-	case 6:
-		fccyan;
-		break;
-
-	case 7:
-		fcgreen;
-		break;
-
-	default:
-		fcred;
-		break;
-	}
-	printf("%s\n", rankName[n]);
-	fcclear;
-	return n;
-}
-
-int getRankChange(void) {
-	int div, i;
-	div = APSN_GetAIrate(&APS) - 1000;
-	for (i = 0; i < div; i += 300);
-	i -= 300;
-	if ((div - i) <= -1 * (div - (i + 300))) {
-		return div - i;
-	}
-	else {
-		return div - (i + 300);
-	}
-}
-
-int getRankDiv(void) {
-	int div = 0, n = 0, rate;
-	rate = APSN_GetAIrate(&APS);
-	for (int i = 1000; i <= 2800; i += 300, n++) {
-		if (rate < i) {
-			break;
-		}
-	}
-	for (int rateSamp = 999 + (n - 1) * 300; rateSamp < rate; rateSamp += 100) {
-		div++;
-	}
-	return div;
-}
 
 void story(char st[256], int delay) {
 	int a = 0;
@@ -417,14 +209,6 @@ void Perform(int tag) {
 	}
 }
 
-void outFileError(void) {
-	int erNum = errno;
-	tb_strerror(erstr, sizeof(erstr), erNum);
-	printf("Error Num: %d\n", erNum);
-	errorOutput();
-	startWait();
-	exit(-1);
-}
 
 void nextStage(void) {
 	fpo = 0;
@@ -482,14 +266,4 @@ void espain(void) {
 		slowpain = 0;
 		printf("苦しみの呪いを解除した!!\n");
 	}
-}
-
-int getRank(int value) {
-	int n = 0;
-	for (int i = 1000; i <= 2800; i += 300, n++) {
-		if (value < i) {
-			break;
-		}
-	}
-	return n;
 }

@@ -19,6 +19,9 @@ add_executable(TB
     TB++/MT.c
     TB++/TBfunc.c
     TB++/platform.c
+    TB++/load.c
+    TB++/save.c
+    TB++/rank.c
 )
 
 if(MSVC)

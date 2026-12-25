@@ -153,6 +153,9 @@
     <ClCompile Include="MT.c" />
     <ClCompile Include="TBfunc.c" />
     <ClCompile Include="platform.c" />
+    <ClCompile Include="load.c" />
+    <ClCompile Include="save.c" />
+    <ClCompile Include="rank.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Config.h" />
