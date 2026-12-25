@@ -51,7 +51,9 @@ int main(void)
 	data_check();
 	if (tb_fopen(&LV, "LV.tb", "r") == 0) {
 		fseek(LV, 11L, SEEK_SET);
-		fgets(name, 7, LV);
+		if (fgets(name, 7, LV) == NULL) {
+			name[0] = '\0';
+		}
 		fscanf(LV, "%d%d%d%ld%lld%d%d%d%d",
 			&data1[MLV], &data1[Mxp], &stgProgress, &fpo, &item, &stage, &skill, &ac, &skpt);
 		Data_SetSkill(&pla, skill);

@@ -42,7 +42,11 @@ void tb_strcpy(char* dest, size_t dest_size, const char* src) {
 }
 
 char* tb_gets(char* buf, size_t buf_size) {
-	return gets_s(buf, buf_size);
+	char* result = gets_s(buf, buf_size);
+	if (result == NULL && buf_size > 0) {
+		buf[0] = '\0';
+	}
+	return result;
 }
 
 void tb_localtime(struct tm* out, const time_t* timep) {
@@ -90,6 +94,9 @@ void tb_strcpy(char* dest, size_t dest_size, const char* src) {
 
 char* tb_gets(char* buf, size_t buf_size) {
 	char* result = fgets(buf, (int)buf_size, stdin);
+	if (result == NULL && buf_size > 0) {
+		buf[0] = '\0';
+	}
 	if (result != NULL) {
 		buf[strcspn(buf, "\r\n")] = '\0';
 	}

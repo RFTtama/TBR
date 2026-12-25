@@ -25,19 +25,25 @@ void timer(int toTime)
 }
 
 void connum(int* adr_int32) {
-	int mem = 0;
-	char s[255];
-	fgets(s, 255, stdin);
-	mem = atoi(s);
-	*adr_int32 = mem;
+	char s[255] = { 0 };
+	if (fgets(s, sizeof(s), stdin) == NULL) {
+		/* EOF時は0を入れて戻る（未初期化・無限ループ防止） */
+		*adr_int32 = 0;
+		return;
+	}
+	*adr_int32 = atoi(s);
 }
 
 void connum_int16(short int* adr_int16) {
 	short int mem = 0;
-	char s[255];
+	char s[255] = { 0 };
 	while (mem < 48 || mem > 57) {
-		tb_gets(s, (unsigned)sizeof(s));
-		mem = s[0];
+		if (tb_gets(s, sizeof(s)) == NULL) {
+			/* EOF時は0を入れて戻る */
+			*adr_int16 = 0;
+			return;
+		}
+		mem = (unsigned char)s[0];
 	}
 	mem -= 48;
 	*adr_int16 = mem;

@@ -197,7 +197,7 @@ char menu(void)
 
 void data_check(void)
 {
-	char data[10];
+	char data[10] = { 0 };
 	char moto[] = { "TheBattle" };
 	int len = 0;
 	int a;
@@ -208,7 +208,9 @@ void data_check(void)
 	}
 	fclose(LV);
 	if (tb_fopen(&LV, "LV.tb", "r") == 0) {
-		fgets(data, 10, LV);
+		if (fgets(data, sizeof(data), LV) == NULL) {
+			data[0] = '\0';
+		}
 		fclose(LV);
 		if (!strcmp(data, moto)) {
 			printf("セーブデータが見つかりました。\n");
