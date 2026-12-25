@@ -25,3 +25,4 @@ void espain(void);
 int getRank(int);
 void calRankBonus(void);int dmgd(int hmax, int hp, int AT);
 void datalimit(int mode);
+void loadGameData(int* decideData);
