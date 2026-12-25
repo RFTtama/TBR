@@ -606,7 +606,7 @@ void Data_AdjestStrong(Data* self) {
 
 			bool nsklflg[3] = { false, false, false };
 			const float strength = Data_CompStrength(self);
-			const char cname[2][11] = { "プレイヤー", "敵" };
+			const char cname[2][16] = { "プレイヤー", "敵" };
 			if (strength <= -7) {
 				Data_SetRevenge(self, true);
 				Data_SetDmgBoost(self, true);

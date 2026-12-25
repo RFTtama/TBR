@@ -53,9 +53,12 @@ void EnemyManage_SetEI(EnemyManage* self, int Iden) {
 }
 
 void EnemyManage_GetEn(EnemyManage* self, int tag, char charbox[ENAMES]) {
-
 	int i;
-	for (i = 0; self->entityname[tag][self->EnemyIden][i] != '\0'; i++) {
+	if (tag < 0 || tag >= 3 || self->EnemyIden < 0 || self->EnemyIden >= 11) {
+		charbox[0] = '\0';
+		return;
+	}
+	for (i = 0; i < ENAMES - 1 && self->entityname[tag][self->EnemyIden][i] != '\0'; i++) {
 		charbox[i] = self->entityname[tag][self->EnemyIden][i];
 	}
 	charbox[i] = '\0';
