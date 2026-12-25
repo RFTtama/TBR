@@ -2,25 +2,42 @@
 
 char erstr[ER_STR_SIZE];
 
+static unsigned long (*randomSource)(void) = NULL;
+static long (*clockSource)(void) = NULL;
+
+void tb_set_random_source(unsigned long (*source)(void)) {
+	randomSource = source;
+}
+
+void tb_seed_random(unsigned int seed) {
+	init_genrand(seed);
+}
+
+void tb_set_clock_source(long (*source)(void)) {
+	clockSource = source;
+}
+
+long tb_now_ms(void) {
+	if (clockSource != NULL) {
+		return clockSource();
+	}
+	return (long)clock();
+}
+
 int randnum(int value)
 {
-	int randomVal;
 	if (value > 0) {
-		randomVal = genrand_int32() % value;
+		unsigned long raw = (randomSource != NULL) ? randomSource() : genrand_int32();
+		return (int)(raw % (unsigned long)value);
 	}
-	else {
-		randomVal = 0;
-	}
-	return randomVal;
+	return 0;
 }
 
 void timer(int toTime)
 {
-	clock_t start, clockt;
-	start = clock();
-	clockt = clock();      /* time = 1ms.....1s = 1000ms   */
-	while (clockt - start <= toTime) {
-		clockt = clock();
+	long start = tb_now_ms();
+	while (tb_now_ms() - start <= toTime) {
+		/* wait */
 	}
 }
 
@@ -55,9 +72,9 @@ void randchar(int c) {
 	time(&t);
 	c--;
 	for (int i = 0; i <= c; i++) {
-		a = genrand_int32() % 0x06 + 2;
+		a = randnum(0x06) + 2;
 		a = a << 4;
-		b = genrand_int32() % 0x10;
+		b = randnum(0x10);
 		a = a + b;
 		switch (a % 3) {
 		case 0:

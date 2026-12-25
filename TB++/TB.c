@@ -37,7 +37,7 @@ int main(void)
 	init();
 	APSN_SetAIdecide(&APS, decideData);
 	APSN_InitAIdecide(&APS);
-	init_genrand((unsigned int)time(NULL));
+	tb_seed_random((unsigned int)time(NULL));
 	APSN_SetAk(&APS, &plaCommandBef, &eneCommandBef, &plaSelectedCommand);
 	loadGameData(decideData);
 	/*処理終了*/

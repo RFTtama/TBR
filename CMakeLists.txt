@@ -33,3 +33,22 @@ endif()
 if(NOT WIN32)
     target_link_libraries(TB PRIVATE m)
 endif()
+
+option(TB_BUILD_TESTS "Build tests" OFF)
+if(TB_BUILD_TESTS)
+    enable_testing()
+    add_executable(tb_tests
+        tests/test_main.c
+        TB++/Data.c TB++/Class.c TB++/TBAI.c TB++/Config.c TB++/shop.c
+        TB++/ItemClass.c TB++/ItemDatas.c TB++/TBglobal.c
+        TB++/GeneralFunctions.c TB++/Text.c TB++/MT.c TB++/TBfunc.c
+        TB++/platform.c TB++/load.c TB++/save.c TB++/rank.c TB++/gamedata.c
+    )
+    if(MSVC)
+        target_compile_options(tb_tests PRIVATE /utf-8)
+    endif()
+    if(NOT WIN32)
+        target_link_libraries(tb_tests PRIVATE m)
+    endif()
+    add_test(NAME tb_tests COMMAND tb_tests)
+endif()
