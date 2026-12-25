@@ -1,11 +1,13 @@
 #pragma once
-#define G1 700
-#define G2 90
-#define G3 250
-#define MAX_TURN 80
-#define All 0
-#define Pla 1
-#define Ene 2
+enum {
+	G1 = 700,
+	G2 = 90,
+	G3 = 250,
+	MAX_TURN = 80,
+	All = 0,
+	Pla = 1,
+	Ene = 2,
+};
 
 typedef struct TurnMan {
 	int turn;

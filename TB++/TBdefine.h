@@ -1,4 +1,5 @@
 #pragma once
+#include "platform.h"
 /*Macros*/
 #define savepatt1 name, data1[MLV], data1[Mxp], stgProgress, fpo, item, stage, Data_GetSkill(&pla, true), ac, skpt
 #define savepatt2 APSN_GetAIrate(&APS), dislike, total_b, wlpattern[0], wlpattern[1] \
@@ -14,47 +15,51 @@
 #define sk1cp if(Data_GetSkill(&pla, false) == 1 && spsk1 > 0)data1[Mskc]++;
 /**************/
 /*defines*/
-#define VERSION 130
-#define CNUM 25
-#define RANK_NUM 8
-#define cMaxn 0
-#define cnown 1
-#define ENAMES 25
-#define READ 0
-#define WRITE 1
-#define LOSE 1
-#define WIN 2
-#define DRAW 3
-#define MLV 0
-#define Mxp 1
-#define Mreborn 2
-#define Mmode 3
-#define Mskc 4
-#define Mill 5
-#define Etier 0
-#define Ecnt 1
-#define Ecnt2 2
-#define TOTAL_SKL 3
-#define ARGE 40
-#define MAZOKU_SKILL 20
-#define keysize 0x7ffffffe
-#define Nxp 700
-#define ITEMNUM 18
-#define MAX_SKPT 8000
-#define TO_INT 0.99999999
-#define E_SKILL_NUM 12 //none +
+enum {
+	VERSION = 130,
+	CNUM = 25,
+	RANK_NUM = 8,
+	cMaxn = 0,
+	cnown = 1,
+	ENAMES = 25,
+	READ = 0,
+	WRITE = 1,
+	LOSE = 1,
+	WIN = 2,
+	DRAW = 3,
+	MLV = 0,
+	Mxp = 1,
+	Mreborn = 2,
+	Mmode = 3,
+	Mskc = 4,
+	Mill = 5,
+	Etier = 0,
+	Ecnt = 1,
+	Ecnt2 = 2,
+	TOTAL_SKL = 3,
+	ARGE = 40,
+	MAZOKU_SKILL = 20,
+	keysize = 0x7ffffffe,
+	Nxp = 700,
+	ITEMNUM = 18,
+	MAX_SKPT = 8000,
+};
+static const double TO_INT = 0.99999999;
+enum {
+	E_SKILL_NUM = 12,
+};
 #define savet1 "TheBattle  %s %d %d %d %ld %lld %d %d %d %d "
 #define savet2 "%d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %lld %lld %d %d %d %d %d %d %d %d %d %d\
  %d %d %d %d %d %d %d %d %d %d %d %d %d %d"
-#define fcblack tb_set_color(TB_COLOR_BLACK);
-#define fcred tb_set_color(TB_COLOR_RED);
-#define fcgreen tb_set_color(TB_COLOR_GREEN);
-#define fcyellow tb_set_color(TB_COLOR_YELLOW);
-#define fcblue tb_set_color(TB_COLOR_BLUE);
-#define fcmagenta tb_set_color(TB_COLOR_MAGENTA);
-#define fccyan tb_set_color(TB_COLOR_CYAN);
-#define fcwhite tb_set_color(TB_COLOR_WHITE);
-#define fcclear tb_set_color(TB_COLOR_CLEAR);
+static inline void fcblack(void) { tb_set_color(TB_COLOR_BLACK); }
+static inline void fcred(void) { tb_set_color(TB_COLOR_RED); }
+static inline void fcgreen(void) { tb_set_color(TB_COLOR_GREEN); }
+static inline void fcyellow(void) { tb_set_color(TB_COLOR_YELLOW); }
+static inline void fcblue(void) { tb_set_color(TB_COLOR_BLUE); }
+static inline void fcmagenta(void) { tb_set_color(TB_COLOR_MAGENTA); }
+static inline void fccyan(void) { tb_set_color(TB_COLOR_CYAN); }
+static inline void fcwhite(void) { tb_set_color(TB_COLOR_WHITE); }
+static inline void fcclear(void) { tb_set_color(TB_COLOR_CLEAR); }
 
 //modes
 //#define RELEASE

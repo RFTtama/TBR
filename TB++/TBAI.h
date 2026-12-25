@@ -6,18 +6,24 @@
 //#define CHECK_AI_RATE
 #define OUT_AI_RATE
 
-#define PLUS 0
-#define MINU 1
-#define PRECISION 1000//To increase this value increases precision
-#define AI_THINK 31//Ability of think. Increase this value makes AI weaker //dont change this value
-#define AI_WIN_POINT 75.0//point
-#define AI_LOST_POINT 60.0
-#define AI_RATE_MAX 3000
-#define AI_RATE_MIN 700
-#define RESULT_RATIO 0.10
-#define AIADJ_MIN 0.00
-#define STREAK_POINTS 5
-#define DECIDE_NUM 21
+enum {
+	PLUS = 0,
+	MINU = 1,
+	PRECISION = 1000,
+	AI_THINK = 31,
+};
+static const double AI_WIN_POINT = 75.0;
+static const double AI_LOST_POINT = 60.0;
+enum {
+	AI_RATE_MAX = 3000,
+	AI_RATE_MIN = 700,
+};
+static const double RESULT_RATIO = 0.10;
+static const double AIADJ_MIN = 0.00;
+enum {
+	STREAK_POINTS = 5,
+	DECIDE_NUM = 21,
+};
 /********/
 
 /* AI pattern systems new*/

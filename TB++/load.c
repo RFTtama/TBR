@@ -56,13 +56,13 @@ void loadGameData(int* decideData) {
 		exit(1);
 	}
 	else if (VERSION < oldver) {
-		fcred;
+		fcred();
 		printf("\a\nセーブデータとゲームデータのバージョンが違います\n");
 		printf("互換性が確認できないためゲームの起動を中止します\n");
 		tb_strcpy(erstr, sizeof(erstr), "Unavailable game version");
 		errorOutput();
 		startWait();
-		fcclear;
+		fcclear();
 		exit(1);
 	}
 	if (tb_fopen(&LV, "LV.tb", "r") == 0) {

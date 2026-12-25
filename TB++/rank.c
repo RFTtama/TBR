@@ -23,12 +23,12 @@ void calRankBonus(void) {
 			break;
 		}
 	}
-	fcyellow;
+	fcyellow();
 	printf("ランクボーナス *%.1lf", rankn[n]);
 	totalpo = (unsigned int)(totalpo * rankn[n]);
 	if (oldPoint <= totalpo)printf(" (+%d)\n", totalpo - oldPoint);
 	else printf(" (%d)\n", totalpo - oldPoint);
-	fcclear;
+	fcclear();
 }
 
 
@@ -46,39 +46,39 @@ int rank(void)
 		break;
 
 	case 1:
-		fcgreen;
+		fcgreen();
 		break;
 
 	case 2:
-		fcwhite;
+		fcwhite();
 		break;
 
 	case 3:
-		fcyellow;
+		fcyellow();
 		break;
 
 	case 4:
-		fcwhite;
+		fcwhite();
 		break;
 
 	case 5:
-		fcblue;
+		fcblue();
 		break;
 
 	case 6:
-		fccyan;
+		fccyan();
 		break;
 
 	case 7:
-		fcgreen;
+		fcgreen();
 		break;
 
 	default:
-		fcred;
+		fcred();
 		break;
 	}
 	printf("%s\n", rankName[n]);
-	fcclear;
+	fcclear();
 	return n;
 }
 

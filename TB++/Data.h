@@ -3,18 +3,22 @@
 #pragma once
 #ifndef DATA_DEFINED
 #define DATA_DEFINED
-#define PLUSNUM 5
-#define BOOSTNUM 2
-#define MAX_BOOST 10
-#define D_EQUAL 0
-#define D_PLUS 1
-#define D_MINUS 2
-#define MAXDMG 200
-#define NOMAL_MAGN 1.0
-#define SPECL_MAGN 1.25
-#define RESULT_FREE 5
-#define RESULT_FREE2 10
-#define DMG_RESISTANCE 50.0
+enum {
+	PLUSNUM = 5,
+	BOOSTNUM = 2,
+	MAX_BOOST = 10,
+	D_EQUAL = 0,
+	D_PLUS = 1,
+	D_MINUS = 2,
+	MAXDMG = 200,
+};
+static const double NOMAL_MAGN = 1.0;
+static const double SPECL_MAGN = 1.25;
+enum {
+	RESULT_FREE = 5,
+	RESULT_FREE2 = 10,
+};
+static const double DMG_RESISTANCE = 50.0;
 #endif
 
 typedef struct Skills {
