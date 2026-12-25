@@ -85,6 +85,7 @@ void errorOutput(void) {
 	}
 	else {
 		fprintf(log, "Error: %s\n\n", erstr);
+		tb_fclose(&log);
 	}
 	startWait();
 }

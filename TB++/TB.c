@@ -72,7 +72,7 @@ int main(void)
 		for (a = 0; a < 20; a++) {
 			fscanf(LV, "%d", &decideData[a]);
 		}
-		fclose(LV);
+		tb_fclose(&LV);
 	}
 	else {
 		outFileError();
@@ -133,12 +133,12 @@ int main(void)
 				}
 			}
 			if (dataerrorcheck > 0)printf("エラー数:%d\n\n", dataerrorcheck);
-			fclose(LV2);
+			tb_fclose(&LV2);
 		}
 		else {
 			outFileError();
 		}
-		fclose(LV);
+		tb_fclose(&LV);
 	}
 	else {
 		outFileError();
@@ -150,8 +150,8 @@ int main(void)
 		startWait();
 		exit(1);
 	}
-	fclose(LV2);
-	fclose(LV);
+	tb_fclose(&LV2);
+	tb_fclose(&LV);
 	/*処理終了*/
 	if (DifferentManager_GetTotal_b(&DM) % 5 == 0 && DifferentManager_GetTotal_b(&DM) > 0) {
 		if (--dislike < 0) {
@@ -296,7 +296,7 @@ int main(void)
 				fseek(LV, 17L, SEEK_SET);
 				fscanf(LV, "%d%d%d%d%lld%d%d%d%d",
 					&data1[MLV], &data1[Mxp], &stgProgress, &fpo, &item, &stage, &skill, &ac, &skpt);
-				fclose(LV);
+				tb_fclose(&LV);
 			}
 			else {
 				outFileError();

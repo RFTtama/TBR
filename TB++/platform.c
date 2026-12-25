@@ -2,6 +2,13 @@
 #include <string.h>
 #include <errno.h>
 
+void tb_fclose(FILE** file) {
+	if (file != NULL && *file != NULL) {
+		fclose(*file);
+		*file = NULL;
+	}
+}
+
 #ifdef _WIN32
 #include <windows.h>
 
