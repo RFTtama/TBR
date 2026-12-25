@@ -25,7 +25,7 @@ void tb_config_drawLine(tb_config* self) {
 
 void tb_config_TB_cmd_mode(tb_config* self) {
 
-		char str[256];
+		char str[256] = { 0 };
 		int mode = -1;
 		clock_t tmr;
 		tb_config_drawLine(self);
@@ -109,7 +109,7 @@ void tb_config_TB_cmd_mode(tb_config* self) {
 				break;
 
 			case 7:
-				char key[256];
+				char key[256] = { 0 };
 				int ikey;
 				if (self->unlocked == false) {
 					printf("Enter your unlock key->");
