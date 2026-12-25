@@ -1,5 +1,5 @@
 #pragma once
-#include<windows.h>
+#include"platform.h"
 #include<errno.h>
 #include<stdio.h>
 #include<time.h>

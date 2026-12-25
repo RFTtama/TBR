@@ -152,6 +152,7 @@
     <ClCompile Include="Text.c" />
     <ClCompile Include="MT.c" />
     <ClCompile Include="TBfunc.c" />
+    <ClCompile Include="platform.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Config.h" />

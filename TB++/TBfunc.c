@@ -96,7 +96,7 @@ int dmgd(int hmax, int hp, int AT) {//ダメージ精度演算
 
 void itemc(int iflg) {
 	int cnt = 0;
-	__int64 itemcnt = item;
+	long long itemcnt = item;
 	if (iflg == 0) {
 		for (cnt = 0; cnt < 18; cnt++) {
 			itemn[cnt] = itemcnt & 0x7;
@@ -116,40 +116,40 @@ void itemc(int iflg) {
 
 void dataSave(){
 	int errorcheck = 0, a, b;
-	unsigned _int64 lockeddata = 0;
+	unsigned long long lockeddata = 0;
 	clock_t safetime, starttime;
 	total_b = DifferentManager_GetTotal_b(&DM);
-	if (fopen_s(&LV, "LV.tb", "w") == 0) {
-		fprintf_s(LV, savet1, savepatt1);
+	if (tb_fopen(&LV, "LV.tb", "w") == 0) {
+		fprintf(LV, savet1, savepatt1);
 		APSN_CalAIrate(&APS);
 		for (a = 0; a < 4; a++) {
 			for (b = 0; b < 4; b++) {
-				fprintf_s(LV, "%lld ", APSN_AIout(&APS, a, b));
+				fprintf(LV, "%lld ", APSN_AIout(&APS, a, b));
 			}
 		}
-		unsigned _int64 firstCont = APSN_GetFirstCont(&APS);
-		fprintf_s(LV, savet2, savepatt2);
+		unsigned long long firstCont = APSN_GetFirstCont(&APS);
+		fprintf(LV, savet2, savepatt2);
 		fclose(LV);
 	}
 	else {
 		outFileError();
 	}
-	if (fopen_s(&LV, "LV.tb", "r") == 0) {
+	if (tb_fopen(&LV, "LV.tb", "r") == 0) {
 		fseek(LV, 18L, SEEK_SET);
 		starttime = clock();
 		safetime = starttime;
-		if (fopen_s(&LV2, "LV2.tb", "w") == 0) {
+		if (tb_fopen(&LV2, "LV2.tb", "w") == 0) {
 			fcred;
 			if (unlock_key == 0) {
-				strcpy_s(erstr, sizeof(erstr), "Unknown cipher key");
+				tb_strcpy(erstr, sizeof(erstr), "Unknown cipher key");
 				errorOutput();
 				errorcheck++;
 			}
-			while (fscanf_s(LV, "%lld", &lockeddata) != EOF) {
-				fprintf_s(LV2, "%lld ", lockeddata ^ unlock_key);
+			while (fscanf(LV, "%lld", &lockeddata) != EOF) {
+				fprintf(LV2, "%lld ", lockeddata ^ unlock_key);
 				safetime = clock();
 				if (safetime - starttime > 2000) {
-					strcpy_s(erstr, sizeof(erstr), "Process timed out");
+					tb_strcpy(erstr, sizeof(erstr), "Process timed out");
 					errorOutput();
 					errorcheck++;
 					break;
@@ -203,11 +203,11 @@ void data_check(void)
 	int a;
 	printf("セーブデータのチェックをします。\n");
 	timer(300);
-	if (fopen_s(&LV, "LV.tb", "a") != 0) {
+	if (tb_fopen(&LV, "LV.tb", "a") != 0) {
 		outFileError();
 	}
 	fclose(LV);
-	if (fopen_s(&LV, "LV.tb", "r") == 0) {
+	if (tb_fopen(&LV, "LV.tb", "r") == 0) {
 		fgets(data, 10, LV);
 		fclose(LV);
 		if (!strcmp(data, moto)) {
@@ -218,7 +218,7 @@ void data_check(void)
 			initFlg = true;
 			do {
 				printf("キャラクターの名前は何ですか？ 6文字以内で入力してください。(全角3文字)\n");
-				gets_s(name, sizeof(name));
+				tb_gets(name, sizeof(name));
 				len = (int)strlen(name);
 			} while (len > 6);
 			for (len = 0; len < 6; len++) {
@@ -420,7 +420,7 @@ void Perform(int tag) {
 
 void outFileError(void) {
 	int erNum = errno;
-	strerror_s(erstr, erNum);
+	tb_strerror(erstr, sizeof(erstr), erNum);
 	printf("Error Num: %d\n", erNum);
 	errorOutput();
 	startWait();

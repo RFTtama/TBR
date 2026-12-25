@@ -137,7 +137,7 @@ void shopManager_shopFunc(shopManager* self) {
 						break;
 					}//ここまで
 					for (spcnt = 0; spcnt < 18; spcnt++) {/*アイテム総数18個まで*/
-						if (itemn[spcnt] > 7)/*保有できるアイテムの最大値 unsigned _int64 int = 8byte = 64bitなので、32/18=3.5 = 3bit*/
+						if (itemn[spcnt] > 7)/*保有できるアイテムの最大値 unsigned long long int = 8byte = 64bitなので、32/18=3.5 = 3bit*/
 							itemn[spcnt] = 7;/*約3bitを1つのアイテムに使用できます。3bit=7個なのでアイテムの最大保有数は7個になります。*/
 					}
 				}
