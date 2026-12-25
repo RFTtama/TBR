@@ -15,10 +15,10 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="TB.cpp">
+    <ClCompile Include="TB.c">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="ItemDatas.cpp">
+    <ClCompile Include="ItemDatas.c">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>

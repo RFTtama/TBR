@@ -7,6 +7,7 @@
 #include<string.h>
 #include<ctype.h>
 #include<math.h>
+#include<stdbool.h>
 #include"TBdefine.h"
 #include"prototype.h"
 #include"Text.h"
@@ -18,3 +19,4 @@
 #include"Config.h"
 #include"TBfunc.h"
 #include"shop.h"
+#include"ItemClass.h"

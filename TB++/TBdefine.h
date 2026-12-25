@@ -1,17 +1,17 @@
 #pragma once
 /*Macros*/
-#define savepatt1 name, data1[MLV], data1[Mxp], stgProgress, fpo, item, stage, pla.GetSkill(true), ac, skpt
-#define savepatt2 APS.GetAIrate(), dislike, total_b, wlpattern[0], wlpattern[1] \
+#define savepatt1 name, data1[MLV], data1[Mxp], stgProgress, fpo, item, stage, Data_GetSkill(&pla, true), ac, skpt
+#define savepatt2 APSN_GetAIrate(&APS), dislike, total_b, wlpattern[0], wlpattern[1] \
 , s_rate, dominated, sklXp[0], sklLv[0], sklXp[1], sklLv[1] \
-, sklXp[2], sklLv[2], VERSION, unlock_key, firstCont, calcDmg, APS.GetStreak(), APS.GetMaxRate() \
-, cfg.getUnlocked(), APS.GetAIdecide(0), APS.GetAIdecide(1), APS.GetAIdecide(2), APS.GetAIdecide(3)\
-, APS.GetAIdecide(4), APS.GetAIdecide(5), APS.GetAIdecide(6), APS.GetAIdecide(7), APS.GetAIdecide(8)\
-, APS.GetAIdecide(9), APS.GetAIdecide(10), APS.GetAIdecide(11), APS.GetAIdecide(12), APS.GetAIdecide(13)\
-, APS.GetAIdecide(14), APS.GetAIdecide(15), APS.GetAIdecide(16), APS.GetAIdecide(17), APS.GetAIdecide(18)\
-, APS.GetAIdecide(19), APS.GetAIdecide(20)
-#define ent if (EM.GetEi() == 8)data2[Etier]++;
+, sklXp[2], sklLv[2], VERSION, unlock_key, firstCont, calcDmg, APSN_GetStreak(&APS), APSN_GetMaxRate(&APS) \
+, tb_config_getUnlocked(&cfg), APSN_GetAIdecide(&APS, 0), APSN_GetAIdecide(&APS, 1), APSN_GetAIdecide(&APS, 2), APSN_GetAIdecide(&APS, 3)\
+, APSN_GetAIdecide(&APS, 4), APSN_GetAIdecide(&APS, 5), APSN_GetAIdecide(&APS, 6), APSN_GetAIdecide(&APS, 7), APSN_GetAIdecide(&APS, 8)\
+, APSN_GetAIdecide(&APS, 9), APSN_GetAIdecide(&APS, 10), APSN_GetAIdecide(&APS, 11), APSN_GetAIdecide(&APS, 12), APSN_GetAIdecide(&APS, 13)\
+, APSN_GetAIdecide(&APS, 14), APSN_GetAIdecide(&APS, 15), APSN_GetAIdecide(&APS, 16), APSN_GetAIdecide(&APS, 17), APSN_GetAIdecide(&APS, 18)\
+, APSN_GetAIdecide(&APS, 19), APSN_GetAIdecide(&APS, 20)
+#define ent if (EnemyManage_GetEi(&EM) == 8)data2[Etier]++;
 #define enttier if(data2[Etier] > 5)data2[Etier] = 5;
-#define sk1cp if(pla.GetSkill(false) == 1 && spsk1 > 0)data1[Mskc]++;
+#define sk1cp if(Data_GetSkill(&pla, false) == 1 && spsk1 > 0)data1[Mskc]++;
 /**************/
 /*defines*/
 #define VERSION 130

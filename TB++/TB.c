@@ -44,22 +44,22 @@ int main(void)
 	/* file pointer */
 	/********************/
 	init();
-	APS.SetAIdecide(decideData);
-	APS.InitAIdecide();
+	APSN_SetAIdecide(&APS, decideData);
+	APSN_InitAIdecide(&APS);
 	init_genrand((unsigned int)time(NULL));
-	APS.SetAk(&plaCommandBef, &eneCommandBef, &plaSelectedCommand);
+	APSN_SetAk(&APS, &plaCommandBef, &eneCommandBef, &plaSelectedCommand);
 	data_check();
 	if (fopen_s(&LV, "LV.tb", "r") == 0) {
 		fseek(LV, 11L, SEEK_SET);
 		fgets(name, 7, LV);
 		fscanf_s(LV, "%d%d%d%ld%lld%d%d%d%d",
 			&data1[MLV], &data1[Mxp], &stgProgress, &fpo, &item, &stage, &skill, &ac, &skpt);
-		pla.SetSkill(skill);
+		Data_SetSkill(&pla, skill);
 		for (a = 0; a < 4; a++) {
 			for (b = 0; b < 4; b++) {
 				//			fscanf_s(LV, "%lld", &logAI[a][b]);
 				fscanf_s(LV, "%lld", &AIdata);
-				APS.SetAIdata(a, b, AIdata);
+				APSN_SetAIdata(&APS, a, b, AIdata);
 			}
 		}
 		fscanf_s(LV, "%d%d%d%d%d%d%d", &rate, &dislike, &total_b, &wlpattern[0], &wlpattern[1], &s_rate, &dominated);
@@ -75,12 +75,12 @@ int main(void)
 	else {
 		outFileError();
 	}
-	APS.SetAIrate(rate);
-	DM.SetTotal_b(total_b);
-	APS.SetFirstCont(firstCont);
-	APS.SetStreak(strea);
-	APS.SetMaxRate(maxRate);
-	cfg.setUnlocked(unlocked);
+	APSN_SetAIrate(&APS, rate);
+	DifferentManager_SetTotal_b(&DM, total_b);
+	APSN_SetFirstCont(&APS, firstCont);
+	APSN_SetStreak(&APS, strea);
+	APSN_SetMaxRate(&APS, maxRate);
+	tb_config_setUnlocked(&cfg, unlocked);
 	/* version updata */
 	if (110 > oldver) {
 		printf("\nゲームのバージョンが新しくなりました\n\n");
@@ -94,7 +94,7 @@ int main(void)
 		fcred;
 		printf("\a\nセーブデータとゲームデータのバージョンが違います\n");
 		printf("互換性が確認できないためゲームの起動を中止します\n");
-		strcpy_s(erstr, "Unavailable game version");
+		strcpy_s(erstr, sizeof(erstr), "Unavailable game version");
 		errorOutput();
 		startWait();
 		fcclear;
@@ -108,7 +108,7 @@ int main(void)
 			a = 0;
 			printf("データの整合性を確認します…\n");
 			if (unlock_key == 0) {
-				strcpy_s(erstr, "Unknown cipher key");
+				strcpy_s(erstr, sizeof(erstr), "Unknown cipher key");
 				errorOutput();
 				dataerrorcheck++;
 			}
@@ -119,12 +119,12 @@ int main(void)
 				unlockingdata[1] = unlockingdata[1] ^ unlock_key;
 				safetime = clock();
 				if (unlockingdata[0] != unlockingdata[1]) {
-					strcpy_s(erstr, "Mismatch data");
+					strcpy_s(erstr, sizeof(erstr), "Mismatch data");
 					errorOutput();
 					dataerrorcheck++;
 				}
 				if (safetime - starttime > 2000) {
-					strcpy_s(erstr, "Process timed out");
+					strcpy_s(erstr, sizeof(erstr), "Process timed out");
 					errorOutput();
 					dataerrorcheck++;
 					break;
@@ -151,7 +151,7 @@ int main(void)
 	fclose(LV2);
 	fclose(LV);
 	/*処理終了*/
-	if (DM.GetTotal_b() % 5 == 0 && DM.GetTotal_b() > 0) {
+	if (DifferentManager_GetTotal_b(&DM) % 5 == 0 && DifferentManager_GetTotal_b(&DM) > 0) {
 		if (--dislike < 0) {
 			dislike = 0;
 		}
@@ -177,12 +177,12 @@ int main(void)
 	else if (stage == 2) {
 		printf("深域\n");
 	}
-	if (cfg.getUnlocked() == 1) {
+	if (tb_config_getUnlocked(&cfg) == 1) {
 		fcyellow;
 		printf("Developer mode\n");
 		fcclear;
 	}
-	if (pla.GetSkill(true) != 0) {
+	if (Data_GetSkill(&pla, true) != 0) {
 		printf("別のスキルを選択しますか?\n");
 		printf("Yes:0 No:else\n");
 		connum(&a);
@@ -191,12 +191,12 @@ int main(void)
 		a = 0;
 	}
 	if (a == 0) {
-		pla.SetSkill(0);
+		Data_SetSkill(&pla, 0);
 		ac = 0;
 		skpt = 0;
 		dataSave();
 	}
-	if (pla.GetSkill(true) == 0) {
+	if (Data_GetSkill(&pla, true) == 0) {
 		printf("キャラクターの族性スキルを選択してください。\n\n");
 		printf("1:\"竜族 Lv:%d\" 火炎放射を選択した場合効果が発動する。\n", sklLv[0]);
 		printf("効果: 相手にダメージを与え、自分の能力が弱体化する。\nこの能力は1回の対戦で1回使え、攻撃を命中させる度に威力が上昇する。\n\n");
@@ -207,8 +207,8 @@ int main(void)
 		a = 0;
 		do {
 			connum(&skill);
-			pla.SetSkill(skill);
-			switch (pla.GetSkill(true)) {
+			Data_SetSkill(&pla, skill);
+			switch (Data_GetSkill(&pla, true)) {
 			case 1:
 				printf("\aあなたは\"竜族\"を選択しました。\n");
 				ac = sklLv[0];
@@ -281,7 +281,7 @@ int main(void)
 	oldLvl = data1[MLV];
 	printf("\nレベル:%d\n\n", data1[MLV]);
 	timer(300);
-	ene.SetShieldNum(0, D_EQUAL);
+	Data_SetShieldNum(&ene, 0, D_EQUAL);
 	do{
 		a = menu();
 		switch (a) {
@@ -289,7 +289,7 @@ int main(void)
 			break;
 
 		case 2:
-			shop.shopFunc();
+			shopManager_shopFunc(&shop);
 			if (fopen_s(&LV, "LV.tb", "r") == 0) {
 				fseek(LV, 17L, SEEK_SET);
 				fscanf_s(LV, "%d%d%d%d%lld%d%d%d%d",
@@ -299,11 +299,11 @@ int main(void)
 			else {
 				outFileError();
 			}
-			pla.SetSkill(skill);
+			Data_SetSkill(&pla, skill);
 			break;
 
 		case 3:
-			if (cfg.getUnlocked() == 1) {
+			if (tb_config_getUnlocked(&cfg) == 1) {
 				fcyellow;
 				printf("警告:開発者モードです");
 			}
@@ -316,11 +316,11 @@ int main(void)
 			printf("ポイント: %d\n", fpo);
 			printf("ランク: ");
 			rank();
-			if (cfg.getUnlocked() == 1)fcyellow;
+			if (tb_config_getUnlocked(&cfg) == 1)fcyellow;
 			printf("区分け: %d\n", getRankDiv());
-			printf("確定ランク: %s\n", rankName[APS.GetMaxAIdecideRank()]);
-			printf("区分け: %d\n", APS.GetMaxAIdecideRankDiv());
-			printf("スキル: %d\n", pla.GetSkill(true));
+			printf("確定ランク: %s\n", rankName[APSN_GetMaxAIdecideRank(&APS)]);
+			printf("区分け: %d\n", APSN_GetMaxAIdecideRankDiv(&APS));
+			printf("スキル: %d\n", Data_GetSkill(&pla, true));
 			printf("スキルレベル: %d\n", (ac + 1));
 			printf("スキルポイント: %.0f%%\n", (skpt / (float)MAX_SKPT * 100.0));
 			printf("アイテムデータ: %llx\n", item);
@@ -331,22 +331,22 @@ int main(void)
 			printf("勝率: %.2lf%%\n", (double)wlpattern[0] / total_b * 100.0);
 			printf("与えたダメージ: %lld\n", calcDmg);
 			printf("平均ダメージ: %.2lf\n", (double)calcDmg / total_b);
-			printf("ストリーク: %d\n", APS.GetStreak());
+			printf("ストリーク: %d\n", APSN_GetStreak(&APS));
 			printf("切断数: %d\n", dislike);
 			printf("------------------------\n\n");
 			fcclear;
 			break;
 
 		case 4:
-			cfg.TB_cmd_mode();
+			tb_config_TB_cmd_mode(&cfg);
 			break;
 
 		default:
 			break;
 		}
 	} while (a == 3);
-	pla.SetHP(1000, D_EQUAL);
-	pla.SetAT(50 + (data1[MLV] - 1), D_EQUAL);
+	Data_SetHP(&pla, 1000, D_EQUAL);
+	Data_SetAT(&pla, 50 + (data1[MLV] - 1), D_EQUAL);
 	if (item > 0) {
 		printf("アイテムを使用しますか? Yes=0\n");
 		connum(&a);
@@ -449,7 +449,7 @@ int main(void)
 				if (itemn[10] - 1 >= 0) {
 					itemn[10]--;
 					nofi = 11;
-					APS.SetAIoutputFlg(true);
+					APSN_SetAIoutputFlg(&APS, true);
 					printf("相手の行動が読めそうだ!!\n");
 				}
 			default:
@@ -461,7 +461,7 @@ int main(void)
 	dataSave();
 	unsigned char eneNameTag = stage;
 	printf("\n");
-	switch (pla.GetSkill(true)) {
+	switch (Data_GetSkill(&pla, true)) {
 	case 1:
 		spsk1 = 1;
 		fccyan;
@@ -474,7 +474,7 @@ int main(void)
 		fcwhite;
 		printf("ダメージを与え、自分の能力が弱体化する。\nこの能力は1回の対戦で1回使え、攻撃を命中させる度に威力が上昇する。\n");
 //		SG[0][0] = 10;
-		SGM.SetMaxSG(10, Pla);
+		SGManage_SetMaxSG(&SGM, 10, Pla);
 		break;
 	case 2:
 		fccyan;
@@ -487,7 +487,7 @@ int main(void)
 		fcwhite;
 		printf("ダメージを与え能力を弱体化するスキルを発動する。命中率はスキル発動に失敗する度に%d%%上昇する。\nこの能力発動時に命中率はリセットされる。\n", MAZOKU_SKILL);
 //		SG[0][0] = 10;
-		SGM.SetMaxSG(10, Pla);
+		SGManage_SetMaxSG(&SGM, 10, Pla);
 		break;
 	case 3:
 		fccyan;
@@ -500,21 +500,21 @@ int main(void)
 		fcwhite;
 		printf("増加する。\n");
 //		SG[0][0] = 10;
-		SGM.SetMaxSG(10, Pla);
+		SGManage_SetMaxSG(&SGM, 10, Pla);
 		break;
 	default:
 		break;
 	};
 	fcclear;
 //	if (nofi == 7)SG[0][0]--;
-	if (nofi == 7)SGM.SetMaxSG(SGM.GetMaxSG(Pla) - 1, Pla);
+	if (nofi == 7)SGManage_SetMaxSG(&SGM, SGManage_GetMaxSG(&SGM, Pla) - 1, Pla);
 	printf("\n");
 	liker();
 
 	data1[MLV] = 1;
 	if (data1[Mmode] == 1) {
-		pla.SetShield(false);
-		pla.SetShieldNum(10000, D_EQUAL);
+		Data_SetShield(&pla, false);
+		Data_SetShieldNum(&pla, 10000, D_EQUAL);
 	}
 	calLV(data1[Mxp], &data1[MLV]);
 	printf("_/_/_/_/_/_/_/_/_/_/_/_/_/\n");
@@ -539,7 +539,7 @@ int main(void)
 	printf("%s", name);
 	fcclear;
 	printf("のプロフィール\n");
-	printf("HP:%d  AT:%d  LV:%d\n", pla.GetHP(), pla.GetAT(), data1[MLV]);
+	printf("HP:%d  AT:%d  LV:%d\n", Data_GetHP(&pla), Data_GetAT(&pla), data1[MLV]);
 	printf("_/_/_/_/_/_/_/_/_/_/_/_/_/\n");
 	startWait();
 	printf("\r");
@@ -549,40 +549,40 @@ int main(void)
 		printf("\a");
 		randchar(24);
 		printf("\n");
-		ene.SetHP(1000, D_EQUAL);
-		ene.SetAT(1, D_EQUAL);
-		ene.SetPlusAT(20, D_EQUAL);
+		Data_SetHP(&ene, 1000, D_EQUAL);
+		Data_SetAT(&ene, 1, D_EQUAL);
+		Data_SetPlusAT(&ene, 20, D_EQUAL);
 		rageHP[1][0] = 1000;
-		ene.SetSkill(6);
-		ene.SetDmgPer(0, D_EQUAL);
-		ene.SetCritper(0, D_EQUAL);
-		EM.SetEI(9);
-		pla.SetCritper(850, D_PLUS);
+		Data_SetSkill(&ene, 6);
+		Data_SetDmgPer(&ene, 0, D_EQUAL);
+		Data_SetCritper(&ene, 0, D_EQUAL);
+		EnemyManage_SetEI(&EM, 9);
+		Data_SetCritper(&pla, 850, D_PLUS);
 //		SG[1][0] = 4;
-		SGM.SetMaxSG(5, Ene);
+		SGManage_SetMaxSG(&SGM, 5, Ene);
 	}
 	else if ((randnum(200) == 0) && ((tm.tm_hour >= 21) && (tm.tm_hour <= 4))) {
 		randchar(24);
 		printf("\a\n");
-		ene.SetHP(2000, D_EQUAL);
-		ene.SetAT(60, D_EQUAL);
-		ene.SetShield(true);
+		Data_SetHP(&ene, 2000, D_EQUAL);
+		Data_SetAT(&ene, 60, D_EQUAL);
+		Data_SetShield(&ene, true);
 		rageHP[1][0] = 2000;
-		ene.SetSkill(10);
-		EM.SetEI(10);
+		Data_SetSkill(&ene, 10);
+		EnemyManage_SetEI(&EM, 10);
 //		SG[1][0] = 4;
-		SGM.SetMaxSG(4, Ene);
+		SGManage_SetMaxSG(&SGM, 4, Ene);
 	}
 	else if (randnum(strongBossSpawnChance) == 0) {//霞んだ記憶
 		printf("\a_/_/BOSS_/_/\n");
-		ene.SetHP(1, D_EQUAL);
-		ene.SetAT(1, D_EQUAL);
-		ene.SetShieldNum(10000, D_EQUAL);
+		Data_SetHP(&ene, 1, D_EQUAL);
+		Data_SetAT(&ene, 1, D_EQUAL);
+		Data_SetShieldNum(&ene, 10000, D_EQUAL);
 		rageHP[1][0] = 2000;
-		EM.SetEI(8);
-		ene.SetCritper(150, D_PLUS);
+		EnemyManage_SetEI(&EM, 8);
+		Data_SetCritper(&ene, 150, D_PLUS);
 //		SG[1][0] = 16;
-		SGM.SetMaxSG(16, Ene);
+		SGManage_SetMaxSG(&SGM, 16, Ene);
 	}
 	else {
 		for (a = 0, b = 0; a < enemyVariety; a++) {
@@ -603,136 +603,136 @@ int main(void)
 		case 0:
 			switch (enemyVariety) {
 			case 0://ゾンビ
-				ene.SetHP(900, D_EQUAL);
-				ene.SetAT(50, D_EQUAL);
+				Data_SetHP(&ene, 900, D_EQUAL);
+				Data_SetAT(&ene, 50, D_EQUAL);
 //				SG[1][0] = 11;
-				if (stgProgress >= 1)ene.SetSkill(3);
-				SGM.SetMaxSG(11, Ene);
+				if (stgProgress >= 1)Data_SetSkill(&ene, 3);
+				SGManage_SetMaxSG(&SGM, 11, Ene);
 				break;
 
 			case 1://狂犬
-				ene.SetHP(800, D_EQUAL);
-				ene.SetAT(60, D_EQUAL);
+				Data_SetHP(&ene, 800, D_EQUAL);
+				Data_SetAT(&ene, 60, D_EQUAL);
 //				SG[1][0] = 13;
-				if (stgProgress >= 1)ene.SetSkill(3);
-				SGM.SetMaxSG(13, Ene);
+				if (stgProgress >= 1)Data_SetSkill(&ene, 3);
+				SGManage_SetMaxSG(&SGM, 13, Ene);
 				break;
 
 			case 2://ゴースト
-				ene.SetHP(pla.GetHP(), D_EQUAL);
-				ene.SetAT(50, D_EQUAL);
-				ene.SetShieldNum(250, D_EQUAL);
-				rageHP[1][0] = ene.GetHP() + ene.GetShieldNum();
-				if (stgProgress >= 2)ene.SetSkill(7);
+				Data_SetHP(&ene, Data_GetHP(&pla), D_EQUAL);
+				Data_SetAT(&ene, 50, D_EQUAL);
+				Data_SetShieldNum(&ene, 250, D_EQUAL);
+				rageHP[1][0] = Data_GetHP(&ene) + Data_GetShieldNum(&ene);
+				if (stgProgress >= 2)Data_SetSkill(&ene, 7);
 //				SG[1][0] = 12;
-				SGM.SetMaxSG(12, Ene);
+				SGManage_SetMaxSG(&SGM, 12, Ene);
 				break;
 
 			case 3://裏切者
-				ene.SetHP(1300, D_EQUAL);
-				ene.SetAT(50, D_EQUAL);
-				if (stgProgress >= 3)ene.SetSkill(1);
+				Data_SetHP(&ene, 1300, D_EQUAL);
+				Data_SetAT(&ene, 50, D_EQUAL);
+				if (stgProgress >= 3)Data_SetSkill(&ene, 1);
 //				SG[1][0] = 11;
-				SGM.SetMaxSG(11, Ene);
+				SGManage_SetMaxSG(&SGM, 11, Ene);
 				break;
 
 			case 4://記憶の模倣
-				ene.SetHP(pla.GetHP(), D_EQUAL);
-				ene.SetAT(pla.GetAT(), D_EQUAL);
-				ene.SetSkill(randnum(2) + 1);
+				Data_SetHP(&ene, Data_GetHP(&pla), D_EQUAL);
+				Data_SetAT(&ene, Data_GetAT(&pla), D_EQUAL);
+				Data_SetSkill(&ene, randnum(2) + 1);
 //				SG[1][0] = 10;
-				SGM.SetMaxSG(10, Ene);
+				SGManage_SetMaxSG(&SGM, 10, Ene);
 				break;
 
 			case 5://悪夢
-				ene.SetHP(1000, D_EQUAL);
-				ene.SetAT(80, D_EQUAL);
-				ene.SetPlusAT(2, D_EQUAL);
-				if (stgProgress >= 5)ene.SetSkill(3);
+				Data_SetHP(&ene, 1000, D_EQUAL);
+				Data_SetAT(&ene, 80, D_EQUAL);
+				Data_SetPlusAT(&ene, 2, D_EQUAL);
+				if (stgProgress >= 5)Data_SetSkill(&ene, 3);
 //				SG[1][0] = 12;
-				SGM.SetMaxSG(12, Ene);
+				SGManage_SetMaxSG(&SGM, 12, Ene);
 				break;
 
 			case 6://邪神
 				printf("\a_/_/Boss_/_/");
-				ene.SetHP(1400, D_EQUAL);
-				ene.SetAT(90, D_EQUAL);
+				Data_SetHP(&ene, 1400, D_EQUAL);
+				Data_SetAT(&ene, 90, D_EQUAL);
 //				SG[1][0] = 13;
-				SGM.SetMaxSG(13, Ene);
+				SGManage_SetMaxSG(&SGM, 13, Ene);
 				break;
 
 			case 7://邪神Ⅱ
 				printf("\a_/_/Boss_/_/");
-				ene.SetHP(1600, D_EQUAL);
-				ene.SetAT(90, D_EQUAL);
-				ene.SetSkill(1);
+				Data_SetHP(&ene, 1600, D_EQUAL);
+				Data_SetAT(&ene, 90, D_EQUAL);
+				Data_SetSkill(&ene, 1);
 //				SG[1][0] = 15;
-				SGM.SetMaxSG(15, Ene);
+				SGManage_SetMaxSG(&SGM, 15, Ene);
 				break;
 			}
 			break;
 		case 1:
 			switch (enemyVariety) {
 			case 0://フロート
-				ene.SetHP(pla.GetHP() / 2, D_EQUAL);
-				ene.SetAT(pla.GetAT(), D_EQUAL);
-				ene.SetSkill(5);
-				ene.SetShieldNum(pla.GetHP() / 2 + pla.GetHP() % 2, D_EQUAL);
-				rageHP[1][0] = ene.GetHP() * 2;
+				Data_SetHP(&ene, Data_GetHP(&pla) / 2, D_EQUAL);
+				Data_SetAT(&ene, Data_GetAT(&pla), D_EQUAL);
+				Data_SetSkill(&ene, 5);
+				Data_SetShieldNum(&ene, Data_GetHP(&pla) / 2 + Data_GetHP(&pla) % 2, D_EQUAL);
+				rageHP[1][0] = Data_GetHP(&ene) * 2;
 //				SG[1][0] = 12;
-				SGM.SetMaxSG(12, Ene);
+				SGManage_SetMaxSG(&SGM, 12, Ene);
 				break;
 			case 1://ナル
-				ene.SetHP(1200, D_EQUAL);
-				ene.SetAT(70, D_EQUAL);
-				ene.SetSkill(2);
+				Data_SetHP(&ene, 1200, D_EQUAL);
+				Data_SetAT(&ene, 70, D_EQUAL);
+				Data_SetSkill(&ene, 2);
 //				SG[1][0] = 9;
-				SGM.SetMaxSG(9, Ene);
+				SGManage_SetMaxSG(&SGM, 9, Ene);
 				break;
 			case 2://実験体Ⅰ
-				ene.SetHP(1000, D_EQUAL);
-				ene.SetAT(90, D_EQUAL);
-				ene.SetSkill(1);
+				Data_SetHP(&ene, 1000, D_EQUAL);
+				Data_SetAT(&ene, 90, D_EQUAL);
+				Data_SetSkill(&ene, 1);
 //				SG[1][0] = 20;
-				SGM.SetMaxSG(20, Ene);
+				SGManage_SetMaxSG(&SGM, 20, Ene);
 				break;
 			case 3://あの世の使者
-				ene.SetHP(1300, D_EQUAL);
-				ene.SetAT(80, D_EQUAL);
-				ene.SetSkill(3);
+				Data_SetHP(&ene, 1300, D_EQUAL);
+				Data_SetAT(&ene, 80, D_EQUAL);
+				Data_SetSkill(&ene, 3);
 //				SG[1][0] = 13;
-				SGM.SetMaxSG(13, Ene);
+				SGManage_SetMaxSG(&SGM, 13, Ene);
 				break;
 			case 4://アルジオロジー
-				ene.SetHP(1600, D_EQUAL);
-				ene.SetAT(60, D_EQUAL);
-				ene.SetSkill(8);
+				Data_SetHP(&ene, 1600, D_EQUAL);
+				Data_SetAT(&ene, 60, D_EQUAL);
+				Data_SetSkill(&ene, 8);
 //				SG[1][0] = 16;
-				SGM.SetMaxSG(16, Ene);
+				SGManage_SetMaxSG(&SGM, 16, Ene);
 				break;
 			case 5://ボイド
-				ene.SetHP(1000, D_EQUAL);
-				ene.SetAT(20, D_EQUAL);
-				ene.SetShieldNum(1200, D_EQUAL);
-				ene.SetSkill(4);
+				Data_SetHP(&ene, 1000, D_EQUAL);
+				Data_SetAT(&ene, 20, D_EQUAL);
+				Data_SetShieldNum(&ene, 1200, D_EQUAL);
+				Data_SetSkill(&ene, 4);
 //				SG[1][0] = 20;
-				SGM.SetMaxSG(20, Ene);
+				SGManage_SetMaxSG(&SGM, 20, Ene);
 				break;
 			case 6://フィニート
 				printf("\a_/_/Boss_/_/");
-				ene.SetHP(2000, D_EQUAL);
-				ene.SetAT(100, D_EQUAL);
-				ene.SetSkill(2);
+				Data_SetHP(&ene, 2000, D_EQUAL);
+				Data_SetAT(&ene, 100, D_EQUAL);
+				Data_SetSkill(&ene, 2);
 //				SG[1][0] = 17;
-				SGM.SetMaxSG(17, Ene);
+				SGManage_SetMaxSG(&SGM, 17, Ene);
 				break;
 			case 7://エル
 				printf("\a_/_/Boss_/_/");
-				ene.SetHP(2000, D_EQUAL);
-				ene.SetAT(10, D_EQUAL);
-				ene.SetSkill(7);
+				Data_SetHP(&ene, 2000, D_EQUAL);
+				Data_SetAT(&ene, 10, D_EQUAL);
+				Data_SetSkill(&ene, 7);
 //				SG[1][0] = 20;
-				SGM.SetMaxSG(20, Ene);
+				SGManage_SetMaxSG(&SGM, 20, Ene);
 				break;
 			}
 			break;
@@ -741,31 +741,31 @@ int main(void)
 			switch (enemyVariety) {
 			case 0:
 				printf("\a_/_/Boss_/_/");
-				ene.SetHP(2000, D_EQUAL);
-				ene.SetAT(80, D_EQUAL);
-				ene.SetSkill(9);
+				Data_SetHP(&ene, 2000, D_EQUAL);
+				Data_SetAT(&ene, 80, D_EQUAL);
+				Data_SetSkill(&ene, 9);
 				data2[Ecnt] = 1;
 				data2[Ecnt2] = 1;
 //				SG[1][0] = 15;
-				SGM.SetMaxSG(15, Ene);
+				SGManage_SetMaxSG(&SGM, 15, Ene);
 				break;
 			}
 			break;
 		}
-		EM.SetEI(enemyVariety);
+		EnemyManage_SetEI(&EM, enemyVariety);
 	}
-	EM.GetEn(eneNameTag, charbox);
+	EnemyManage_GetEn(&EM, eneNameTag, charbox);
 	timer(100);
-	pla.SetDmgBoost(true);
-	pla.SetShield(true);
-	ene.SetDmgBoost(true);
-	ene.SetShield(true);
-	pla.CalcStrength();
-	ene.CalcStrength();
-	if (APS.GetAIrate() < 1000) {
-		pla.SetRevenge(true);
-		ene.SetDmgBoost(false);
-		ene.SetShield(false);
+	Data_SetDmgBoost(&pla, true);
+	Data_SetShield(&pla, true);
+	Data_SetDmgBoost(&ene, true);
+	Data_SetShield(&ene, true);
+	Data_CalcStrength(&pla);
+	Data_CalcStrength(&ene);
+	if (APSN_GetAIrate(&APS) < 1000) {
+		Data_SetRevenge(&pla, true);
+		Data_SetDmgBoost(&ene, false);
+		Data_SetShield(&ene, false);
 		fcyellow;
 		printf("\n難易度調整");
 		fcwhite;
@@ -776,15 +776,15 @@ int main(void)
 
 	}
 	printf("\n_/_/_/_/_/_/_/_/_/_/_/_/_/\n");
-	printf("敵データ\nName:%s HP:%d  AT:%d\n", charbox, ene.GetHP(), ene.GetAT());
-	printf("スキル:%s\n", eskname[ene.GetSkill(false)]);
+	printf("敵データ\nName:%s HP:%d  AT:%d\n", charbox, Data_GetHP(&ene), Data_GetAT(&ene));
+	printf("スキル:%s\n", eskname[Data_GetSkill(&ene, false)]);
 	printf("_/_/_/_/_/_/_/_/_/_/_/_/_/\n\n");
 	fccyan;
-	printf("\"%s\" ", eskname[ene.GetSkill(false)]);
+	printf("\"%s\" ", eskname[Data_GetSkill(&ene, false)]);
 	fcwhite;
-	printf("%s\n\n", eskchips[ene.GetSkill(false)]);
+	printf("%s\n\n", eskchips[Data_GetSkill(&ene, false)]);
 	fcclear;
-	printf("結果予想: %s\n\n", expect[pla.ExpectResult()]);
+	printf("結果予想: %s\n\n", expect[Data_ExpectResult(&pla)]);
 #ifdef RELEASE
 	dislike++;
 #endif
@@ -803,10 +803,10 @@ int main(void)
 	if (nofi == 1)addition[10] -= 10;
 	if (nofi == 3)addition[6] += 20;
 	if (nofi == 9)addition[8] += 10;
-	if ((stage == 0) && (EM.GetEi() == 7)) {
+	if ((stage == 0) && (EnemyManage_GetEi(&EM) == 7)) {
 		addition[7] = -50;
 	}
-	if (EM.GetEi() == 9) {
+	if (EnemyManage_GetEi(&EM) == 9) {
 		addition[7] = -100;
 	}
 		datalimit(0);
@@ -825,67 +825,67 @@ int main(void)
 		else*/
 		SetColor();
 		/* 霞んだ記憶処理 */
-		if ((EM.GetEi() == 8) && (data2[Etier] != strongBossTier)) {
+		if ((EnemyManage_GetEi(&EM) == 8) && (data2[Etier] != strongBossTier)) {
 			fcyellow;
 			if (data2[Etier] == 1) {//ティア2
-				ene.SetHP(1000, D_EQUAL);
-				ene.SetMaxHP(ene.GetHP(), D_EQUAL);
-				ene.SetAT(60, D_EQUAL);
-				ene.SetShieldNum(1000, D_EQUAL);
+				Data_SetHP(&ene, 1000, D_EQUAL);
+				Data_SetMaxHP(&ene, Data_GetHP(&ene), D_EQUAL);
+				Data_SetAT(&ene, 60, D_EQUAL);
+				Data_SetShieldNum(&ene, 1000, D_EQUAL);
 				printf("\a霞んだ記憶は徐々に力を付けている…\n");
 			}
 			else if (data2[Etier] == 2) {//ティア3
-				ene.SetShield(true);
+				Data_SetShield(&ene, true);
 				printf("\a霞んだ記憶にシールド再生能力が付与された\n");
 			}
 			else if (data2[Etier] == 3) {//ティア4
-				ene.SetDmgBoost(true);
+				Data_SetDmgBoost(&ene, true);
 				printf("\a霞んだ記憶にダメージブーストが付与された\n");
 			}
 			else if (data2[Etier] == 4) {//ティア5
-				pla.SetSkillFlg(false);
+				Data_SetSkillFlg(&pla, false);
 				printf("\aスキルが無効化された。\n");
 			}
 			strongBossTier = data2[Etier];
 			SetColor();
 		}
-		if ((data2[Etier] >= 5) && (EM.GetEi() == 8)) {
+		if ((data2[Etier] >= 5) && (EnemyManage_GetEi(&EM) == 8)) {
 			data2[Etier] = 5;
-			ene.SetHP(10, D_PLUS);
-			ene.AppHPlimit();
-			if (ene.GetHpPer() == 1.0) {
-				ene.SetPlusAT(5, D_EQUAL);
+			Data_SetHP(&ene, 10, D_PLUS);
+			Data_AppHPlimit(&ene);
+			if (Data_GetHpPer(&ene) == 1.0) {
+				Data_SetPlusAT(&ene, 5, D_EQUAL);
 				fcred;
 				printf("霞んだ記憶はその身に絶大なパワーを宿している…\n");
 				SetColor();
 			}
 			else {
-				ene.SetPlusAT(0, D_EQUAL);
+				Data_SetPlusAT(&ene, 0, D_EQUAL);
 			}
 		}
 		printf("\n");
 		//		if (end == 1)printf("<バグ発生>\n");
-		printf("ターン:%d\n", T.GetTurn());
-		printf("_/_/_/_/_/%sのステータス HP:%d[%d](%.1lf%%) AT:%d", name, pla.GetHP(), pla.GetShieldNum(), (double)pla.GetHpPer() * 100.0, pla.GetAT());
-		if (pla.GetPlusAT() > 0) {
+		printf("ターン:%d\n", TurnMan_GetTurn(&T));
+		printf("_/_/_/_/_/%sのステータス HP:%d[%d](%.1lf%%) AT:%d", name, Data_GetHP(&pla), Data_GetShieldNum(&pla), (double)Data_GetHpPer(&pla) * 100.0, Data_GetAT(&pla));
+		if (Data_GetPlusAT(&pla) > 0) {
 			fcred;
-			printf("+%d", pla.GetPlusAT() * PLUSNUM);
+			printf("+%d", Data_GetPlusAT(&pla) * PLUSNUM);
 			SetColor();
 		}
-		if (pla.GetDmgBoost())printf(" [△]");
-		if (pla.GetShield())printf(" [□]");
-		if (pla.GetRevenge())printf(" [▽]");
+		if (Data_GetDmgBoost(&pla))printf(" [△]");
+		if (Data_GetShield(&pla))printf(" [□]");
+		if (Data_GetRevenge(&pla))printf(" [▽]");
 		printf(" _/_/_/_/_/");
-		printf("\n_/_/_/_/_/%sのステータス HP:%d[%d](%.1lf%%) AT:%d", charbox, ene.GetHP(), ene.GetShieldNum(), (double)ene.GetHpPer() * 100.0, ene.GetAT());
-		if (ene.GetPlusAT() > 0) {
+		printf("\n_/_/_/_/_/%sのステータス HP:%d[%d](%.1lf%%) AT:%d", charbox, Data_GetHP(&ene), Data_GetShieldNum(&ene), (double)Data_GetHpPer(&ene) * 100.0, Data_GetAT(&ene));
+		if (Data_GetPlusAT(&ene) > 0) {
 			fcred;
-			printf("+%d", ene.GetPlusAT() * PLUSNUM);
+			printf("+%d", Data_GetPlusAT(&ene) * PLUSNUM);
 			SetColor();
 		}
-		if (ene.GetDmgBoost())printf(" [△]");
-		if (ene.GetShield())printf(" [□]");
-		if (ene.GetRevenge())printf(" [▽]");
-		if (EM.GetEi() == 8) {
+		if (Data_GetDmgBoost(&ene))printf(" [△]");
+		if (Data_GetShield(&ene))printf(" [□]");
+		if (Data_GetRevenge(&ene))printf(" [▽]");
+		if (EnemyManage_GetEi(&EM) == 8) {
 			if (data2[Etier] >= 5) {
 				printf(" Tier:5");
 			}
@@ -894,20 +894,20 @@ int main(void)
 			}
 		}
 		printf(" _/_/_/_/_/\n\n");
-		/*if (end == 0)*/printf("\t%sダメージ倍率:\t%.0lf%%(+%.0lf%%)\t敵ダメージ倍率:\t%.0lf%%(+%.0lf%%)\n", name, floor(pla.GetDmgPer()),floor(pla.GetDmgPerInc()), floor(ene.GetDmgPer()), floor(ene.GetDmgPerInc()));
-		printf("\t      急所倍率:\t\t%d%%\t\t敵急所倍率:\t%d%%\n", pla.GetCritPer(), ene.GetCritPer());
-		printf("\t      回復率:\t\t%.0lf%%\t\t回復率:\t\t%.0lf%%\n", floor(pla.GetHealPer()), floor(ene.GetHealPer()));
-		printf("\t      正気度:\t\t%s\t\t正気度:\t\t%s\n\n", sensesFlavor[(int)(pla.GetSenses() + TO_INT)], sensesFlavor[(int)(ene.GetSenses() + TO_INT)]);
+		/*if (end == 0)*/printf("\t%sダメージ倍率:\t%.0lf%%(+%.0lf%%)\t敵ダメージ倍率:\t%.0lf%%(+%.0lf%%)\n", name, floor(Data_GetDmgPer(&pla)),floor(Data_GetDmgPerInc(&pla)), floor(Data_GetDmgPer(&ene)), floor(Data_GetDmgPerInc(&ene)));
+		printf("\t      急所倍率:\t\t%d%%\t\t敵急所倍率:\t%d%%\n", Data_GetCritPer(&pla), Data_GetCritPer(&ene));
+		printf("\t      回復率:\t\t%.0lf%%\t\t回復率:\t\t%.0lf%%\n", floor(Data_GetHealPer(&pla)), floor(Data_GetHealPer(&ene)));
+		printf("\t      正気度:\t\t%s\t\t正気度:\t\t%s\n\n", sensesFlavor[(int)(Data_GetSenses(&pla) + TO_INT)], sensesFlavor[(int)(Data_GetSenses(&ene) + TO_INT)]);
 		printf("%s:", name);
-		pla.ResetDmgPerBef();
-		ene.ResetDmgPerBef();
+		Data_ResetDmgPerBef(&pla);
+		Data_ResetDmgPerBef(&ene);
 		for (a = 1; a <= 10; a++) {
-			if (((pla.GetShieldNum() / (float)pla.GetMaxHP()) * 10.0 >= 11 - a) && (pla.GetShieldNum() > 0)) {
+			if (((Data_GetShieldNum(&pla) / (float)Data_GetMaxHP(&pla)) * 10.0 >= 11 - a) && (Data_GetShieldNum(&pla) > 0)) {
 				fccyan;
 				printf("━━");
 				SetColor();
 			}
-			else if (pla.GetHpPer() * 10.0 >= a) {
+			else if (Data_GetHpPer(&pla) * 10.0 >= a) {
 				fcgreen;
 				printf("━━");
 			}
@@ -919,12 +919,12 @@ int main(void)
 		SetColor();
 		printf("  %s:", charbox);
 		for (a = 1; a <= 10; a++) {
-			if (((ene.GetShieldNum() / (float)ene.GetMaxHP()) * 10.0 >= 11 - a) && (ene.GetShieldNum() > 0)) {
+			if (((Data_GetShieldNum(&ene) / (float)Data_GetMaxHP(&ene)) * 10.0 >= 11 - a) && (Data_GetShieldNum(&ene) > 0)) {
 				fccyan;
 				printf("━━");
 				SetColor();
 			}
-			else if (ene.GetHpPer() * 10.0 >= a) {
+			else if (Data_GetHpPer(&ene) * 10.0 >= a) {
 				fcgreen;
 				printf("━━");
 			}
@@ -937,8 +937,8 @@ int main(void)
 		printf("\n");
 		printf("    SG:");
 		for (a = 1; a <= 10; a++) {
-			if ((SGM.GerPer(Pla) * 100) >= ((double)a * 10)) {
-				if (SGM.GerPer(Pla) >= 1.0) {
+			if ((SGManage_GerPer(&SGM, Pla) * 100) >= ((double)a * 10)) {
+				if (SGManage_GerPer(&SGM, Pla) >= 1.0) {
 					fcred
 				}
 				else {
@@ -957,8 +957,8 @@ int main(void)
 		}
 		printf("SG:");
 		for (a = 1; a <= 10; a++) {
-			if ((SGM.GerPer(Ene) * 100) >= ((double)a * 10)) {
-				if (SGM.GerPer(Ene) >= 1.0) {
+			if ((SGManage_GerPer(&SGM, Ene) * 100) >= ((double)a * 10)) {
+				if (SGManage_GerPer(&SGM, Ene) >= 1.0) {
 					fcred
 				}
 				else {
@@ -975,9 +975,9 @@ int main(void)
 		SetColor();
 		printf("\n");
 		/* 行動選択 */
-		if (T.GetTurn() > 0 && stgProgress > 0) {
+		if (TurnMan_GetTurn(&T) > 0 && stgProgress > 0) {
 //			eneCommand = AIpat(plaCommandBef - 1, eneCommandBef);
-			eneCommand = APS.AIpat();
+			eneCommand = APSN_AIpat(&APS);
 		}
 		else {
 			while (eneCommandBef == eneCommand) {
@@ -986,39 +986,39 @@ int main(void)
 		}
 		do {
 			printf("行動選択\n通常攻撃");
-			if (!SGM.GetSf(Pla)) {
-				printf("(%.0lf)", pla.CalcAT() * NOMAL_MAGN * (ene.GetDmgPer() / 100.0));
+			if (!SGManage_GetSf(&SGM, Pla)) {
+				printf("(%.0lf)", Data_CalcAT(&pla) * NOMAL_MAGN * (Data_GetDmgPer(&ene) / 100.0));
 			}
 			else {
 				fcyellow;
-				printf("(%.0lf)", pla.CalcAT() * NOMAL_MAGN * (ene.GetDmgPer() / 100.0) * (ene.GetCritPer() / 100.0));
+				printf("(%.0lf)", Data_CalcAT(&pla) * NOMAL_MAGN * (Data_GetDmgPer(&ene) / 100.0) * (Data_GetCritPer(&ene) / 100.0));
 				SetColor();
 			}
 			printf(" :1 特殊攻撃");
-			if (!SGM.GetSf(Pla)) {
-				printf("(%.0lf)", pla.CalcAT() * SPECL_MAGN * (ene.GetDmgPer() / 100.0));
+			if (!SGManage_GetSf(&SGM, Pla)) {
+				printf("(%.0lf)", Data_CalcAT(&pla) * SPECL_MAGN * (Data_GetDmgPer(&ene) / 100.0));
 			}
 			else {
 				fcyellow;
-				printf("(%.0lf)", pla.CalcAT() * SPECL_MAGN * (ene.GetDmgPer() / 100.0) * (ene.GetCritPer() / 100.0));
+				printf("(%.0lf)", Data_CalcAT(&pla) * SPECL_MAGN * (Data_GetDmgPer(&ene) / 100.0) * (Data_GetCritPer(&ene) / 100.0));
 				SetColor();
 			}
 			printf(" : 2 回避行動");
 			if (!plaCruciFlg) {
-				printf("(%.0lf%%)", pla.GetAvoidPer());
+				printf("(%.0lf%%)", Data_GetAvoidPer(&pla));
 			}
 			else {
 				printf("(0%%)");
 			}
 			printf(" : 3 特殊攻撃壁");
-			printf("(%.0lf)", ene.GetAT() * SPECL_MAGN * (ene.GetDmgPer() / 100.0));
+			printf("(%.0lf)", Data_GetAT(&ene) * SPECL_MAGN * (Data_GetDmgPer(&ene) / 100.0));
 			printf(" : 4");
-			if ((pla.GetSkill(false) == 1) && (spsk1 > 0)) {
+			if ((Data_GetSkill(&pla, false) == 1) && (spsk1 > 0)) {
 				printf(" 火炎放射:5(+%d)", data1[Mskc]);
 			}
 			printf("\n");
 			connum_int16(&plaCommand);
-			if ((plaCommand == 5) && (pla.GetSkill(false) == 1) && (spsk1 > 0)) {
+			if ((plaCommand == 5) && (Data_GetSkill(&pla, false) == 1) && (spsk1 > 0)) {
 				break;
 			}
 		} while ((plaCommand == plaCommandBef) || (plaCommand < 1) || (plaCommand > 4));
@@ -1026,15 +1026,15 @@ int main(void)
 			printf("%sは火炎放射を使った!!\n", name);
 			float dmgcntr = 0.0;
 			for (a = 1; a <= data1[Mskc]; a++) {
-				dmgcntr = (float)(dmgcntr + (((ac * 0.1) + 0.20) / a) * pla.GetAT());
+				dmgcntr = (float)(dmgcntr + (((ac * 0.1) + 0.20) / a) * Data_GetAT(&pla));
 			}
-			ene.SetDmg((int)(dmgcntr), D_EQUAL);
+			Data_SetDmg(&ene, (int)(dmgcntr), D_EQUAL);
 			spsk1 = -1;
 			data1[Mskc] = -1;
 			plaCommand = 2;
 		}
-		pla.PatternPlus(plaCommand - 1);
-		ene.PatternPlus(eneCommand);
+		Data_PatternPlus(&pla, plaCommand - 1);
+		Data_PatternPlus(&ene, eneCommand);
 		/*
 		if (randnum(100) <= (99 - dislike) / 2) {
 			printf("プレイヤーと%sは息がぴったりだ!!\n", name);
@@ -1043,9 +1043,9 @@ int main(void)
 		}
 		*/
 		plaSelectedCommand = plaCommand;
-		if (T.GetTurn() > 0) {
+		if (TurnMan_GetTurn(&T) > 0) {
 //			SaveAI(plaCommandBef - 1, eneCommandBef);
-			APS.SaveAI();
+			APSN_SaveAI(&APS);
 		}
 		plaCommandBef = plaCommand;
 		eneCommandBef = eneCommand;
@@ -1057,49 +1057,49 @@ int main(void)
 		}*/
 		/******************************************************************************************************************/
 		if ((plaCommand == 1) && (eneCommand == 0)) {//通常　通常
-			ene.Atk();
-			pla.Atk();
+			Data_Atk(&ene);
+			Data_Atk(&pla);
 			sk1cp;
 			printf("%sの通常攻撃!! %sの通常攻撃!!\n", name, charbox);
-			pla.Decr();
-			ene.Decr();
+			Data_Decr(&pla);
+			Data_Decr(&ene);
 			Perform(2);
 			c23ptc();
 		}
 		else if ((plaCommand == 1) && (eneCommand == 1)) {//通常　特殊
-			ene.SpAtk();
-			pla.Boost();
+			Data_SpAtk(&ene);
+			Data_Boost(&pla);
 			ent;
 			enttier;
 			printf("%sの通常攻撃!! しかし%sは距離を取っている…\n%sの特殊攻撃!!\n", name, charbox, charbox);
-			ene.Decr();
+			Data_Decr(&ene);
 			decc23();
 		}
 		else if ((plaCommand == 1) && (eneCommand == 2)) {//通常　回避
-			if (randnum(100) < ene.GetAvoidPer()) {
-				ene.Heal();
-				if (ene.GetDmg() < 0)ene.SetDmg(ene.GetDmg() / 2, D_EQUAL);
-				ene.Shield();
-				pla.Boost();
+			if (randnum(100) < Data_GetAvoidPer(&ene)) {
+				Data_Heal(&ene);
+				if (Data_GetDmg(&ene) < 0)Data_SetDmg(&ene, Data_GetDmg(&ene) / 2, D_EQUAL);
+				Data_Shield(&ene);
+				Data_Boost(&pla);
 				printf("%sの通常攻撃!! しかし%sの回避行動によって回避された。\n", name, charbox);
 				decc23();
 				Perform(20);
 			}
 			else {
-				pla.Atk();
+				Data_Atk(&pla);
 				sk1cp;
 				printf("%sの通常攻撃!! %sは回避に失敗した!!\n", name, charbox);
-				pla.Decr();
+				Data_Decr(&pla);
 				Perform(2);
 				Perform(21);
 				c23ptc();
 			}
 		}
 		else if ((plaCommand == 1) && (eneCommand == 3)) {//通常　壁
-			pla.Atk();
+			Data_Atk(&pla);
 			sk1cp;
 			printf("%sの通常攻撃!! %sは攻撃反射に失敗した!!\n", name, charbox);
-			pla.Decr();
+			Data_Decr(&pla);
 			Perform(2);
 			c23ptc();
 		}
@@ -1107,19 +1107,19 @@ int main(void)
 		else if ((plaCommand == 2) && (eneCommand == 0)) {//特殊　通常
 			if (spsk1 < 0) {
 				printf("%sは%sの灼熱の炎で燃やされている!!\n", charbox, name);
-				pla.Weak();
-				pla.Decr();
+				Data_Weak(&pla);
+				Data_Decr(&pla);
 				spsk1 = 0;
 			}
 			else {
-				pla.SpAtk();
-				if ((pla.GetSkill(false) == 2)) {
+				Data_SpAtk(&pla);
+				if ((Data_GetSkill(&pla, false) == 2)) {
 					sk2();
 				}
-				ene.Boost();
+				Data_Boost(&ene);
 				sk1cp;
 				printf("%sの特殊攻撃!! %sの攻撃は距離があって届かない!!\n", name, charbox);
-				pla.Decr();
+				Data_Decr(&pla);
 				Perform(2);
 				c23ptc();
 			}
@@ -1127,22 +1127,22 @@ int main(void)
 		else if ((plaCommand == 2) && (eneCommand == 1)) {//特殊　特殊
 			if (spsk1 < 0) {
 				printf("%sは%sの灼熱の炎で燃やされている!!\n", charbox, name);
-				pla.Weak();
-				pla.Decr();
+				Data_Weak(&pla);
+				Data_Decr(&pla);
 				spsk1 = 0;
 			}
 			else {
-				ene.SpAtk();
-				pla.SpAtk();
-				if ((pla.GetSkill(false) == 2)) {
+				Data_SpAtk(&ene);
+				Data_SpAtk(&pla);
+				if ((Data_GetSkill(&pla, false) == 2)) {
 					sk2();
 				}
 				ent;
 				enttier;
 				sk1cp;
 				printf("%sの特殊攻撃!! %sの特殊攻撃!!\n", name, charbox);
-				pla.Decr();
-				ene.Decr();
+				Data_Decr(&pla);
+				Data_Decr(&ene);
 				Perform(2);
 				c23ptc();
 			}
@@ -1150,28 +1150,28 @@ int main(void)
 		else if ((plaCommand == 2) && (eneCommand == 2)) {//特殊　回避
 			if (spsk1 < 0) {
 				printf("%sは%sの灼熱の炎で燃やされている!!\n", charbox, name);
-				pla.Weak();
-				pla.Decr();
+				Data_Weak(&pla);
+				Data_Decr(&pla);
 				spsk1 = 0;
 			}
 			else {
-				if (randnum(100) < ene.GetAvoidPer() / 2) {
-					ene.Heal();
-					ene.Shield();
-					if (ene.GetDmg() < 0)ene.SetDmg(ene.GetDmg() / 3, D_EQUAL);
-					pla.Boost();
+				if (randnum(100) < Data_GetAvoidPer(&ene) / 2) {
+					Data_Heal(&ene);
+					Data_Shield(&ene);
+					if (Data_GetDmg(&ene) < 0)Data_SetDmg(&ene, Data_GetDmg(&ene) / 3, D_EQUAL);
+					Data_Boost(&pla);
 					printf("%sの特殊攻撃!! しかし%sの回避行動によって回避された。\n", name, charbox);
 					decc23();
 					Perform(20);
 				}
 				else {
-					pla.SpAtk();
-					if ((pla.GetSkill(false) == 2)) {
+					Data_SpAtk(&pla);
+					if ((Data_GetSkill(&pla, false) == 2)) {
 						sk2();
 					}
 					sk1cp;
 					printf("%sの特殊攻撃!! %sは回避に失敗した!!\n", name, charbox);
-					pla.Decr();
+					Data_Decr(&pla);
 					Perform(2);
 					Perform(21);
 					c23ptc();
@@ -1181,13 +1181,13 @@ int main(void)
 		else if ((plaCommand == 2) && (eneCommand == 3)) {//特殊　壁
 			if (spsk1 < 0) {
 				printf("%sは%sの灼熱の炎で燃やされている!!\n", charbox, name);
-				pla.Weak();
-				pla.Decr();
+				Data_Weak(&pla);
+				Data_Decr(&pla);
 				spsk1 = 0;
 			}
 			else {
-				ene.Ref();
-				if (data1[Mill] != 1)pla.Boost();
+				Data_Ref(&ene);
+				if (data1[Mill] != 1)Data_Boost(&pla);
 				painin();
 				printf("%sの特殊攻撃!! しかし%sの特殊攻撃壁によって反射された。\n", name, charbox);
 				decc23();
@@ -1195,72 +1195,72 @@ int main(void)
 		}
 		/******************************************************************************************************************/
 		else if ((plaCommand == 3) && (eneCommand == 0)) {//回避　通常
-			if (randnum(100) < (pla.GetAvoidPer()) && !plaCruciFlg) {
-				pla.Shield();
-				pla.Heal();
-				if (pla.GetDmg() < 0)pla.SetDmg(pla.GetDmg() / 2, D_EQUAL);
-				ene.Boost();
+			if (randnum(100) < (Data_GetAvoidPer(&pla)) && !plaCruciFlg) {
+				Data_Shield(&pla);
+				Data_Heal(&pla);
+				if (Data_GetDmg(&pla) < 0)Data_SetDmg(&pla, Data_GetDmg(&pla) / 2, D_EQUAL);
+				Data_Boost(&ene);
 				espain();
 				printf("%sの通常攻撃!! しかし%sは攻撃を回避した!!\n", charbox, name);
 				Perform(3);
 				Perform(24);
 			}
 			else {
-				ene.Atk();
+				Data_Atk(&ene);
 				printf("%sの通常攻撃!! %sは回避に失敗した。\n", charbox, name);
-				ene.Decr();
+				Data_Decr(&ene);
 			}
 		}
 		else if ((plaCommand == 3) && (eneCommand == 1)) {//回避　特殊
 			ent;
 			enttier;
-			if (randnum(100) < pla.GetAvoidPer() / 2 && !plaCruciFlg) {
-				pla.Shield();
-				pla.Heal();
-				if (pla.GetDmg() < 0)pla.SetDmg(pla.GetDmg() / 3, D_EQUAL);
-				ene.Boost();
+			if (randnum(100) < Data_GetAvoidPer(&pla) / 2 && !plaCruciFlg) {
+				Data_Shield(&pla);
+				Data_Heal(&pla);
+				if (Data_GetDmg(&pla) < 0)Data_SetDmg(&pla, Data_GetDmg(&pla) / 3, D_EQUAL);
+				Data_Boost(&ene);
 				espain();
 				printf("%sの特殊攻撃!! %sは回避した!!\n", charbox, name);
 				Perform(3);
 				Perform(24);
 			}
 			else {
-				ene.SpAtk();
+				Data_SpAtk(&ene);
 				printf("%sの特殊攻撃!! %sは回避に失敗してしまった。\n", charbox, name);
-				ene.Decr();
+				Data_Decr(&ene);
 			}
 		}
 		else if ((plaCommand == 3) && (eneCommand == 2)) {//回避　回避
-			pla.Heal();
-			ene.Heal();
-			pla.Shield();
-			ene.Shield();
+			Data_Heal(&pla);
+			Data_Heal(&ene);
+			Data_Shield(&pla);
+			Data_Shield(&ene);
 			espain();
 			printf("%sと%sの回避行動… お互いに睨みあっている。\n", name, charbox);
 			Perform(24);
 		}
 		else if ((plaCommand == 3) && (eneCommand == 3)) {//回避　壁
-			pla.Shield();
-			pla.Heal();
+			Data_Shield(&pla);
+			Data_Heal(&pla);
 			painin();
 			printf("%sの回避行動!! %sは特殊反射の構えに入っている。\n", name, charbox);
 			Perform(24);
 		}
 		/******************************************************************************************************************/
 		else if ((plaCommand == 4) && (eneCommand == 0)) {//壁　通常
-			ene.Atk();
+			Data_Atk(&ene);
 			printf("%sは特殊反射の構えに入っている… %sの通常攻撃!!\n", name, charbox);
-			ene.Decr();
+			Data_Decr(&ene);
 		}
 		else if ((plaCommand == 4) && (eneCommand == 1)) {//壁　特殊
-			pla.Ref();
-			ene.Boost();
+			Data_Ref(&pla);
+			Data_Boost(&ene);
 			printf("%sの特殊攻撃!! しかし%sの特殊反射壁によって反射した!!\n", charbox, name);
 			Perform(4);
 		}
 		else if ((plaCommand == 4) && (eneCommand == 2)) {//壁　回避
-			ene.Heal();
-			ene.Shield();
+			Data_Heal(&ene);
+			Data_Shield(&ene);
 			printf("%sは特殊反射の構えに入っている… %sは回避運動をしている…\n", name, charbox);
 		}
 		else if ((plaCommand == 4) && (eneCommand == 3)) {//壁　壁
@@ -1268,10 +1268,10 @@ int main(void)
 			printf("お互いに睨みあっている\n");
 		}
 		/******************************************************************************************************************/
-		if ((T.TurnRemains()) <= 5 && (T.TurnRemains() >= 0)) {
-			printf("\n\aセットまであと%dターン\n\n", T.TurnRemains());
+		if ((TurnMan_TurnRemains(&T)) <= 5 && (TurnMan_TurnRemains(&T) >= 0)) {
+			printf("\n\aセットまであと%dターン\n\n", TurnMan_TurnRemains(&T));
 		}
-		if (T.TurnRemains() == 0) {
+		if (TurnMan_TurnRemains(&T) == 0) {
 			printf("\nセット!!\n");
 			set_flg = true;
 		}
@@ -1279,33 +1279,33 @@ int main(void)
 		if (pen > 4) { 
 			Perform(25);
 		}
-		//		if ((T.GetTurn() <= 0) && (end == 1))end = 0, dmg[0] = 100000000, dmg[1] = 100000000, totalpo = totalpo + 3000, chardata[0].Dmgper = 1000, chardata[1].Dmgper = 1000, turn = 75;
+		//		if ((TurnMan_GetTurn(&T) <= 0) && (end == 1))end = 0, dmg[0] = 100000000, dmg[1] = 100000000, totalpo = totalpo + 3000, chardata[0].Dmgper = 1000, chardata[1].Dmgper = 1000, turn = 75;
 		/*敵スキル処理*/
-		switch (ene.GetSkill(false)) {
+		switch (Data_GetSkill(&ene, false)) {
 		case 0:
 			break;
 		case 1:
-			if (ene.GetDmg() > 0) {
-				ene.SetPlusAT(1, D_PLUS);
-				if (ene.GetPlusAT() > 10) {
-					ene.SetPlusAT(10, D_EQUAL);
+			if (Data_GetDmg(&ene) > 0) {
+				Data_SetPlusAT(&ene, 1, D_PLUS);
+				if (Data_GetPlusAT(&ene) > 10) {
+					Data_SetPlusAT(&ene, 10, D_EQUAL);
 				}
-				ene.SetDmgPer(2, D_PLUS);
+				Data_SetDmgPer(&ene, 2, D_PLUS);
 			}
 			break;
 		case 2:
 			timer(1);
-			if ((pla.GetDmg() > 0) && ((eneCommandBef == 0) || (eneCommandBef == 1))) {
+			if ((Data_GetDmg(&pla) > 0) && ((eneCommandBef == 0) || (eneCommandBef == 1))) {
 				if (randnum(2) == 0 || data2[Ecnt] == 0) {
 					data2[Ecnt]++;
 					printf("%sは力をためている…\n", charbox);
 				}
 				else {
-					for (a = 0, b = ene.GetAT(); a < data2[Ecnt]; a++) {
+					for (a = 0, b = Data_GetAT(&ene); a < data2[Ecnt]; a++) {
 						b = (int)(b * 1.5);
 					}
 					data2[Ecnt] = 0;
-					pla.SetDmg(ene.Dmgd(b), D_PLUS);
+					Data_SetDmg(&pla, Data_Dmgd(&ene, b), D_PLUS);
 					printf("%sは力を開放した。\n", charbox);
 
 				}
@@ -1315,10 +1315,10 @@ int main(void)
 			break;
 		case 4:
 			timer(1);
-			if (pla.GetDmg() > 0) {
+			if (Data_GetDmg(&pla) > 0) {
 				if (randnum(100) <= data2[Ecnt]) {
 					Mres[0] = 0;
-					pla.SetDmg(pla.GetHP() + pla.GetShieldNum(), D_EQUAL);
+					Data_SetDmg(&pla, Data_GetHP(&pla) + Data_GetShieldNum(&pla), D_EQUAL);
 					printf("%sのスキルにより%sは即死した。\n", charbox, name);
 				}
 				else {
@@ -1330,16 +1330,16 @@ int main(void)
 		case 5:
 			break;
 		case 6:
-			ene.SetPlusAT(1, D_PLUS);
-			ene.SetCritper(2, D_PLUS);
+			Data_SetPlusAT(&ene, 1, D_PLUS);
+			Data_SetCritper(&ene, 2, D_PLUS);
 			break;
 		case 7:
-			if (ene.GetDmg() > 0) {
-				ene.SetDmgPer(1, D_MINUS);
+			if (Data_GetDmg(&ene) > 0) {
+				Data_SetDmgPer(&ene, 1, D_MINUS);
 			}
 			break;
 		case 8:
-			if ((((eneCommandBef == 0) || (eneCommandBef == 1)) && (pla.GetDmg() > 0))) {
+			if ((((eneCommandBef == 0) || (eneCommandBef == 1)) && (Data_GetDmg(&pla) > 0))) {
 				if (randnum(100) <= argePer) {
 					if ((data1[Mill] != 0) && (data1[Mill] != 4)) {
 						data1[Mill] = 4;
@@ -1371,7 +1371,7 @@ int main(void)
 			}
 			if (data1[Mill] == 1) {
 				printf("力が衰えてゆく…\n");
-				pla.SetAT(2, D_MINUS);
+				Data_SetAT(&pla, 2, D_MINUS);
 				illcnt--;
 				if (illcnt <= 0) {
 					data1[Mill] = 0;
@@ -1381,7 +1381,7 @@ int main(void)
 			}
 			else if (data1[Mill] == 2) {
 				printf("体力が衰えてゆく…\n");
-				pla.SetDmg((int)(pla.GetHP() * 0.1), D_PLUS);
+				Data_SetDmg(&pla, (int)(Data_GetHP(&pla) * 0.1), D_PLUS);
 				illcnt--;
 				if (illcnt <= 0) {
 					data1[Mill] = 0;
@@ -1404,18 +1404,18 @@ int main(void)
 				randchar(36);
 				printf("\n");
 				plaCruciFlg = 1;
-				if ((pla.GetDmg() >= 0) && (ene.GetDmg() >= 0)) {
-					pla.SetDmg(pla.GetDmg() + ene.GetDmg(), D_EQUAL);
-					ene.SetDmg(0, D_EQUAL);
+				if ((Data_GetDmg(&pla) >= 0) && (Data_GetDmg(&ene) >= 0)) {
+					Data_SetDmg(&pla, Data_GetDmg(&pla) + Data_GetDmg(&ene), D_EQUAL);
+					Data_SetDmg(&ene, 0, D_EQUAL);
 				}
-				else if ((pla.GetDmg() < 0) && (ene.GetDmg() <= 0)) {
-					ene.SetDmg(pla.GetDmg() + ene.GetDmg(), D_EQUAL);
-					pla.SetDmg(0, D_EQUAL);
+				else if ((Data_GetDmg(&pla) < 0) && (Data_GetDmg(&ene) <= 0)) {
+					Data_SetDmg(&ene, Data_GetDmg(&pla) + Data_GetDmg(&ene), D_EQUAL);
+					Data_SetDmg(&pla, 0, D_EQUAL);
 				}
-				else if ((pla.GetDmg() <= 0) && (ene.GetDmg() >= 0)) {
-					a = pla.GetDmg();
-					pla.SetDmg(ene.GetDmg(), D_EQUAL);
-					ene.SetDmg(a, D_EQUAL);
+				else if ((Data_GetDmg(&pla) <= 0) && (Data_GetDmg(&ene) >= 0)) {
+					a = Data_GetDmg(&pla);
+					Data_SetDmg(&pla, Data_GetDmg(&ene), D_EQUAL);
+					Data_SetDmg(&ene, a, D_EQUAL);
 				}
 				illcnt--;
 				if (illcnt <= 0) {
@@ -1427,159 +1427,159 @@ int main(void)
 			}
 			break;
 		case 9:
-			ene.SetShieldNum(10, D_PLUS);
+			Data_SetShieldNum(&ene, 10, D_PLUS);
 			break;
 		case 10:
 			break;
 		case 11:
-			if (randnum((int)(pla.GetHpPer() * 200.0)) == 0 && pla.GetDmg() > 0) {
+			if (randnum((int)(Data_GetHpPer(&pla) * 200.0)) == 0 && Data_GetDmg(&pla) > 0) {
 				printf("凄まじい衝撃波は%sを吹き飛ばした。\n", name);
 				Mres[0] = 0;
-				pla.SetDmg(pla.GetHP() + pla.GetShieldNum(), D_EQUAL);
+				Data_SetDmg(&pla, Data_GetHP(&pla) + Data_GetShieldNum(&pla), D_EQUAL);
 			}
 			break;
 		}
-		pla.Revenge();
-		ene.Revenge();
-		/*if (end != 1)*/T.PlusTurn();//ターン増加
+		Data_Revenge(&pla);
+		Data_Revenge(&ene);
+		/*if (end != 1)*/TurnMan_PlusTurn(&T);//ターン増加
 //		if (end == 1)turn--;//ターン減少
-		if (pla.GetDmg() > 0) {
-			DM.SetData(2);
+		if (Data_GetDmg(&pla) > 0) {
+			DifferentManager_SetData(&DM, 2);
 		}
-		if (ene.GetDmg() > 0) {
-			DM.SetData(1);
+		if (Data_GetDmg(&ene) > 0) {
+			DifferentManager_SetData(&DM, 1);
 		}
-		DM.CalcData();
-		if (pla.GetDmg() > 0) {
-			rageHP[0][1] = rageHP[0][1] + pla.GetDmg();
+		DifferentManager_CalcData(&DM);
+		if (Data_GetDmg(&pla) > 0) {
+			rageHP[0][1] = rageHP[0][1] + Data_GetDmg(&pla);
 		}
-		if (ene.GetDmg() > 0) {
-			rageHP[1][1] = rageHP[1][1] + ene.GetDmg();
+		if (Data_GetDmg(&ene) > 0) {
+			rageHP[1][1] = rageHP[1][1] + Data_GetDmg(&ene);
 		}
-		if ((SGM.GetSf(Ene)) && ((eneCommandBef == 0) || (eneCommandBef == 1)) && (pla.GetDmg() > 0)) {
+		if ((SGManage_GetSf(&SGM, Ene)) && ((eneCommandBef == 0) || (eneCommandBef == 1)) && (Data_GetDmg(&pla) > 0)) {
 			fcred;
 			printf("\a%sは怯んだ!!\n", name);
 			SetColor();
-			pla.Crit();
-			SGM.ClearSF(Ene);
+			Data_Crit(&pla);
+			SGManage_ClearSF(&SGM, Ene);
 		}
-		else if ((SGM.GetSf(Ene)) && ((eneCommandBef == 0) || (eneCommandBef == 1))) {
-			SGM.ClearSF(Ene);
+		else if ((SGManage_GetSf(&SGM, Ene)) && ((eneCommandBef == 0) || (eneCommandBef == 1))) {
+			SGManage_ClearSF(&SGM, Ene);
 		}
-		if ((SGM.GetSf(Pla)) && ((plaCommandBef == 1) || (plaCommandBef == 2)) && (ene.GetDmg() > 0)) {
+		if ((SGManage_GetSf(&SGM, Pla)) && ((plaCommandBef == 1) || (plaCommandBef == 2)) && (Data_GetDmg(&ene) > 0)) {
 			fcred;
 			printf("\a%sは怯んだ!!\n", charbox);
 			SetColor();
-			ene.Crit();
+			Data_Crit(&ene);
 			Perform(5);
 			pain = 0;
-			SGM.ClearSF(Pla);
+			SGManage_ClearSF(&SGM, Pla);
 		}
-		else if ((SGM.GetSf(Pla)) && ((plaCommandBef == 1) || (plaCommandBef == 2))) {
-			SGM.ClearSF(Pla);
+		else if ((SGManage_GetSf(&SGM, Pla)) && ((plaCommandBef == 1) || (plaCommandBef == 2))) {
+			SGManage_ClearSF(&SGM, Pla);
 		}
-		if ((ene.GetSkill(false) == 10) && (ene.GetDmg() > 0))pain = pain + (int)(ene.GetDmg() * 0.1);
-		if (slowpain == 1)pla.SetDmg(pain, D_PLUS), printf("苦しみが%sを襲う!!\n", name);
+		if ((Data_GetSkill(&ene, false) == 10) && (Data_GetDmg(&ene) > 0))pain = pain + (int)(Data_GetDmg(&ene) * 0.1);
+		if (slowpain == 1)Data_SetDmg(&pla, pain, D_PLUS), printf("苦しみが%sを襲う!!\n", name);
 		if (slowpain == 2)slowpain = 1;
-		if ((ene.GetSkill(false) == 5) && (ene.GetDmg() > 50) && (ene.GetShieldNum() > 0)) {
+		if ((Data_GetSkill(&ene, false) == 5) && (Data_GetDmg(&ene) > 50) && (Data_GetShieldNum(&ene) > 0)) {
 			printf("敵のスキルによりダメージが吸収された!!\n");
-			ene.SetDmg(50, D_EQUAL);
+			Data_SetDmg(&ene, 50, D_EQUAL);
 			data2[Ecnt]++;
 		}
-		pla.CalDmg();
-		ene.CalDmg();
-		if (ene.GetTotalDmg() >= 200) {
+		Data_CalDmg(&pla);
+		Data_CalDmg(&ene);
+		if (Data_GetTotalDmg(&ene) >= 200) {
 			Perform(18);
 		}
-		else if (ene.GetTotalDmg() >= 100) {
+		else if (Data_GetTotalDmg(&ene) >= 100) {
 			Perform(17);
 		}
-		if (pla.GetTotalDmg() > 0) {
+		if (Data_GetTotalDmg(&pla) > 0) {
 			printf("%sに", name);
-			if (pla.GetTotalDmg() >= 200) {
+			if (Data_GetTotalDmg(&pla) >= 200) {
 				fcred;
 			}
-			else if (pla.GetTotalDmg() >= 100) {
+			else if (Data_GetTotalDmg(&pla) >= 100) {
 				fcyellow;
 			}
-			printf("%d", pla.GetTotalDmg());
+			printf("%d", Data_GetTotalDmg(&pla));
 			SetColor();
 			printf("ダメージ!!");
 		}
-		else if (pla.GetTotalDmg() < 0) {
+		else if (Data_GetTotalDmg(&pla) < 0) {
 			printf("%sは", name);
 			fccyan;
-			printf("%d", pla.GetTotalDmg() * -1);
+			printf("%d", Data_GetTotalDmg(&pla) * -1);
 			SetColor();
 			printf("回復!!");
 		}
 		printf("\n");
-		if (ene.GetTotalDmg() > 0) {
+		if (Data_GetTotalDmg(&ene) > 0) {
 			printf("%sに", charbox);
-			if (ene.GetTotalDmg() >= 200) {
+			if (Data_GetTotalDmg(&ene) >= 200) {
 				fcred;
 			}
-			else if (ene.GetTotalDmg() >= 100) {
+			else if (Data_GetTotalDmg(&ene) >= 100) {
 				fcyellow;
 			}
-			printf("%d", ene.GetTotalDmg());
+			printf("%d", Data_GetTotalDmg(&ene));
 			SetColor();
 			printf("ダメージ!!");
 		}
-		else if (ene.GetTotalDmg() < 0) {
+		else if (Data_GetTotalDmg(&ene) < 0) {
 			printf("%sは", charbox);
 			fccyan;
-			printf("%d", ene.GetTotalDmg() * -1);
+			printf("%d", Data_GetTotalDmg(&ene) * -1);
 			SetColor();
 			printf("回復!!");
 		}
 		printf("\n");
 		/*****************************************ダメージ処理************************************************/
-		pla.Dmg();
-		ene.Dmg();
-		if (ene.GetDmg() > 0) {
-			calcDmg += ene.GetTotalDmg();
+		Data_Dmg(&pla);
+		Data_Dmg(&ene);
+		if (Data_GetDmg(&ene) > 0) {
+			calcDmg += Data_GetTotalDmg(&ene);
 		}
-		pla.ResetDmg();
-		ene.ResetDmg();
-		if (pla.GetHpPer() == 1.0) { Perform(6); }
+		Data_ResetDmg(&pla);
+		Data_ResetDmg(&ene);
+		if (Data_GetHpPer(&pla) == 1.0) { Perform(6); }
 		/*********************************************end****************************************************/
-		if ((nofi == 6) && ((pla.GetHpPer()) <= 0.5)) {
-			pla.SetHP((int)(pla.GetMaxHP() * 0.1), D_PLUS);
+		if ((nofi == 6) && ((Data_GetHpPer(&pla)) <= 0.5)) {
+			Data_SetHP(&pla, (int)(Data_GetMaxHP(&pla) * 0.1), D_PLUS);
 			nofi = 0;
 			printf("アイテムの能力でHPを回復!!\n");
 		}
-		if ((nofi == 8) && ((pla.GetHpPer()) <= 0.2)) {
-			pla.SetMaxHP(pla.GetHP(), D_EQUAL);
+		if ((nofi == 8) && ((Data_GetHpPer(&pla)) <= 0.2)) {
+			Data_SetMaxHP(&pla, Data_GetHP(&pla), D_EQUAL);
 			nofi = 0;
 			printf("アイテムの能力で最大HPを固定!!\n");
 		}
-		if (pla.GetHP() + pla.GetShieldNum() < (ene.GetAT() * pla.GetDmgPer() / 100)) { Perform(7); }
-		if ((rageHP[0][0] <= rageHP[0][1]) && rageflg[0] == false && pla.GetHP() > 0) {
-			ene.SetDmgPer(50, D_PLUS);
-			ene.SetCritper(25, D_PLUS);
+		if (Data_GetHP(&pla) + Data_GetShieldNum(&pla) < (Data_GetAT(&ene) * Data_GetDmgPer(&pla) / 100)) { Perform(7); }
+		if ((rageHP[0][0] <= rageHP[0][1]) && rageflg[0] == false && Data_GetHP(&pla) > 0) {
+			Data_SetDmgPer(&ene, 50, D_PLUS);
+			Data_SetCritper(&ene, 25, D_PLUS);
 			rageflg[0] = true;
 			rageflg[1] = true;
 			printf("\a%sは激怒した!!\n", name);
 			Perform(10);
 		}
-		if ((rageHP[1][0] <= rageHP[1][1]) && rageflg[1] == false && ene.GetHP() > 0) {
-			pla.SetDmgPer(50, D_PLUS);
-			pla.SetCritper(25, D_PLUS);
+		if ((rageHP[1][0] <= rageHP[1][1]) && rageflg[1] == false && Data_GetHP(&ene) > 0) {
+			Data_SetDmgPer(&pla, 50, D_PLUS);
+			Data_SetCritper(&pla, 25, D_PLUS);
 			rageflg[0] = true;
 			rageflg[1] = true;
 			printf("\a%sは激怒した!!\n", charbox);
 		}
-		if ((ene.GetSkill(false) == 3) && (ene.GetHP() <= ene.GetMaxHP() / 2)) {
-			ene.SetAT(ene.GetAT() / 2, D_PLUS);
-			ene.SetMaxHP(ene.GetHP(), D_EQUAL);
+		if ((Data_GetSkill(&ene, false) == 3) && (Data_GetHP(&ene) <= Data_GetMaxHP(&ene) / 2)) {
+			Data_SetAT(&ene, Data_GetAT(&ene) / 2, D_PLUS);
+			Data_SetMaxHP(&ene, Data_GetHP(&ene), D_EQUAL);
 			printf("%sは分裂した!!\n", charbox);
 		}
 		datalimit(1);
 		if (reborneflg == 1)reborneflg = 0;
-		if ((pla.GetHP() <= 0) && (data1[Mreborn] > 0)) {
+		if ((Data_GetHP(&pla) <= 0) && (data1[Mreborn] > 0)) {
 			printf("\a%sは復活した!!\n", name);
-			pla.SetHP(1, D_EQUAL);
+			Data_SetHP(&pla, 1, D_EQUAL);
 			data1[Mreborn] = data1[Mreborn] - 1;
 			reborneflg = 1;
 		}
@@ -1589,43 +1589,43 @@ int main(void)
 					turn = turn / 4;
 					printf("\aバグ発生!!\n");
 				}*/
-		pla.PlusAvoidCnt();
-		ene.PlusAvoidCnt();
-		SGM.PlusNowSG(1, Pla);
-		SGM.PlusNowSG(1, Ene);
+		Data_PlusAvoidCnt(&pla);
+		Data_PlusAvoidCnt(&ene);
+		SGManage_PlusNowSG(&SGM, 1, Pla);
+		SGManage_PlusNowSG(&SGM, 1, Ene);
 		timer(450);
 		/********************************************************************/
 		/********************************************************************/
-		if ((pla.GetHP() <= 0 || ene.GetHP() <= 0) || set_flg) {
+		if ((Data_GetHP(&pla) <= 0 || Data_GetHP(&ene) <= 0) || set_flg) {
 			fcclear;
-			if (EM.GetEi() == 9) {
+			if (EnemyManage_GetEi(&EM) == 9) {
 				dislike = dislike - 1;
 				randchar(1000);
 				dataSave();
 				exit(1);
 			}
-			if (pla.GetHP() <= 0 && ene.GetHP() > 0) {
+			if (Data_GetHP(&pla) <= 0 && Data_GetHP(&ene) > 0) {
 				wl = LOSE;
 			}
-			else if (ene.GetHP() <= 0 && pla.GetHP() > 0) {
+			else if (Data_GetHP(&ene) <= 0 && Data_GetHP(&pla) > 0) {
 				wl = WIN;
 			}
-			else if ((pla.GetHP() <= 0 && ene.GetHP() <= 0) || (set_flg)) {
+			else if ((Data_GetHP(&pla) <= 0 && Data_GetHP(&ene) <= 0) || (set_flg)) {
 				wl = DRAW;
 			}
-			APS.CalcStreak(wl);
+			APSN_CalcStreak(&APS, wl);
 			if (wl > 0) {
-				DM.PlusTotal_b();
+				DifferentManager_PlusTotal_b(&DM);
 				switch (wl) {
 				case LOSE:
 					fccyan;
 					printf("\nlose\n");
 					fcclear;
-					if ((rageHP[1][0] - (ene.GetHP() + ene.GetShieldNum())) / rageHP[1][0] < 1.0) {
-						DM.SetTena((float)(rageHP[1][0] - (ene.GetHP() + ene.GetShieldNum())) / rageHP[1][0] * 100);
+					if ((rageHP[1][0] - (Data_GetHP(&ene) + Data_GetShieldNum(&ene))) / rageHP[1][0] < 1.0) {
+						DifferentManager_SetTena(&DM, (float)(rageHP[1][0] - (Data_GetHP(&ene) + Data_GetShieldNum(&ene))) / rageHP[1][0] * 100);
 					}
 					else {
-						DM.SetTena(100.0);
+						DifferentManager_SetTena(&DM, 100.0);
 					}
 					break;
 
@@ -1635,11 +1635,11 @@ int main(void)
 					fcclear;
 					Perform(8);
 					Perform(16);
-					if ((pla.GetSkill(false) == 1) && (spsk1 == 0)) {
+					if ((Data_GetSkill(&pla, false) == 1) && (spsk1 == 0)) {
 						Perform(15);
 					}
 					liker();
-					DM.SetTena((float)(pla.GetHP() + pla.GetShieldNum()) / pla.GetMaxHP() * 100);
+					DifferentManager_SetTena(&DM, (float)(Data_GetHP(&pla) + Data_GetShieldNum(&pla)) / Data_GetMaxHP(&pla) * 100);
 					break;
 
 				case DRAW:
@@ -1647,15 +1647,15 @@ int main(void)
 					printf("\ndraw\n");
 					fcclear;
 					liker();
-					DM.SetTena(0.0);
+					DifferentManager_SetTena(&DM, 0.0);
 					break;
 				}
 				printf("\a評価:\n");
 				printf("\"支配\":");
 				for (a = 1; a <= 10; a++) {
 					timer(50);
-					if (DM.GetTrueDomi() < DM.GetE(1)) {
-						if (DM.GetPerc(0) * 10.0 >= (float)a) {
+					if (DifferentManager_GetTrueDomi(&DM) < DifferentManager_GetE(&DM, 1)) {
+						if (DifferentManager_GetPerc(&DM, 0) * 10.0 >= (float)a) {
 							fcgreen;
 							printf("━━");
 							fcclear;
@@ -1671,11 +1671,11 @@ int main(void)
 						fcclear;
 					}
 				}
-				printf("%dpts/%dpts", (int)DM.GetTrueDomi(), DM.GetE(1));
+				printf("%dpts/%dpts", (int)DifferentManager_GetTrueDomi(&DM), DifferentManager_GetE(&DM, 1));
 				printf("\n\"執念\":");
 				for (a = 1; a <= 10; a++) {
 					timer(50);
-					if (DM.GetPerc(1) * 10 >= (float)a) {
+					if (DifferentManager_GetPerc(&DM, 1) * 10 >= (float)a) {
 						fcgreen;
 						printf("━━");
 						fcclear;
@@ -1685,11 +1685,11 @@ int main(void)
 						printf("━━");
 					}
 				}
-				printf("%dpts/%dpts", (int)DM.GetTena(), DM.GetE(2));
+				printf("%dpts/%dpts", (int)DifferentManager_GetTena(&DM), DifferentManager_GetE(&DM, 2));
 				printf("\n\"演出\":");
 				for (a = 1; a <= 10; a++) {
 					timer(50);
-					if (DM.GetPerc(2) * 10 >= (float)a) {
+					if (DifferentManager_GetPerc(&DM, 2) * 10 >= (float)a) {
 						fcgreen;
 						printf("━━");
 						fcclear;
@@ -1699,27 +1699,27 @@ int main(void)
 						printf("━━");
 					}
 				}
-				printf("%dpts/%dpts\n", DM.GetPerf(), DM.GetE(3));
+				printf("%dpts/%dpts\n", DifferentManager_GetPerf(&DM), DifferentManager_GetE(&DM, 3));
 				b = 0;
-				if (DM.GetTrueDomi() >= DM.GetE(1))b++;
-				if (DM.GetTena() >= DM.GetE(2))b++;
-				if (DM.GetPerf() >= DM.GetE(3))b++;
+				if (DifferentManager_GetTrueDomi(&DM) >= DifferentManager_GetE(&DM, 1))b++;
+				if (DifferentManager_GetTena(&DM) >= DifferentManager_GetE(&DM, 2))b++;
+				if (DifferentManager_GetPerf(&DM) >= DifferentManager_GetE(&DM, 3))b++;
 				if (b >= 3)s_rate++;
-				dominated += (int)DM.GetDomi();
-				APS.SetRateClass(wl);
+				dominated += (int)DifferentManager_GetDomi(&DM);
+				APSN_SetRateClass(&APS, wl);
 				/*ポイント計算*/
-				totalpo = (unsigned int)((DM.GetDomi() + DM.GetPerf() * 10) * (1.0 + DM.GetTena() / 100));
+				totalpo = (unsigned int)((DifferentManager_GetDomi(&DM) + DifferentManager_GetPerf(&DM) * 10) * (1.0 + DifferentManager_GetTena(&DM) / 100));
 				/**************/
 				if (nofi == 2)totalpo = totalpo * 2, printf("アイテムの効果で取得経験値+100%%\n");
 				if ((wl != WIN) && (b >= 3)) {
-					if ((((stgProgress > 0) && (EM.GetEi() == stgProgress + 1)) || ((stgProgress == 0) && (EM.GetEi() <= 1))) && (stgProgress <= 6)) {
+					if ((((stgProgress > 0) && (EnemyManage_GetEi(&EM) == stgProgress + 1)) || ((stgProgress == 0) && (EnemyManage_GetEi(&EM) <= 1))) && (stgProgress <= 6)) {
 						stgProgress++;
 						printf("奥に進んだ!!\n");
 					}
 				}
 				//				data.s0 = data.s0 + skpt;
-				DM.SetData0(DM.CallData0() + skpt);
-				skpt = (int)DM.CallData0();
+				DifferentManager_SetData0(&DM, DifferentManager_CallData0(&DM) + skpt);
+				skpt = (int)DifferentManager_CallData0(&DM);
 				if ((skpt > MAX_SKPT) && (ac >= 4)) {
 					skpt = MAX_SKPT;
 					fcyellow;
@@ -1749,25 +1749,25 @@ int main(void)
 				}
 				switch (wl) {
 				case LOSE:
-					printf("\a敵の勝利… 敵HP:%d\n", ene.GetHP());
+					printf("\a敵の勝利… 敵HP:%d\n", Data_GetHP(&ene));
 					wlpattern[1]++;
 					break;
 
 				case WIN:
-					if ((((stgProgress > 0) && (EM.GetEi() == stgProgress + 1)) || ((stgProgress == 0) && (EM.GetEi() <= 1))) && (stgProgress <= 6)) {
+					if ((((stgProgress > 0) && (EnemyManage_GetEi(&EM) == stgProgress + 1)) || ((stgProgress == 0) && (EnemyManage_GetEi(&EM) <= 1))) && (stgProgress <= 6)) {
 						stgProgress++;
 						printf("奥に進んだ!!\n");
 					}
-					if (EM.GetEi() == 7) {//次ステージへ
+					if (EnemyManage_GetEi(&EM) == 7) {//次ステージへ
 						printf("記憶の深層に足を進める…\n");
 						nextStage();
 						stage++;
 					}
-					if (EM.GetEi() == 8) {
+					if (EnemyManage_GetEi(&EM) == 8) {
 						if (itemn[10] < 7)itemn[10]++;
 						printf("喜楽の記憶を手に入れた!!\n");
 					}
-					printf("\a%sの勝利!! 残りHP:%d\n", name, pla.GetHP());
+					printf("\a%sの勝利!! 残りHP:%d\n", name, Data_GetHP(&pla));
 					wlpattern[0]++;
 					break;
 
@@ -1789,8 +1789,8 @@ int main(void)
 				printf("現在のポイント:%d +%d\n\n", fpo, fpo - oldPo);
 				printf("スキルレベル:%d\n", (ac + 1));
 				printf("スキルポイント:%.0f%%\n\n", (skpt / (float)MAX_SKPT * 100.0));
-				sklLv[pla.GetSkill(true) - 1] = ac;
-				sklXp[pla.GetSkill(true) - 1] = skpt;
+				sklLv[Data_GetSkill(&pla, true) - 1] = ac;
+				sklXp[Data_GetSkill(&pla, true) - 1] = skpt;
 				a = 0;
 				calLV(data1[Mxp], &data1[MLV]);
 				printf("現在のLV:%d (+%d)\n\n", data1[MLV], (data1[MLV] - oldLvl));
@@ -1806,16 +1806,16 @@ int main(void)
 				itemc(WRITE);
 				dataSave();
 #ifdef OUT_AI_RATE
-				printf("\nAIレート:%d\n", APS.GetAIrate());
+				printf("\nAIレート:%d\n", APSN_GetAIrate(&APS));
 				printf("変動:");
-				if (APS.GetAIDiff() >= 0) {
+				if (APSN_GetAIDiff(&APS) >= 0) {
 					fcgreen;
-					printf("+%d\n", APS.GetAIDiff());
+					printf("+%d\n", APSN_GetAIDiff(&APS));
 					fcclear;
 				}
 				else {
 					fcred;
-					printf("%d\n", APS.GetAIDiff());
+					printf("%d\n", APSN_GetAIDiff(&APS));
 					fcclear;
 				}
 				if (getRankChange() < 0) {

@@ -139,8 +139,19 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="ItemDatas.cpp" />
-    <ClCompile Include="TB.cpp" />
+    <ClCompile Include="ItemDatas.c" />
+    <ClCompile Include="TB.c" />
+    <ClCompile Include="Data.c" />
+    <ClCompile Include="Class.c" />
+    <ClCompile Include="TBAI.c" />
+    <ClCompile Include="Config.c" />
+    <ClCompile Include="shop.c" />
+    <ClCompile Include="ItemClass.c" />
+    <ClCompile Include="TBglobal.c" />
+    <ClCompile Include="GeneralFunctions.c" />
+    <ClCompile Include="Text.c" />
+    <ClCompile Include="MT.c" />
+    <ClCompile Include="TBfunc.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Config.h" />
