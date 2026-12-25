@@ -20,3 +20,4 @@
 #include"TBfunc.h"
 #include"shop.h"
 #include"ItemClass.h"
+#include"gamedata.h"

@@ -33,13 +33,7 @@ EnemyManage EM;
 
 void EnemyManage_Init(EnemyManage* self) {
 	memset(self, 0, sizeof(*self));
-	{
-		static const char entityname_initial[3][11][ENAMES] = { "ゾンビ", "狂犬", "ゴースト", "裏切者", "記憶の模倣", "悪夢", "邪神", "邪神Ⅱ", "霞んだ記憶", "確認不能", "闇の猟犬",/*stage 0*/
-		"フロート", "ナル", "実験体Ⅰ","あの世の使者", "アルジオロジー", "ボイド","フィニート" ,"エル", "霞んだ記憶", "確認不能", "闇の猟犬",/*stage 1*/
-		"偽りの希望", "", "", "", "", "", "", "", "霞んだ記憶", "確認不能", "闇の猟犬",/*stage 2*/
-	};
-		memcpy(self->entityname, entityname_initial, sizeof(self->entityname));
-	}
+	memcpy(self->entityname, enemyNameTable, sizeof(self->entityname));
 }
 
 int EnemyManage_GetEi(EnemyManage* self) {

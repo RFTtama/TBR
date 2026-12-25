@@ -5,16 +5,7 @@ shopManager shop;
 void shopManager_Init(shopManager* self) {
 	memset(self, 0, sizeof(*self));
 	self->abip = 6;
-	{
-		static const struct itemdata id_initial = { .name = { "奇妙な石", "瓶に入った血液", "期限の切れた薬品", "幸せの断片", "復活薬",
-		"回復薬","琥珀のかけら","救急キット","お医者さんキット","魔法のおまじない"}, .itemper = {
-			LEGENDARY, EPIQ, EPIQ, SUPER_REA, SUPER_REA, REA,
-			REA, REA, UN_COMMON, UN_COMMON
-		}, .itemPrice = {
-			40000, 50000, 36000, 40000, 30000, 25000, 32000, 16000, 16000, 14000
-		} };
-		self->id = id_initial;
-	}
+	self->id = shopItemInitial;
 }
 
 void shopManager_resetItemPer(shopManager* self) {

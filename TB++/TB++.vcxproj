@@ -156,6 +156,7 @@
     <ClCompile Include="load.c" />
     <ClCompile Include="save.c" />
     <ClCompile Include="rank.c" />
+    <ClCompile Include="gamedata.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Config.h" />
