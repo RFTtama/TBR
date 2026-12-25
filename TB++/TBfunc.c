@@ -346,12 +346,9 @@ int getRankDiv(void) {
 
 void story(char st[256], int delay) {
 	int a = 0;
-	while (1) {
+	while (a < 255 && st[a] != '\0') {
 		putchar(st[a]);
 		a++;
-		if (st[a] == '\0') {
-			break;
-		}
 		timer(delay);
 	}
 }
@@ -373,7 +370,7 @@ void SetColor(void) {
 
 void Perform(int tag) {
 	struct Cat {
-		char String[CNUM][5];
+		char String[CNUM][16];
 		int Point[CNUM];
 	}Cat = { {
 			"", "命中", "回避", "反射", "急所", "耐久", "耐久", "勝利", "", "逆上", "発動",
