@@ -22,6 +22,7 @@ add_executable(TB
     TB++/load.c
     TB++/save.c
     TB++/rank.c
+    TB++/gamedata.c
 )
 
 if(MSVC)
