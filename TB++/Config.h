@@ -1,5 +1,7 @@
 #pragma once
-#define TB_COMMAND_NUM 13
+enum {
+	TB_COMMAND_NUM = 13,
+};
 
 typedef struct tb_config {
 	FILE* cfgfile;

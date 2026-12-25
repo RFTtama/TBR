@@ -63,9 +63,9 @@ int main(void)
 		exit(1);
 	}
 	else if (dislike >= 1) {
-		fcyellow;
+		fcyellow();
 		printf("\a\nプレイ中にゲームを閉じるのは不正行為とみなされます\n");
-		fcclear;
+		fcclear();
 	}
 	if (stage == 0) {
 		printf("浅域\n");
@@ -77,9 +77,9 @@ int main(void)
 		printf("深域\n");
 	}
 	if (tb_config_getUnlocked(&cfg) == 1) {
-		fcyellow;
+		fcyellow();
 		printf("Developer mode\n");
-		fcclear;
+		fcclear();
 	}
 	if (Data_GetSkill(&pla, true) != 0) {
 		printf("別のスキルを選択しますか?\n");
@@ -203,7 +203,7 @@ int main(void)
 
 		case 3:
 			if (tb_config_getUnlocked(&cfg) == 1) {
-				fcyellow;
+				fcyellow();
 				printf("警告:開発者モードです");
 			}
 			printf("\n------------------------\n");
@@ -215,7 +215,7 @@ int main(void)
 			printf("ポイント: %d\n", fpo);
 			printf("ランク: ");
 			rank();
-			if (tb_config_getUnlocked(&cfg) == 1)fcyellow;
+			if (tb_config_getUnlocked(&cfg) == 1)fcyellow();
 			printf("区分け: %d\n", getRankDiv());
 			printf("確定ランク: %s\n", rankName[APSN_GetMaxAIdecideRank(&APS)]);
 			printf("区分け: %d\n", APSN_GetMaxAIdecideRankDiv(&APS));
@@ -233,7 +233,7 @@ int main(void)
 			printf("ストリーク: %d\n", APSN_GetStreak(&APS));
 			printf("切断数: %d\n", dislike);
 			printf("------------------------\n\n");
-			fcclear;
+			fcclear();
 			break;
 
 		case 4:
@@ -363,40 +363,40 @@ int main(void)
 	switch (Data_GetSkill(&pla, true)) {
 	case 1:
 		spsk1 = 1;
-		fccyan;
+		fccyan();
 		printf("\"竜族\"");
-		fcwhite;
+		fcwhite();
 		printf(" 火炎放射を選択した場合効果が発動する。\n");
 		printf("相手に");
-		fcgreen;
+		fcgreen();
 		printf("\"%s\"", sk1flaze[ac]);
-		fcwhite;
+		fcwhite();
 		printf("ダメージを与え、自分の能力が弱体化する。\nこの能力は1回の対戦で1回使え、攻撃を命中させる度に威力が上昇する。\n");
 //		SG[0][0] = 10;
 		SGManage_SetMaxSG(&SGM, 10, Pla);
 		break;
 	case 2:
-		fccyan;
+		fccyan();
 		printf("\"魔族\"");
-		fcwhite;
+		fcwhite();
 		printf(" 特殊攻撃を命中させた際に効果が発動する。\n");
 		printf("当たった相手に");
-		fcgreen;
+		fcgreen();
 		printf("\"%s\"", sk1flaze[ac]);
-		fcwhite;
+		fcwhite();
 		printf("ダメージを与え能力を弱体化するスキルを発動する。命中率はスキル発動に失敗する度に%d%%上昇する。\nこの能力発動時に命中率はリセットされる。\n", MAZOKU_SKILL);
 //		SG[0][0] = 10;
 		SGManage_SetMaxSG(&SGM, 10, Pla);
 		break;
 	case 3:
-		fccyan;
+		fccyan();
 		printf("\"機械族\"");
-		fcwhite;
+		fcwhite();
 		printf(" 連続で攻撃を命中させると効果が発動する。\n");
 		printf("1ポイントのシールドを獲得する。\nこの値は連続で攻撃を命中させると1ポイントずつ増加し、最大");
-		fcgreen;
+		fcgreen();
 		printf("\"%d\"", (ac + 1));
-		fcwhite;
+		fcwhite();
 		printf("増加する。\n");
 //		SG[0][0] = 10;
 		SGManage_SetMaxSG(&SGM, 10, Pla);
@@ -404,7 +404,7 @@ int main(void)
 	default:
 		break;
 	};
-	fcclear;
+	fcclear();
 //	if (nofi == 7)SG[0][0]--;
 	if (nofi == 7)SGManage_SetMaxSG(&SGM, SGManage_GetMaxSG(&SGM, Pla) - 1, Pla);
 	printf("\n");
@@ -418,25 +418,25 @@ int main(void)
 	calLV(data1[Mxp], &data1[MLV]);
 	printf("_/_/_/_/_/_/_/_/_/_/_/_/_/\n");
 	if (s_rate < 1) {
-		fcclear;
+		fcclear();
 	}
 	else if (s_rate < 2) {
-		fccyan;
+		fccyan();
 	}
 	else if (s_rate < 6) {
-		fcblue;
+		fcblue();
 	}
 	else if (s_rate < 21) {
-		fcgreen;
+		fcgreen();
 	}
 	else if (s_rate < 51) {
-		fcyellow;
+		fcyellow();
 	}
 	else {
-		fcred;
+		fcred();
 	}
 	printf("%s", name);
-	fcclear;
+	fcclear();
 	printf("のプロフィール\n");
 	printf("HP:%d  AT:%d  LV:%d\n", Data_GetHP(&pla), Data_GetAT(&pla), data1[MLV]);
 	printf("_/_/_/_/_/_/_/_/_/_/_/_/_/\n");
@@ -665,24 +665,24 @@ int main(void)
 		Data_SetRevenge(&pla, true);
 		Data_SetDmgBoost(&ene, false);
 		Data_SetShield(&ene, false);
-		fcyellow;
+		fcyellow();
 		printf("\n難易度調整");
-		fcwhite;
+		fcwhite();
 		printf("\nプレイヤー\n");
-		fcyellow;
+		fcyellow();
 		printf("圏外ランクのため全ての能力を有効\n\n");
-		fcclear;
+		fcclear();
 
 	}
 	printf("\n_/_/_/_/_/_/_/_/_/_/_/_/_/\n");
 	printf("敵データ\nName:%s HP:%d  AT:%d\n", charbox, Data_GetHP(&ene), Data_GetAT(&ene));
 	printf("スキル:%s\n", eskname[Data_GetSkill(&ene, false)]);
 	printf("_/_/_/_/_/_/_/_/_/_/_/_/_/\n\n");
-	fccyan;
+	fccyan();
 	printf("\"%s\" ", eskname[Data_GetSkill(&ene, false)]);
-	fcwhite;
+	fcwhite();
 	printf("%s\n\n", eskchips[Data_GetSkill(&ene, false)]);
-	fcclear;
+	fcclear();
 	printf("結果予想: %s\n\n", expect[Data_ExpectResult(&pla)]);
 #ifdef RELEASE
 	dislike++;
@@ -725,7 +725,7 @@ int main(void)
 		SetColor();
 		/* 霞んだ記憶処理 */
 		if ((EnemyManage_GetEi(&EM) == 8) && (data2[Etier] != strongBossTier)) {
-			fcyellow;
+			fcyellow();
 			if (data2[Etier] == 1) {//ティア2
 				Data_SetHP(&ene, 1000, D_EQUAL);
 				Data_SetMaxHP(&ene, Data_GetHP(&ene), D_EQUAL);
@@ -754,7 +754,7 @@ int main(void)
 			Data_AppHPlimit(&ene);
 			if (Data_GetHpPer(&ene) == 1.0) {
 				Data_SetPlusAT(&ene, 5, D_EQUAL);
-				fcred;
+				fcred();
 				printf("霞んだ記憶はその身に絶大なパワーを宿している…\n");
 				SetColor();
 			}
@@ -767,7 +767,7 @@ int main(void)
 		printf("ターン:%d\n", TurnMan_GetTurn(&T));
 		printf("_/_/_/_/_/%sのステータス HP:%d[%d](%.1lf%%) AT:%d", name, Data_GetHP(&pla), Data_GetShieldNum(&pla), (double)Data_GetHpPer(&pla) * 100.0, Data_GetAT(&pla));
 		if (Data_GetPlusAT(&pla) > 0) {
-			fcred;
+			fcred();
 			printf("+%d", Data_GetPlusAT(&pla) * PLUSNUM);
 			SetColor();
 		}
@@ -777,7 +777,7 @@ int main(void)
 		printf(" _/_/_/_/_/");
 		printf("\n_/_/_/_/_/%sのステータス HP:%d[%d](%.1lf%%) AT:%d", charbox, Data_GetHP(&ene), Data_GetShieldNum(&ene), (double)Data_GetHpPer(&ene) * 100.0, Data_GetAT(&ene));
 		if (Data_GetPlusAT(&ene) > 0) {
-			fcred;
+			fcred();
 			printf("+%d", Data_GetPlusAT(&ene) * PLUSNUM);
 			SetColor();
 		}
@@ -802,16 +802,16 @@ int main(void)
 		Data_ResetDmgPerBef(&ene);
 		for (a = 1; a <= 10; a++) {
 			if (((Data_GetShieldNum(&pla) / (float)Data_GetMaxHP(&pla)) * 10.0 >= 11 - a) && (Data_GetShieldNum(&pla) > 0)) {
-				fccyan;
+				fccyan();
 				printf("━━");
 				SetColor();
 			}
 			else if (Data_GetHpPer(&pla) * 10.0 >= a) {
-				fcgreen;
+				fcgreen();
 				printf("━━");
 			}
 			else {
-				fcclear;
+				fcclear();
 				printf("━━");
 			}
 		}
@@ -819,16 +819,16 @@ int main(void)
 		printf("  %s:", charbox);
 		for (a = 1; a <= 10; a++) {
 			if (((Data_GetShieldNum(&ene) / (float)Data_GetMaxHP(&ene)) * 10.0 >= 11 - a) && (Data_GetShieldNum(&ene) > 0)) {
-				fccyan;
+				fccyan();
 				printf("━━");
 				SetColor();
 			}
 			else if (Data_GetHpPer(&ene) * 10.0 >= a) {
-				fcgreen;
+				fcgreen();
 				printf("━━");
 			}
 			else {
-				fcclear;
+				fcclear();
 				printf("━━");
 			}
 		}
@@ -838,15 +838,15 @@ int main(void)
 		for (a = 1; a <= 10; a++) {
 			if ((SGManage_GerPer(&SGM, Pla) * 100) >= ((double)a * 10)) {
 				if (SGManage_GerPer(&SGM, Pla) >= 1.0) {
-					fcred
+					fcred();
 				}
 				else {
-					fccyan;
+					fccyan();
 				}
 				printf("━━");
 			}
 			else {
-				fcclear;
+				fcclear();
 				printf("━━");
 			}
 		}
@@ -858,16 +858,16 @@ int main(void)
 		for (a = 1; a <= 10; a++) {
 			if ((SGManage_GerPer(&SGM, Ene) * 100) >= ((double)a * 10)) {
 				if (SGManage_GerPer(&SGM, Ene) >= 1.0) {
-					fcred
+					fcred();
 				}
 				else {
-					fccyan;
+					fccyan();
 				}
 				printf("━━");
 			}
 			else
 			{
-				fcclear;
+				fcclear();
 				printf("━━");
 			}
 		}
@@ -889,7 +889,7 @@ int main(void)
 				printf("(%.0lf)", Data_CalcAT(&pla) * NOMAL_MAGN * (Data_GetDmgPer(&ene) / 100.0));
 			}
 			else {
-				fcyellow;
+				fcyellow();
 				printf("(%.0lf)", Data_CalcAT(&pla) * NOMAL_MAGN * (Data_GetDmgPer(&ene) / 100.0) * (Data_GetCritPer(&ene) / 100.0));
 				SetColor();
 			}
@@ -898,7 +898,7 @@ int main(void)
 				printf("(%.0lf)", Data_CalcAT(&pla) * SPECL_MAGN * (Data_GetDmgPer(&ene) / 100.0));
 			}
 			else {
-				fcyellow;
+				fcyellow();
 				printf("(%.0lf)", Data_CalcAT(&pla) * SPECL_MAGN * (Data_GetDmgPer(&ene) / 100.0) * (Data_GetCritPer(&ene) / 100.0));
 				SetColor();
 			}
@@ -1356,7 +1356,7 @@ int main(void)
 			rageHP[1][1] = rageHP[1][1] + Data_GetDmg(&ene);
 		}
 		if ((SGManage_GetSf(&SGM, Ene)) && ((eneCommandBef == 0) || (eneCommandBef == 1)) && (Data_GetDmg(&pla) > 0)) {
-			fcred;
+			fcred();
 			printf("\a%sは怯んだ!!\n", name);
 			SetColor();
 			Data_Crit(&pla);
@@ -1366,7 +1366,7 @@ int main(void)
 			SGManage_ClearSF(&SGM, Ene);
 		}
 		if ((SGManage_GetSf(&SGM, Pla)) && ((plaCommandBef == 1) || (plaCommandBef == 2)) && (Data_GetDmg(&ene) > 0)) {
-			fcred;
+			fcred();
 			printf("\a%sは怯んだ!!\n", charbox);
 			SetColor();
 			Data_Crit(&ene);
@@ -1396,10 +1396,10 @@ int main(void)
 		if (Data_GetTotalDmg(&pla) > 0) {
 			printf("%sに", name);
 			if (Data_GetTotalDmg(&pla) >= 200) {
-				fcred;
+				fcred();
 			}
 			else if (Data_GetTotalDmg(&pla) >= 100) {
-				fcyellow;
+				fcyellow();
 			}
 			printf("%d", Data_GetTotalDmg(&pla));
 			SetColor();
@@ -1407,7 +1407,7 @@ int main(void)
 		}
 		else if (Data_GetTotalDmg(&pla) < 0) {
 			printf("%sは", name);
-			fccyan;
+			fccyan();
 			printf("%d", Data_GetTotalDmg(&pla) * -1);
 			SetColor();
 			printf("回復!!");
@@ -1416,10 +1416,10 @@ int main(void)
 		if (Data_GetTotalDmg(&ene) > 0) {
 			printf("%sに", charbox);
 			if (Data_GetTotalDmg(&ene) >= 200) {
-				fcred;
+				fcred();
 			}
 			else if (Data_GetTotalDmg(&ene) >= 100) {
-				fcyellow;
+				fcyellow();
 			}
 			printf("%d", Data_GetTotalDmg(&ene));
 			SetColor();
@@ -1427,7 +1427,7 @@ int main(void)
 		}
 		else if (Data_GetTotalDmg(&ene) < 0) {
 			printf("%sは", charbox);
-			fccyan;
+			fccyan();
 			printf("%d", Data_GetTotalDmg(&ene) * -1);
 			SetColor();
 			printf("回復!!");
@@ -1496,7 +1496,7 @@ int main(void)
 		/********************************************************************/
 		/********************************************************************/
 		if ((Data_GetHP(&pla) <= 0 || Data_GetHP(&ene) <= 0) || set_flg) {
-			fcclear;
+			fcclear();
 			if (EnemyManage_GetEi(&EM) == 9) {
 				dislike = dislike - 1;
 				randchar(1000);
@@ -1517,9 +1517,9 @@ int main(void)
 				DifferentManager_PlusTotal_b(&DM);
 				switch (wl) {
 				case LOSE:
-					fccyan;
+					fccyan();
 					printf("\nlose\n");
-					fcclear;
+					fcclear();
 					if ((rageHP[1][0] - (Data_GetHP(&ene) + Data_GetShieldNum(&ene))) / rageHP[1][0] < 1.0) {
 						DifferentManager_SetTena(&DM, (float)(rageHP[1][0] - (Data_GetHP(&ene) + Data_GetShieldNum(&ene))) / rageHP[1][0] * 100);
 					}
@@ -1529,9 +1529,9 @@ int main(void)
 					break;
 
 				case WIN:
-					fcred;
+					fcred();
 					printf("\nwin\n");
-					fcclear;
+					fcclear();
 					Perform(8);
 					Perform(16);
 					if ((Data_GetSkill(&pla, false) == 1) && (spsk1 == 0)) {
@@ -1542,9 +1542,9 @@ int main(void)
 					break;
 
 				case DRAW:
-					fcwhite;
+					fcwhite();
 					printf("\ndraw\n");
-					fcclear;
+					fcclear();
 					liker();
 					DifferentManager_SetTena(&DM, 0.0);
 					break;
@@ -1555,19 +1555,19 @@ int main(void)
 					timer(50);
 					if (DifferentManager_GetTrueDomi(&DM) < DifferentManager_GetE(&DM, 1)) {
 						if (DifferentManager_GetPerc(&DM, 0) * 10.0 >= (float)a) {
-							fcgreen;
+							fcgreen();
 							printf("━━");
-							fcclear;
+							fcclear();
 						}
 						else {
-							fcclear;
+							fcclear();
 							printf("━━");
 						}
 					}
 					else {
-						fcgreen;
+						fcgreen();
 						printf("━━");
-						fcclear;
+						fcclear();
 					}
 				}
 				printf("%dpts/%dpts", (int)DifferentManager_GetTrueDomi(&DM), DifferentManager_GetE(&DM, 1));
@@ -1575,12 +1575,12 @@ int main(void)
 				for (a = 1; a <= 10; a++) {
 					timer(50);
 					if (DifferentManager_GetPerc(&DM, 1) * 10 >= (float)a) {
-						fcgreen;
+						fcgreen();
 						printf("━━");
-						fcclear;
+						fcclear();
 					}
 					else {
-						fcclear;
+						fcclear();
 						printf("━━");
 					}
 				}
@@ -1589,12 +1589,12 @@ int main(void)
 				for (a = 1; a <= 10; a++) {
 					timer(50);
 					if (DifferentManager_GetPerc(&DM, 2) * 10 >= (float)a) {
-						fcgreen;
+						fcgreen();
 						printf("━━");
-						fcclear;
+						fcclear();
 					}
 					else {
-						fcclear;
+						fcclear();
 						printf("━━");
 					}
 				}
@@ -1621,17 +1621,17 @@ int main(void)
 				skpt = (int)DifferentManager_CallData0(&DM);
 				if ((skpt > MAX_SKPT) && (ac >= 4)) {
 					skpt = MAX_SKPT;
-					fcyellow;
+					fcyellow();
 					printf("\n\a＊");
-					fcclear;
+					fcclear();
 					printf("経験値によってこれ以上スキルレベルは上がりません。\n");
-					fccyan;
+					fccyan();
 					printf("\"ショップ\"");
-					fcclear;
+					fcclear();
 					printf("の");
-					fccyan;
+					fccyan();
 					printf("\"スキル強化\"");
-					fcclear;
+					fcclear();
 					printf("を利用してください。\n\n");
 				}
 				else {
@@ -1678,9 +1678,9 @@ int main(void)
 				printf("ランク: ");
 				int oldRank = rank();
 				printf("区分け: ");
-				fcyellow;
+				fcyellow();
 				printf("%d\n\n", getRankDiv());
-				fcclear;
+				fcclear();
 				calRankBonus();
 				data1[Mxp] += totalpo;
 				int oldPo = fpo;
@@ -1708,26 +1708,26 @@ int main(void)
 				printf("\nAIレート:%d\n", APSN_GetAIrate(&APS));
 				printf("変動:");
 				if (APSN_GetAIDiff(&APS) >= 0) {
-					fcgreen;
+					fcgreen();
 					printf("+%d\n", APSN_GetAIDiff(&APS));
-					fcclear;
+					fcclear();
 				}
 				else {
-					fcred;
+					fcred();
 					printf("%d\n", APSN_GetAIDiff(&APS));
-					fcclear;
+					fcclear();
 				}
 				if (getRankChange() < 0) {
 					printf("ランク昇格まで:");
-					fcgreen;
+					fcgreen();
 					printf("%d\n\n", getRankChange() * -1);
-					fcclear;
+					fcclear();
 				}
 				else {
 					printf("ランク降格まで:");
-					fcred;
+					fcred();
 					printf("%d\n\n", getRankChange());
-					fcclear;
+					fcclear();
 				}
 #endif
 				printf("戦績適用後のランク\n");
@@ -1736,9 +1736,9 @@ int main(void)
 					printf("%s", rankText[newRank]);
 				}
 				printf("区分け: ");
-				fcyellow;
+				fcyellow();
 				printf("%d\n\n", getRankDiv());
-				fcclear;
+				fcclear();
 				timer(2000);
 				break;
 			}

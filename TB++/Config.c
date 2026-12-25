@@ -86,9 +86,9 @@ void tb_config_TB_cmd_mode(tb_config* self) {
 				break;
 
 			case 5:
-				fccyan;
+				fccyan();
 				printf("\nコマンド名\t\t | 詳細\n");
-				fcclear;
+				fcclear();
 				printf("Hello\t\t\t | コンピュータに挨拶します\n");
 				printf("Exit\t\t\t | コマンドモードを終了します\n");
 				printf("ShowAIrate\t\t | AIrateを表示します\n");
@@ -139,15 +139,15 @@ void tb_config_TB_cmd_mode(tb_config* self) {
 				for (int i = 0; i < DECIDE_NUM; i++) {
 					for (int j = 1; j <= 10; j++) {
 						if (j <= ((APSN_GetAIdecide(&APS, i) / (double)self->distributionFrequency) * 10.0)) {
-							fcgreen;
+							fcgreen();
 							printf("━━");
 						}
 						else {
-							fcclear;
+							fcclear();
 							printf("━━");
 						}
 					}
-					fcclear;
+					fcclear();
 					if (i >= 20) {
 						printf("\t<-- %d\t%s  div%d", 1000 + 100 * i, rankName[i / 3 + 1], i % 3 + 1);
 					}
@@ -155,9 +155,9 @@ void tb_config_TB_cmd_mode(tb_config* self) {
 						printf("\t<-- %d - %d\t%s  div%d", 1000 + 100 * i, 1000 + 100 * (i + 1) - 1, rankName[i / 3 + 1], i % 3 + 1);
 					}
 					if (APSN_GetMaxAIdecide(&APS) == i) {
-						fcyellow;
+						fcyellow();
 						printf(" <--you");
-						fcclear;
+						fcclear();
 					}
 					printf("\n");
 				}
@@ -183,9 +183,9 @@ void tb_config_TB_cmd_mode(tb_config* self) {
 				break;
 
 			case 12:
-				fccyan;
+				fccyan();
 				printf("\nVer 1.1.0\n");
-				fcclear;
+				fcclear();
 				printf("・表示言語を日本語に変更\n");
 				printf("・\"ShowCPachN\"コマンドを追加\n");
 				printf("\n");

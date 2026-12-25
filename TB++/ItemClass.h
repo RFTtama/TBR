@@ -1,10 +1,12 @@
 #pragma once
-#define COMMON 30
-#define UN_COMMON 24
-#define REA 12
-#define SUPER_REA 8
-#define EPIQ 5
-#define LEGENDARY 1
+enum {
+	COMMON = 30,
+	UN_COMMON = 24,
+	REA = 12,
+	SUPER_REA = 8,
+	EPIQ = 5,
+	LEGENDARY = 1,
+};
 
 typedef struct ItemClass {
 	char name[25];

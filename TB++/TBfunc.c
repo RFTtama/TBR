@@ -147,16 +147,16 @@ void story(char st[256], int delay) {
 
 void SetColor(void) {
 	if (reborneflg == 1) {
-		fccyan;
+		fccyan();
 	}
 	else if (Data_GetHpPer(&pla) < 0.1) {
-		fcred;
+		fcred();
 	}
 	else if (Data_GetHpPer(&pla) < 0.25) {
-		fcyellow;
+		fcyellow();
 	}
 	else {
-		fcclear;
+		fcclear();
 	}
 }
 
@@ -235,7 +235,7 @@ void c23ptc(void) {
 	}
 	if ((Data_GetSkill(&pla, false) == 3) && (c23pt > 0)) {
 		printf("スキルによりシールドが");
-		fccyan;
+		fccyan();
 		printf("%d", 1 + (1 * data1[Mskc]));
 		SetColor();
 		printf("増加した!!\n");

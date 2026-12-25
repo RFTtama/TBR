@@ -154,9 +154,9 @@ void shopManager_shopFunc(shopManager* self) {
 			else if (spcnt == 3 && ((skpt >= MAX_SKPT + (MAX_SKPT * stage)) && (ac >= 4))) {
 				printf("ポイントを消費してスキルをさらに強化します。\n");
 				printf("現在の強化費用: ");
-				fcred;
+				fcred();
 				printf("%d\n", (ac - 3) * SKILL_POWER_UP_PRICE);
-				fcclear;
+				fcclear();
 				printf("\n強化しますか?\nはい:1\n");
 				connum(&spcnt);
 				if (spcnt == 1) {

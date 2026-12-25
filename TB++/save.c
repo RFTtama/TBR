@@ -28,7 +28,7 @@ void dataSave(){
 		starttime = clock();
 		safetime = starttime;
 		if (tb_fopen(&LV2, "LV2.tb", "w") == 0) {
-			fcred;
+			fcred();
 			if (unlock_key == 0) {
 				tb_strcpy(erstr, sizeof(erstr), "Unknown cipher key");
 				errorOutput();
@@ -54,7 +54,7 @@ void dataSave(){
 	else {
 		outFileError();
 	}
-	fcclear;
+	fcclear();
 	if (errorcheck > 0) {
 		printf("エラーが発生したためデータをリセットします\n");
 		remove("LV.tb");

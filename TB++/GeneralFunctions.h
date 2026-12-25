@@ -3,7 +3,9 @@
 #include <time.h>
 #include <stdio.h>
 
-#define ER_STR_SIZE 96
+enum {
+	ER_STR_SIZE = 96,
+};
 extern char erstr[ER_STR_SIZE];
 
 int randnum(int value);

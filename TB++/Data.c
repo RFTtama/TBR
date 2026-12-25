@@ -634,11 +634,11 @@ void Data_AdjestStrong(Data* self) {
 				}
 			}
 			if (nsklflg[0] || nsklflg[1] || nsklflg[2]) {
-				fcyellow;
+				fcyellow();
 				printf("\n難易度調整");
-				fcwhite;
+				fcwhite();
 				printf("\n%s\n", cname[Data_GetIdentify(self)]);
-				fcyellow;
+				fcyellow();
 				if (nsklflg[0]) {
 					printf("ダメージブースト[△]有効\n");
 				}
@@ -649,7 +649,7 @@ void Data_AdjestStrong(Data* self) {
 					printf("リベンジブースト[▽]有効\n");
 				}
 				printf("\n");
-				fcclear;
+				fcclear();
 			}
 }
 
