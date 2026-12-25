@@ -22,6 +22,8 @@ void tb_set_randchar_color(int kind);
 
 /* MSVCの *_s 系関数の代替。戻り値はfopen_sと同じく成功時0。 */
 int tb_fopen(FILE** file, const char* path, const char* mode);
+/* 閉じてNULLを入れる。二重close防止用。 */
+void tb_fclose(FILE** file);
 void tb_strcpy(char* dest, size_t dest_size, const char* src);
 char* tb_gets(char* buf, size_t buf_size);
 void tb_localtime(struct tm* out, const time_t* timep);

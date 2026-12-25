@@ -129,7 +129,7 @@ void dataSave(){
 		}
 		unsigned long long firstCont = APSN_GetFirstCont(&APS);
 		fprintf(LV, savet2, savepatt2);
-		fclose(LV);
+		tb_fclose(&LV);
 	}
 	else {
 		outFileError();
@@ -155,12 +155,12 @@ void dataSave(){
 					break;
 				}
 			}
-			fclose(LV2);
+			tb_fclose(&LV2);
 		}
 		else {
 			outFileError();
 		}
-		fclose(LV);
+		tb_fclose(&LV);
 	}
 	else {
 		outFileError();
@@ -206,12 +206,12 @@ void data_check(void)
 	if (tb_fopen(&LV, "LV.tb", "a") != 0) {
 		outFileError();
 	}
-	fclose(LV);
+	tb_fclose(&LV);
 	if (tb_fopen(&LV, "LV.tb", "r") == 0) {
 		if (fgets(data, sizeof(data), LV) == NULL) {
 			data[0] = '\0';
 		}
-		fclose(LV);
+		tb_fclose(&LV);
 		if (!strcmp(data, moto)) {
 			printf("セーブデータが見つかりました。\n");
 		}
