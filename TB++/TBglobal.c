@@ -3,7 +3,7 @@
 int data1[6];
 int data2[3];
 int fpo = 0;
-__int64 item = 0;
+long long item = 0;
 int itemn[ITEMNUM];
 int stgProgress;
 int totalpo = 0;
@@ -16,7 +16,7 @@ int rageHP[2][2] = { 0, 0, 0, 0 };
 int addition[12];
 bool stageUpFlg = false;
 unsigned char slowpain = 0;
-unsigned _int64 calcDmg = 0;
+unsigned long long calcDmg = 0;
 int strea = 0;
 time_t t = 0;
 int rate = 1000;

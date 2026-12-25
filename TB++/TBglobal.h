@@ -3,7 +3,7 @@
 extern int data1[6];
 extern int data2[3];
 extern int fpo;
-extern __int64 item;
+extern long long item;
 extern int itemn[ITEMNUM];
 extern int stgProgress;
 extern int totalpo;
@@ -16,7 +16,7 @@ extern int rageHP[2][2];
 extern int addition[12];
 extern bool stageUpFlg;
 extern unsigned char slowpain;
-extern unsigned _int64 calcDmg;
+extern unsigned long long calcDmg;
 extern int strea;
 extern time_t t;
 extern int rate;

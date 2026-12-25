@@ -23,8 +23,8 @@
 /* AI pattern systems new*/
 
 typedef struct APSN {
-	unsigned _int64 logAI[4][4];
-	unsigned _int64 firstCont;
+	unsigned long long logAI[4][4];
+	unsigned long long firstCont;
 	short int* ak1;
 	short int* ak2;
 	short int* ak;
@@ -55,12 +55,12 @@ void APSN_ResetStreak(APSN* self);
 void APSN_PlusStreak(APSN* self);
 void APSN_MinusStreak(APSN* self);
 void APSN_SerchMaxDecide(APSN* self);
-void APSN_SetAIdata(APSN* self, short int ak1, short int ak2, unsigned _int64 data);
+void APSN_SetAIdata(APSN* self, short int ak1, short int ak2, unsigned long long data);
 void APSN_SetAk(APSN* self, short int* ak1p, short int* ak2p, short int* akp);
 short int APSN_AIpat(APSN* self);
 void APSN_SaveAI(APSN* self);
 void APSN_ResetAI(APSN* self);
-unsigned _int64 APSN_AIout(APSN* self, short int ak1, short int ak2);
+unsigned long long APSN_AIout(APSN* self, short int ak1, short int ak2);
 void APSN_SetAIrate(APSN* self, int rate);
 int APSN_GetOldRate(APSN* self);
 int APSN_GetAIrate(APSN* self);
@@ -70,8 +70,8 @@ int APSN_GetAIDiff(APSN* self);
 double APSN_GetAIacc(APSN* self);
 void APSN_SetAIoutputFlg(APSN* self, bool boolean);
 double APSN_GetReleasePer(APSN* self);
-void APSN_SetFirstCont(APSN* self, unsigned _int64 fc);
-unsigned _int64 APSN_GetFirstCont(APSN* self);
+void APSN_SetFirstCont(APSN* self, unsigned long long fc);
+unsigned long long APSN_GetFirstCont(APSN* self);
 void APSN_SetStreak(APSN* self, int stre);
 int APSN_GetStreak(APSN* self);
 void APSN_CalcStreak(APSN* self, int wl);

@@ -28,12 +28,12 @@ int main(void)
 	//	unsigned char end = 0;
 	bool set_flg = false;
 	char wl = 0;
-	unsigned _int64 unlockingdata[2] = { 0, 0 };
+	unsigned long long unlockingdata[2] = { 0, 0 };
 	clock_t safetime, starttime;
 	short int dataerrorcheck = 0;
-	unsigned _int64 AIdata;
+	unsigned long long AIdata;
 	int skill;
-	unsigned _int64 firstCont = 0;
+	unsigned long long firstCont = 0;
 	int maxRate = 0;
 	int AIdecide = 0;
 	int unlocked = 0;
@@ -49,26 +49,26 @@ int main(void)
 	init_genrand((unsigned int)time(NULL));
 	APSN_SetAk(&APS, &plaCommandBef, &eneCommandBef, &plaSelectedCommand);
 	data_check();
-	if (fopen_s(&LV, "LV.tb", "r") == 0) {
+	if (tb_fopen(&LV, "LV.tb", "r") == 0) {
 		fseek(LV, 11L, SEEK_SET);
 		fgets(name, 7, LV);
-		fscanf_s(LV, "%d%d%d%ld%lld%d%d%d%d",
+		fscanf(LV, "%d%d%d%ld%lld%d%d%d%d",
 			&data1[MLV], &data1[Mxp], &stgProgress, &fpo, &item, &stage, &skill, &ac, &skpt);
 		Data_SetSkill(&pla, skill);
 		for (a = 0; a < 4; a++) {
 			for (b = 0; b < 4; b++) {
-				//			fscanf_s(LV, "%lld", &logAI[a][b]);
-				fscanf_s(LV, "%lld", &AIdata);
+				//			fscanf(LV, "%lld", &logAI[a][b]);
+				fscanf(LV, "%lld", &AIdata);
 				APSN_SetAIdata(&APS, a, b, AIdata);
 			}
 		}
-		fscanf_s(LV, "%d%d%d%d%d%d%d", &rate, &dislike, &total_b, &wlpattern[0], &wlpattern[1], &s_rate, &dominated);
+		fscanf(LV, "%d%d%d%d%d%d%d", &rate, &dislike, &total_b, &wlpattern[0], &wlpattern[1], &s_rate, &dominated);
 		for (a = 0; a < TOTAL_SKL; a++) {
-			fscanf_s(LV, "%d%d", &sklXp[a], &sklLv[a]);
+			fscanf(LV, "%d%d", &sklXp[a], &sklLv[a]);
 		}
-		fscanf_s(LV, "%d%d%lld%lld%d%d%d", &oldver, &unlock_key, &firstCont, &calcDmg, &strea, &maxRate, &unlocked);
+		fscanf(LV, "%d%d%lld%lld%d%d%d", &oldver, &unlock_key, &firstCont, &calcDmg, &strea, &maxRate, &unlocked);
 		for (a = 0; a < 20; a++) {
-			fscanf_s(LV, "%d", &decideData[a]);
+			fscanf(LV, "%d", &decideData[a]);
 		}
 		fclose(LV);
 	}
@@ -94,37 +94,37 @@ int main(void)
 		fcred;
 		printf("\a\nセーブデータとゲームデータのバージョンが違います\n");
 		printf("互換性が確認できないためゲームの起動を中止します\n");
-		strcpy_s(erstr, sizeof(erstr), "Unavailable game version");
+		tb_strcpy(erstr, sizeof(erstr), "Unavailable game version");
 		errorOutput();
 		startWait();
 		fcclear;
 		exit(1);
 	}
-	if (fopen_s(&LV, "LV.tb", "r") == 0) {
-		if (fopen_s(&LV2, "LV2.tb", "a+") == 0) {
+	if (tb_fopen(&LV, "LV.tb", "r") == 0) {
+		if (tb_fopen(&LV2, "LV2.tb", "a+") == 0) {
 			fseek(LV, 18L, SEEK_SET);
 			starttime = clock();
 			safetime = starttime;
 			a = 0;
 			printf("データの整合性を確認します…\n");
 			if (unlock_key == 0) {
-				strcpy_s(erstr, sizeof(erstr), "Unknown cipher key");
+				tb_strcpy(erstr, sizeof(erstr), "Unknown cipher key");
 				errorOutput();
 				dataerrorcheck++;
 			}
-			while (fscanf_s(LV, "%lld", &unlockingdata[0]) != EOF) {
+			while (fscanf(LV, "%lld", &unlockingdata[0]) != EOF) {
 				a++;
-				//fscanf_s(LV, "%lld", &unlockingdata[0]);
-				fscanf_s(LV2, "%lld", &unlockingdata[1]);
+				//fscanf(LV, "%lld", &unlockingdata[0]);
+				fscanf(LV2, "%lld", &unlockingdata[1]);
 				unlockingdata[1] = unlockingdata[1] ^ unlock_key;
 				safetime = clock();
 				if (unlockingdata[0] != unlockingdata[1]) {
-					strcpy_s(erstr, sizeof(erstr), "Mismatch data");
+					tb_strcpy(erstr, sizeof(erstr), "Mismatch data");
 					errorOutput();
 					dataerrorcheck++;
 				}
 				if (safetime - starttime > 2000) {
-					strcpy_s(erstr, sizeof(erstr), "Process timed out");
+					tb_strcpy(erstr, sizeof(erstr), "Process timed out");
 					errorOutput();
 					dataerrorcheck++;
 					break;
@@ -290,9 +290,9 @@ int main(void)
 
 		case 2:
 			shopManager_shopFunc(&shop);
-			if (fopen_s(&LV, "LV.tb", "r") == 0) {
+			if (tb_fopen(&LV, "LV.tb", "r") == 0) {
 				fseek(LV, 17L, SEEK_SET);
-				fscanf_s(LV, "%d%d%d%d%lld%d%d%d%d",
+				fscanf(LV, "%d%d%d%d%lld%d%d%d%d",
 					&data1[MLV], &data1[Mxp], &stgProgress, &fpo, &item, &stage, &skill, &ac, &skpt);
 				fclose(LV);
 			}
@@ -544,7 +544,7 @@ int main(void)
 	startWait();
 	printf("\r");
 	t = time(NULL);
-	localtime_s(&tm, &t);
+	tb_localtime(&tm, &t);
 	if ((shadowBossFlg == 1) && (randnum(10) == 0)) {
 		printf("\a");
 		randchar(24);
@@ -814,7 +814,7 @@ int main(void)
 		while (1) {
 		if (errno != 0) {
 			int erNum = errno;
-			strerror_s(erstr, erNum);
+			tb_strerror(erstr, sizeof(erstr), erNum);
 			printf("Error Num: %d\n", erNum);
 			errorOutput();
 			exit(1);

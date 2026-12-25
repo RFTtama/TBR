@@ -81,7 +81,7 @@ short int APSN_GetAk(APSN* self, int tag) {
 			break;
 		default:
 			k = NULL;
-			strcpy_s(erstr, sizeof(erstr), "Unknown argment(program error)");
+			tb_strcpy(erstr, sizeof(erstr), "Unknown argment(program error)");
 			errorOutput();
 			startWait();
 			exit(1);
@@ -96,7 +96,7 @@ short int APSN_GetAk(APSN* self, int tag) {
 
 void APSN_ReadAIdata(APSN* self) {
 
-		unsigned __int64 samp;
+		unsigned long long samp;
 		unsigned char a;
 		if (TurnMan_GetTurn(&T) > 0) {
 			samp = self->logAI[APSN_GetAk(self, 1)][APSN_GetAk(self, 2)];
@@ -109,7 +109,7 @@ void APSN_ReadAIdata(APSN* self) {
 
 void APSN_ReadAIdataAt(APSN* self, int k1, int k2) {
 
-		unsigned __int64 samp;
+		unsigned long long samp;
 		unsigned char a;
 		if (TurnMan_GetTurn(&T) > 0) {
 			samp = self->logAI[k1][k2];
@@ -148,7 +148,7 @@ void APSN_SerchMaxDecide(APSN* self) {
 		}
 }
 
-void APSN_SetAIdata(APSN* self, short int ak1, short int ak2, unsigned _int64 data) {
+void APSN_SetAIdata(APSN* self, short int ak1, short int ak2, unsigned long long data) {
 
 		self->logAI[ak1][ak2] = data;
 }
@@ -239,7 +239,7 @@ short int APSN_AIpat(APSN* self) {
 			return 3;
 		}
 		else {
-			strcpy_s(erstr, sizeof(erstr), "AI process failed");
+			tb_strcpy(erstr, sizeof(erstr), "AI process failed");
 			errorOutput();
 			exit(1);
 		}
@@ -272,11 +272,11 @@ void APSN_SaveAI(APSN* self) {
 			}
 		}
 		self->kp[ak]++;
-		unsigned _int64 samp = 0;
+		unsigned long long samp = 0;
 		unsigned char a;
 		if (TurnMan_GetTurn(&T) > 0) {
 			for (a = 0; a < 3; a++) {//kp3 kp2 kp1 kp0
-				samp = samp + (unsigned _int64)self->kp[3 - a];
+				samp = samp + (unsigned long long)self->kp[3 - a];
 				samp = samp << 16;
 			}
 			samp = samp + self->kp[0];
@@ -294,7 +294,7 @@ void APSN_ResetAI(APSN* self) {
 		}
 }
 
-unsigned _int64 APSN_AIout(APSN* self, short int ak1, short int ak2) {
+unsigned long long APSN_AIout(APSN* self, short int ak1, short int ak2) {
 
 		return self->logAI[ak1][ak2];
 }
@@ -464,12 +464,12 @@ double APSN_GetReleasePer(APSN* self) {
 		return per;
 }
 
-void APSN_SetFirstCont(APSN* self, unsigned _int64 fc) {
+void APSN_SetFirstCont(APSN* self, unsigned long long fc) {
 
 		self->firstCont = fc;
 }
 
-unsigned _int64 APSN_GetFirstCont(APSN* self) {
+unsigned long long APSN_GetFirstCont(APSN* self) {
 
 		return self->firstCont;
 }

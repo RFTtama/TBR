@@ -18,6 +18,7 @@ add_executable(TB
     TB++/Text.c
     TB++/MT.c
     TB++/TBfunc.c
+    TB++/platform.c
 )
 
 if(MSVC)

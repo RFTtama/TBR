@@ -36,7 +36,7 @@ void connum_int16(short int* adr_int16) {
 	short int mem = 0;
 	char s[255];
 	while (mem < 48 || mem > 57) {
-		gets_s(s, (unsigned)sizeof(s));
+		tb_gets(s, (unsigned)sizeof(s));
 		mem = s[0];
 	}
 	mem -= 48;
@@ -55,13 +55,13 @@ void randchar(int c) {
 		a = a + b;
 		switch (a % 3) {
 		case 0:
-			SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), COMMON_LVB_GRID_LVERTICAL | FOREGROUND_RED | FOREGROUND_BLUE | FOREGROUND_GREEN | BACKGROUND_RED | BACKGROUND_INTENSITY | FOREGROUND_INTENSITY);
+			tb_set_randchar_color(0);
 			break;
 		case 1:
-			SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), COMMON_LVB_GRID_RVERTICAL | FOREGROUND_RED | FOREGROUND_BLUE | FOREGROUND_GREEN | BACKGROUND_RED | BACKGROUND_INTENSITY | FOREGROUND_INTENSITY);
+			tb_set_randchar_color(1);
 			break;
 		case 2:
-			SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), COMMON_LVB_GRID_HORIZONTAL | FOREGROUND_RED | FOREGROUND_BLUE | FOREGROUND_GREEN | BACKGROUND_RED | BACKGROUND_INTENSITY | FOREGROUND_INTENSITY);
+			tb_set_randchar_color(2);
 		}
 
 		printf("%c", a);
@@ -74,7 +74,7 @@ void randchar(int c) {
 void errorOutput(void) {
 	printf("\aError: %s\n\n", erstr);
 	FILE* log;
-	if(fopen_s(&log, "ErrorLog.txt", "a") != 0){
+	if(tb_fopen(&log, "ErrorLog.txt", "a") != 0){
 		printf("Error: Log output failed\n");
 	}
 	else {

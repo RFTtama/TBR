@@ -46,16 +46,15 @@
 #define savet1 "TheBattle  %s %d %d %d %ld %lld %d %d %d %d "
 #define savet2 "%d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %lld %lld %d %d %d %d %d %d %d %d %d %d\
  %d %d %d %d %d %d %d %d %d %d %d %d %d %d"
-#define fcblack SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), FOREGROUND_INTENSITY);
-#define fcred SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), FOREGROUND_INTENSITY | FOREGROUND_RED);
-#define fcgreen SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), FOREGROUND_INTENSITY | FOREGROUND_GREEN);
-#define fcyellow SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), FOREGROUND_INTENSITY | FOREGROUND_RED | FOREGROUND_GREEN);
-#define fcblue SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), FOREGROUND_INTENSITY | FOREGROUND_BLUE);
-#define fcmagenta SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), FOREGROUND_INTENSITY | FOREGROUND_RED | FOREGROUND_BLUE);
-#define fccyan SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), FOREGROUND_INTENSITY | FOREGROUND_BLUE | FOREGROUND_GREEN);
-#define fcwhite SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), FOREGROUND_INTENSITY | FOREGROUND_RED | FOREGROUND_BLUE | FOREGROUND_GREEN);
-#define fcclear SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), FOREGROUND_RED | FOREGROUND_BLUE | FOREGROUND_GREEN);
-#define COLOR_WHITE FOREGROUND_RED | FOREGROUND_BLUE | FOREGROUND_GREEN
+#define fcblack tb_set_color(TB_COLOR_BLACK);
+#define fcred tb_set_color(TB_COLOR_RED);
+#define fcgreen tb_set_color(TB_COLOR_GREEN);
+#define fcyellow tb_set_color(TB_COLOR_YELLOW);
+#define fcblue tb_set_color(TB_COLOR_BLUE);
+#define fcmagenta tb_set_color(TB_COLOR_MAGENTA);
+#define fccyan tb_set_color(TB_COLOR_CYAN);
+#define fcwhite tb_set_color(TB_COLOR_WHITE);
+#define fcclear tb_set_color(TB_COLOR_CLEAR);
 
 //modes
 //#define RELEASE

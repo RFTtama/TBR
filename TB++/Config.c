@@ -33,7 +33,7 @@ void tb_config_TB_cmd_mode(tb_config* self) {
 		printf("\"Help\"コマンドを使用することで、できることが確認できます\n\n");
 		while (mode != 1) {
 			printf("コマンドを入力->");
-			gets_s(str, sizeof(str));
+			tb_gets(str, sizeof(str));
 			tmr = clock();
 			for (int cnt = 0; str[cnt] != '\0'; cnt++) {
 				if (str[cnt] >= 97 && str[cnt] <= 122) {
@@ -69,7 +69,7 @@ void tb_config_TB_cmd_mode(tb_config* self) {
 				int len;
 				do{
 					printf("新しい名前を入力->");
-					gets_s(name, sizeof(name));
+					tb_gets(name, sizeof(name));
 					len = (int)strlen(name);
 				} while (len > 6);
 				tmr = clock();
@@ -113,7 +113,7 @@ void tb_config_TB_cmd_mode(tb_config* self) {
 				int ikey;
 				if (self->unlocked == false) {
 					printf("Enter your unlock key->");
-					gets_s(key, sizeof(key));
+					tb_gets(key, sizeof(key));
 					tmr = clock();
 					ikey = atoi(key);
 					if (ikey == unlock_key) {

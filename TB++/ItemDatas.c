@@ -7,6 +7,6 @@ static ItemClass itemStorage[ITEMNUM];
 ItemClass* ItemPtr = itemStorage;
 
 void InitItems(void) {
-	strcpy_s((ItemPtr + 0)->name, sizeof((ItemPtr + 0)->name), "奇妙な石");
-	strcpy_s((ItemPtr + 0)->description, sizeof((ItemPtr + 0)->description), "奇妙な力を受けて震えている。 水切りをするには手ごろな形。");
+	tb_strcpy((ItemPtr + 0)->name, sizeof((ItemPtr + 0)->name), "奇妙な石");
+	tb_strcpy((ItemPtr + 0)->description, sizeof((ItemPtr + 0)->description), "奇妙な力を受けて震えている。 水切りをするには手ごろな形。");
 }
