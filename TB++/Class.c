@@ -207,7 +207,7 @@ short int SGManage_GetNowSg(SGManage* self, int tag) {
 	}
 }
 
-double SGManage_GerPer(SGManage* self, int tag) {
+double SGManage_GetPer(SGManage* self, int tag) {
 
 	return (double)self->NowSG[tag - 1] / self->MaxSG[tag - 1];
 }

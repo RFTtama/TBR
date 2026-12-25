@@ -1,5 +1,5 @@
 /*CharData manager made by RFTtama*/
-/*RFTtama all rights recieved*/
+/*RFTtama all rights reserved*/
 #pragma once
 #ifndef DATA_DEFINED
 #define DATA_DEFINED
@@ -12,8 +12,8 @@ enum {
 	D_MINUS = 2,
 	MAXDMG = 200,
 };
-static const double NOMAL_MAGN = 1.0;
-static const double SPECL_MAGN = 1.25;
+static const double NORMAL_MAGN = 1.0;
+static const double SPECIAL_MAGN = 1.25;
 enum {
 	RESULT_FREE = 5,
 	RESULT_FREE2 = 10,
@@ -122,7 +122,7 @@ double Data_GetPatternDmgPer(Data* self, int ptn);
 int Data_GetNowPtn(Data* self);
 bool Data_GetSkillFlg(Data* self);
 void Data_SetSkillFlg(Data* self, bool flg);
-void Data_AdjestStrong(Data* self);
+void Data_AdjustStrong(Data* self);
 void Data_Weak(Data* self);
 void Data_Boost(Data* self);
 void Data_Heal(Data* self);

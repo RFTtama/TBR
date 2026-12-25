@@ -5,7 +5,7 @@ const struct itemdata shopItemInitial = {
 	.name = { "奇妙な石", "瓶に入った血液", "期限の切れた薬品", "幸せの断片", "復活薬",
 		"回復薬", "琥珀のかけら", "救急キット", "お医者さんキット", "魔法のおまじない" },
 	.itemper = {
-		LEGENDARY, EPIQ, EPIQ, SUPER_REA, SUPER_REA, REA,
+		LEGENDARY, EPIC, EPIC, SUPER_REA, SUPER_REA, REA,
 		REA, REA, UN_COMMON, UN_COMMON
 	},
 	.itemPrice = {

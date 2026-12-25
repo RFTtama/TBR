@@ -20,7 +20,6 @@ int main(void)
 	const unsigned char Eparge[] = { 10, 10, 20, 20, 20, 20, 19, 19 };
 	unsigned int pen = 0;
 	char spsk1 = 0;
-	unsigned char deadflag = 0;
 	unsigned char Mres[3] = { 1, 0, 1 };
 	bool rageflg[2] = { false, false };
 	unsigned char nofi = 0;//number of item
@@ -28,15 +27,7 @@ int main(void)
 	//	unsigned char end = 0;
 	bool set_flg = false;
 	char wl = 0;
-	unsigned long long unlockingdata[2] = { 0, 0 };
-	clock_t safetime, starttime;
-	short int dataerrorcheck = 0;
-	unsigned long long AIdata;
 	int skill;
-	unsigned long long firstCont = 0;
-	int maxRate = 0;
-	int AIdecide = 0;
-	int unlocked = 0;
 	int decideData[DECIDE_NUM];
 	int oldLvl;
 	int argePer = ARGE;
@@ -836,8 +827,8 @@ int main(void)
 		printf("\n");
 		printf("    SG:");
 		for (a = 1; a <= 10; a++) {
-			if ((SGManage_GerPer(&SGM, Pla) * 100) >= ((double)a * 10)) {
-				if (SGManage_GerPer(&SGM, Pla) >= 1.0) {
+			if ((SGManage_GetPer(&SGM, Pla) * 100) >= ((double)a * 10)) {
+				if (SGManage_GetPer(&SGM, Pla) >= 1.0) {
 					fcred();
 				}
 				else {
@@ -856,8 +847,8 @@ int main(void)
 		}
 		printf("SG:");
 		for (a = 1; a <= 10; a++) {
-			if ((SGManage_GerPer(&SGM, Ene) * 100) >= ((double)a * 10)) {
-				if (SGManage_GerPer(&SGM, Ene) >= 1.0) {
+			if ((SGManage_GetPer(&SGM, Ene) * 100) >= ((double)a * 10)) {
+				if (SGManage_GetPer(&SGM, Ene) >= 1.0) {
 					fcred();
 				}
 				else {
@@ -886,20 +877,20 @@ int main(void)
 		do {
 			printf("行動選択\n通常攻撃");
 			if (!SGManage_GetSf(&SGM, Pla)) {
-				printf("(%.0lf)", Data_CalcAT(&pla) * NOMAL_MAGN * (Data_GetDmgPer(&ene) / 100.0));
+				printf("(%.0lf)", Data_CalcAT(&pla) * NORMAL_MAGN * (Data_GetDmgPer(&ene) / 100.0));
 			}
 			else {
 				fcyellow();
-				printf("(%.0lf)", Data_CalcAT(&pla) * NOMAL_MAGN * (Data_GetDmgPer(&ene) / 100.0) * (Data_GetCritPer(&ene) / 100.0));
+				printf("(%.0lf)", Data_CalcAT(&pla) * NORMAL_MAGN * (Data_GetDmgPer(&ene) / 100.0) * (Data_GetCritPer(&ene) / 100.0));
 				SetColor();
 			}
 			printf(" :1 特殊攻撃");
 			if (!SGManage_GetSf(&SGM, Pla)) {
-				printf("(%.0lf)", Data_CalcAT(&pla) * SPECL_MAGN * (Data_GetDmgPer(&ene) / 100.0));
+				printf("(%.0lf)", Data_CalcAT(&pla) * SPECIAL_MAGN * (Data_GetDmgPer(&ene) / 100.0));
 			}
 			else {
 				fcyellow();
-				printf("(%.0lf)", Data_CalcAT(&pla) * SPECL_MAGN * (Data_GetDmgPer(&ene) / 100.0) * (Data_GetCritPer(&ene) / 100.0));
+				printf("(%.0lf)", Data_CalcAT(&pla) * SPECIAL_MAGN * (Data_GetDmgPer(&ene) / 100.0) * (Data_GetCritPer(&ene) / 100.0));
 				SetColor();
 			}
 			printf(" : 2 回避行動");
@@ -910,7 +901,7 @@ int main(void)
 				printf("(0%%)");
 			}
 			printf(" : 3 特殊攻撃壁");
-			printf("(%.0lf)", Data_GetAT(&ene) * SPECL_MAGN * (Data_GetDmgPer(&ene) / 100.0));
+			printf("(%.0lf)", Data_GetAT(&ene) * SPECIAL_MAGN * (Data_GetDmgPer(&ene) / 100.0));
 			printf(" : 4");
 			if ((Data_GetSkill(&pla, false) == 1) && (spsk1 > 0)) {
 				printf(" 火炎放射:5(+%d)", data1[Mskc]);
