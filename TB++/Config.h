@@ -22,10 +22,10 @@ public:
 		int mode = -1;
 		clock_t tmr;
 		drawLine();
-		printf("\nƒRƒ}ƒ“ƒhƒ‚[ƒh‹N“®. Ver%s\n", cmdVer);
-		printf("\"Help\"ƒRƒ}ƒ“ƒh‚ğg—p‚·‚é‚±‚Æ‚ÅA‚Å‚«‚é‚±‚Æ‚ªŠm”F‚Å‚«‚Ü‚·\n\n");
+		printf("\nã‚³ãƒãƒ³ãƒ‰ãƒ¢ãƒ¼ãƒ‰èµ·å‹•. Ver%s\n", cmdVer);
+		printf("\"Help\"ã‚³ãƒãƒ³ãƒ‰ã‚’ä½¿ç”¨ã™ã‚‹ã“ã¨ã§ã€ã§ãã‚‹ã“ã¨ãŒç¢ºèªã§ãã¾ã™\n\n");
 		while (mode != 1) {
-			printf("ƒRƒ}ƒ“ƒh‚ğ“ü—Í->");
+			printf("ã‚³ãƒãƒ³ãƒ‰ã‚’å…¥åŠ›->");
 			gets_s(str, sizeof(str));
 			tmr = clock();
 			for (int cnt = 0; str[cnt] != '\0'; cnt++) {
@@ -49,7 +49,7 @@ public:
 				break;
 
 			case 2:
-				printf("‚ ‚È‚½‚ÌAIrate‚Í %d ‚Å‚·\n", APS.GetAIrate());
+				printf("ã‚ãªãŸã®AIrateã¯ %d ã§ã™\n", APS.GetAIrate());
 				break;
 
 			case 3:
@@ -61,7 +61,7 @@ public:
 			case 4:
 				int len;
 				do{
-					printf("V‚µ‚¢–¼‘O‚ğ“ü—Í->");
+					printf("æ–°ã—ã„åå‰ã‚’å…¥åŠ›->");
 					gets_s(name, sizeof(name));
 					len = (int)strlen(name);
 				} while (len > 6);
@@ -75,25 +75,25 @@ public:
 					}
 					name[6] = '\0';
 				}
-				printf("%s ‚Å“o˜^‚³‚ê‚Ü‚µ‚½\n", name);
+				printf("%s ã§ç™»éŒ²ã•ã‚Œã¾ã—ãŸ\n", name);
 				break;
 
 			case 5:
 				fccyan;
-				printf("\nƒRƒ}ƒ“ƒh–¼\t\t | Ú×\n");
+				printf("\nã‚³ãƒãƒ³ãƒ‰å\t\t | è©³ç´°\n");
 				fcclear;
-				printf("Hello\t\t\t | ƒRƒ“ƒsƒ…[ƒ^‚Éˆ¥A‚µ‚Ü‚·\n");
-				printf("Exit\t\t\t | ƒRƒ}ƒ“ƒhƒ‚[ƒh‚ğI—¹‚µ‚Ü‚·\n");
-				printf("ShowAIrate\t\t | AIrate‚ğ•\¦‚µ‚Ü‚·\n");
-				printf("RemoveData\t\t | ƒQ[ƒ€ƒf[ƒ^‚ğíœ‚µ‚Ü‚·\n");
-				printf("ChangePlayerName\t | ƒvƒŒƒCƒ„[–¼‚ğ•ÏX‚µ‚Ü‚·\n");
-				printf("ShowInfo\t\t | ƒQ[ƒ€î•ñ‚ğ•\¦‚µ‚Ü‚·\n");
-				printf("UnlockDeveloper\t\t | ƒAƒ“ƒƒbƒNƒL[‚ğ“ü—Í‚µ‚ÄŠJ”­Òƒ‚[ƒh‚ğƒAƒNƒeƒBƒu‚É‚µ‚Ü‚·\n");
-				printf("ShowRankDistribution\t | ‚ ‚È‚½‚Ìƒ‰ƒ“ƒN•ª•z‚ğ•\¦‚µ‚Ü‚·\n");
-				printf("SetDistributionFrequency | ƒ‰ƒ“ƒN‚ÌÅ‘å•p“x•\¦‚ğ•ÏX‚µ‚Ü‚·  \"ShowRankDistribution\"\n");
-				printf("ShowMaxRate\t\t | ‚ ‚È‚½‚ÌÅ‘å“’BAIrate‚ğ•\¦‚µ‚Ü‚·\n");
-				printf("Reboot\t\t\t | ƒQ[ƒ€‚ğÄ‹N“®‚µ‚Ü‚·\n");
-				printf("ShowCPachN\t\t | ƒRƒ}ƒ“ƒhƒ‚[ƒh‚Ì•ÏXƒpƒbƒ`ƒm[ƒg‚ğ•\¦‚µ‚Ü‚·\n");
+				printf("Hello\t\t\t | ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ã‚¿ã«æŒ¨æ‹¶ã—ã¾ã™\n");
+				printf("Exit\t\t\t | ã‚³ãƒãƒ³ãƒ‰ãƒ¢ãƒ¼ãƒ‰ã‚’çµ‚äº†ã—ã¾ã™\n");
+				printf("ShowAIrate\t\t | AIrateã‚’è¡¨ç¤ºã—ã¾ã™\n");
+				printf("RemoveData\t\t | ã‚²ãƒ¼ãƒ ãƒ‡ãƒ¼ã‚¿ã‚’å‰Šé™¤ã—ã¾ã™\n");
+				printf("ChangePlayerName\t | ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼åã‚’å¤‰æ›´ã—ã¾ã™\n");
+				printf("ShowInfo\t\t | ã‚²ãƒ¼ãƒ æƒ…å ±ã‚’è¡¨ç¤ºã—ã¾ã™\n");
+				printf("UnlockDeveloper\t\t | ã‚¢ãƒ³ãƒ­ãƒƒã‚¯ã‚­ãƒ¼ã‚’å…¥åŠ›ã—ã¦é–‹ç™ºè€…ãƒ¢ãƒ¼ãƒ‰ã‚’ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã«ã—ã¾ã™\n");
+				printf("ShowRankDistribution\t | ã‚ãªãŸã®ãƒ©ãƒ³ã‚¯åˆ†å¸ƒã‚’è¡¨ç¤ºã—ã¾ã™\n");
+				printf("SetDistributionFrequency | ãƒ©ãƒ³ã‚¯ã®æœ€å¤§é »åº¦è¡¨ç¤ºã‚’å¤‰æ›´ã—ã¾ã™  \"ShowRankDistribution\"\n");
+				printf("ShowMaxRate\t\t | ã‚ãªãŸã®æœ€å¤§åˆ°é”AIrateã‚’è¡¨ç¤ºã—ã¾ã™\n");
+				printf("Reboot\t\t\t | ã‚²ãƒ¼ãƒ ã‚’å†èµ·å‹•ã—ã¾ã™\n");
+				printf("ShowCPachN\t\t | ã‚³ãƒãƒ³ãƒ‰ãƒ¢ãƒ¼ãƒ‰ã®å¤‰æ›´ãƒ‘ãƒƒãƒãƒãƒ¼ãƒˆã‚’è¡¨ç¤ºã—ã¾ã™\n");
 				break;
 
 			case 6:
@@ -126,18 +126,18 @@ public:
 				if (distributionFrequency < 0) {
 					distributionFrequency = APS.GetMaxAIdecideRateValue();
 				}
-				printf("Å‘å %d ‰ñ\n", APS.GetMaxAIdecideRateValue());
-				printf("%d ˆÈ‰º‚Ì•p“x‚ğ•\¦\n", distributionFrequency);
-				printf("*‚»‚ê‚¼‚ê‚Ìƒ‰ƒ“ƒN‚É‚Í•Ç‚ª‘¶İ‚µ‚Ü‚·\n");
+				printf("æœ€å¤§ %d å›\n", APS.GetMaxAIdecideRateValue());
+				printf("%d ä»¥ä¸‹ã®é »åº¦ã‚’è¡¨ç¤º\n", distributionFrequency);
+				printf("*ãã‚Œãã‚Œã®ãƒ©ãƒ³ã‚¯ã«ã¯å£ãŒå­˜åœ¨ã—ã¾ã™\n");
 				for (int i = 0; i < DECIDE_NUM; i++) {
 					for (int j = 1; j <= 10; j++) {
 						if (j <= ((APS.GetAIdecide(i) / (double)distributionFrequency) * 10.0)) {
 							fcgreen;
-							printf("„ª„ª");
+							printf("â”â”");
 						}
 						else {
 							fcclear;
-							printf("„ª„ª");
+							printf("â”â”");
 						}
 					}
 					fcclear;
@@ -160,15 +160,15 @@ public:
 				if (distributionFrequency < 0) {
 					distributionFrequency = APS.GetMaxAIdecideRateValue();
 				}
-				printf("Œ»İ‚Ì•p“x•\¦‚Í %d ‚Å‚·\n", distributionFrequency);
-				printf("•\¦‚µ‚½‚¢•p“x‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢->");
+				printf("ç¾åœ¨ã®é »åº¦è¡¨ç¤ºã¯ %d ã§ã™\n", distributionFrequency);
+				printf("è¡¨ç¤ºã—ãŸã„é »åº¦ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„->");
 				connum(&distributionFrequency);
 				tmr = clock();
-				printf("%d ‚É•p“x‚ğİ’è‚µ‚Ü‚µ‚½\n", distributionFrequency);
+				printf("%d ã«é »åº¦ã‚’è¨­å®šã—ã¾ã—ãŸ\n", distributionFrequency);
 				break;
 
 			case 10:
-				printf("‚ ‚È‚½‚ÌÅ‘åAIrate‚Í %d ‚Å‚·\n", APS.GetMaxRate());
+				printf("ã‚ãªãŸã®æœ€å¤§AIrateã¯ %d ã§ã™\n", APS.GetMaxRate());
 				break;
 
 			case 11:
@@ -179,13 +179,13 @@ public:
 				fccyan;
 				printf("\nVer 1.1.0\n");
 				fcclear;
-				printf("E•\¦Œ¾Œê‚ğ“ú–{Œê‚É•ÏX\n");
-				printf("E\"ShowCPachN\"ƒRƒ}ƒ“ƒh‚ğ’Ç‰Á\n");
+				printf("ãƒ»è¡¨ç¤ºè¨€èªã‚’æ—¥æœ¬èªã«å¤‰æ›´\n");
+				printf("ãƒ»\"ShowCPachN\"ã‚³ãƒãƒ³ãƒ‰ã‚’è¿½åŠ \n");
 				printf("\n");
 				break;
 
 			default:
-				printf("•s–¾‚ÈƒRƒ}ƒ“ƒh\n");
+				printf("ä¸æ˜ãªã‚³ãƒãƒ³ãƒ‰\n");
 				break;
 			}
 			printf("(%dms)\n", clock() - tmr);

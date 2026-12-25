@@ -83,8 +83,8 @@ int main(void)
 	cfg.setUnlocked(unlocked);
 	/* version updata */
 	if (110 > oldver) {
-		printf("\nƒQ[ƒ€‚Ìƒo[ƒWƒ‡ƒ“‚ªV‚µ‚­‚È‚è‚Ü‚µ‚½\n\n");
-		printf("ƒf[ƒ^‚ğƒŠƒZƒbƒg‚µ‚Ü‚·\n");
+		printf("\nã‚²ãƒ¼ãƒ ã®ãƒãƒ¼ã‚¸ãƒ§ãƒ³ãŒæ–°ã—ããªã‚Šã¾ã—ãŸ\n\n");
+		printf("ãƒ‡ãƒ¼ã‚¿ã‚’ãƒªã‚»ãƒƒãƒˆã—ã¾ã™\n");
 		remove("LV.tb");
 		remove("LV2.tb");
 		startWait();
@@ -92,8 +92,8 @@ int main(void)
 	}
 	else if (VERSION < oldver) {
 		fcred;
-		printf("\a\nƒZ[ƒuƒf[ƒ^‚ÆƒQ[ƒ€ƒf[ƒ^‚Ìƒo[ƒWƒ‡ƒ“‚ªˆá‚¢‚Ü‚·\n");
-		printf("ŒİŠ·«‚ªŠm”F‚Å‚«‚È‚¢‚½‚ßƒQ[ƒ€‚Ì‹N“®‚ğ’†~‚µ‚Ü‚·\n");
+		printf("\a\nã‚»ãƒ¼ãƒ–ãƒ‡ãƒ¼ã‚¿ã¨ã‚²ãƒ¼ãƒ ãƒ‡ãƒ¼ã‚¿ã®ãƒãƒ¼ã‚¸ãƒ§ãƒ³ãŒé•ã„ã¾ã™\n");
+		printf("äº’æ›æ€§ãŒç¢ºèªã§ããªã„ãŸã‚ã‚²ãƒ¼ãƒ ã®èµ·å‹•ã‚’ä¸­æ­¢ã—ã¾ã™\n");
 		strcpy_s(erstr, "Unavailable game version");
 		errorOutput();
 		startWait();
@@ -106,7 +106,7 @@ int main(void)
 			starttime = clock();
 			safetime = starttime;
 			a = 0;
-			printf("ƒf[ƒ^‚Ì®‡«‚ğŠm”F‚µ‚Ü‚·c\n");
+			printf("ãƒ‡ãƒ¼ã‚¿ã®æ•´åˆæ€§ã‚’ç¢ºèªã—ã¾ã™â€¦\n");
 			if (unlock_key == 0) {
 				strcpy_s(erstr, "Unknown cipher key");
 				errorOutput();
@@ -130,7 +130,7 @@ int main(void)
 					break;
 				}
 			}
-			if (dataerrorcheck > 0)printf("ƒGƒ‰[”:%d\n\n", dataerrorcheck);
+			if (dataerrorcheck > 0)printf("ã‚¨ãƒ©ãƒ¼æ•°:%d\n\n", dataerrorcheck);
 			fclose(LV2);
 		}
 		else {
@@ -142,7 +142,7 @@ int main(void)
 		outFileError();
 	}
 	if (dataerrorcheck > 0) {
-		printf("ƒGƒ‰[‚ª”­¶‚µ‚½‚½‚ßƒf[ƒ^‚ğƒŠƒZƒbƒg‚µ‚Ü‚·\n");
+		printf("ã‚¨ãƒ©ãƒ¼ãŒç™ºç”Ÿã—ãŸãŸã‚ãƒ‡ãƒ¼ã‚¿ã‚’ãƒªã‚»ãƒƒãƒˆã—ã¾ã™\n");
 		remove("LV.tb");
 		remove("LV2.tb");
 		startWait();
@@ -150,7 +150,7 @@ int main(void)
 	}
 	fclose(LV2);
 	fclose(LV);
-	/*ˆ—I—¹*/
+	/*å‡¦ç†çµ‚äº†*/
 	if (DM.GetTotal_b() % 5 == 0 && DM.GetTotal_b() > 0) {
 		if (--dislike < 0) {
 			dislike = 0;
@@ -159,23 +159,23 @@ int main(void)
 	if (dislike >= 4) {
 		remove("LV.tb");
 		remove("LV2.tb");
-		printf("\a\n•¡”‰ñ‚É‹y‚Ô•s³‚ªŠm”F‚³‚ê‚½‚½‚ßAƒQ[ƒ€ƒf[ƒ^‚ğƒŠƒZƒbƒg‚µ‚Ü‚·\n");
+		printf("\a\nè¤‡æ•°å›ã«åŠã¶ä¸æ­£ãŒç¢ºèªã•ã‚ŒãŸãŸã‚ã€ã‚²ãƒ¼ãƒ ãƒ‡ãƒ¼ã‚¿ã‚’ãƒªã‚»ãƒƒãƒˆã—ã¾ã™\n");
 		startWait();
 		exit(1);
 	}
 	else if (dislike >= 1) {
 		fcyellow;
-		printf("\a\nƒvƒŒƒC’†‚ÉƒQ[ƒ€‚ğ•Â‚¶‚é‚Ì‚Í•s³sˆ×‚Æ‚İ‚È‚³‚ê‚Ü‚·\n");
+		printf("\a\nãƒ—ãƒ¬ã‚¤ä¸­ã«ã‚²ãƒ¼ãƒ ã‚’é–‰ã˜ã‚‹ã®ã¯ä¸æ­£è¡Œç‚ºã¨ã¿ãªã•ã‚Œã¾ã™\n");
 		fcclear;
 	}
 	if (stage == 0) {
-		printf("óˆæ\n");
+		printf("æµ…åŸŸ\n");
 	}
 	else if (stage == 1) {
-		printf("’†ˆæ\n");
+		printf("ä¸­åŸŸ\n");
 	}
 	else if (stage == 2) {
-		printf("[ˆæ\n");
+		printf("æ·±åŸŸ\n");
 	}
 	if (cfg.getUnlocked() == 1) {
 		fcyellow;
@@ -183,7 +183,7 @@ int main(void)
 		fcclear;
 	}
 	if (pla.GetSkill(true) != 0) {
-		printf("•Ê‚ÌƒXƒLƒ‹‚ğ‘I‘ğ‚µ‚Ü‚·‚©?\n");
+		printf("åˆ¥ã®ã‚¹ã‚­ãƒ«ã‚’é¸æŠã—ã¾ã™ã‹?\n");
 		printf("Yes:0 No:else\n");
 		connum(&a);
 	}
@@ -197,32 +197,32 @@ int main(void)
 		dataSave();
 	}
 	if (pla.GetSkill(true) == 0) {
-		printf("ƒLƒƒƒ‰ƒNƒ^[‚Ì‘°«ƒXƒLƒ‹‚ğ‘I‘ğ‚µ‚Ä‚­‚¾‚³‚¢B\n\n");
-		printf("1:\"—³‘° Lv:%d\" ‰Î‰Š•úË‚ğ‘I‘ğ‚µ‚½ê‡Œø‰Ê‚ª”­“®‚·‚éB\n", sklLv[0]);
-		printf("Œø‰Ê: ‘Šè‚Éƒ_ƒ[ƒW‚ğ—^‚¦A©•ª‚Ì”\—Í‚ªã‘Ì‰»‚·‚éB\n‚±‚Ì”\—Í‚Í1‰ñ‚Ì‘Îí‚Å1‰ñg‚¦AUŒ‚‚ğ–½’†‚³‚¹‚é“x‚ÉˆĞ—Í‚ªã¸‚·‚éB\n\n");
-		printf("2:\"–‚‘° Lv:%d\" “ÁêUŒ‚‚ğ–½’†‚³‚¹‚½Û‚ÉŒø‰Ê‚ª”­“®‚·‚éB\n", sklLv[1]);
-		printf("Œø‰Ê: “–‚½‚Á‚½‘Šè‚Éƒ_ƒ[ƒW‚ğ—^‚¦”\—Í‚ğã‘Ì‰»‚³‚¹‚éƒXƒLƒ‹‚ğ”­“®‚·‚éB–½’†—¦‚ÍƒXƒLƒ‹”­“®‚É¸”s‚·‚é“x‚Éã¸‚·‚éB\n‚±‚Ì”\—Í”­“®‚É–½’†—¦‚ÍƒŠƒZƒbƒg‚³‚ê‚éB\n\n");
-		printf("3:\"‹@ŠB‘° Lv:%d\" ˜A‘±‚ÅUŒ‚‚ğ–½’†‚³‚¹‚é‚ÆŒø‰Ê‚ª”­“®‚·‚éB\n", sklLv[2]);
-		printf("Œø‰Ê: ƒV[ƒ‹ƒh‚ğŠl“¾‚·‚éB\n‚±‚Ì’l‚Í˜A‘±‚ÅUŒ‚‚ğ–½’†‚³‚¹‚é“x‚É‘‰Á‚·‚éB\n\n");
+		printf("ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®æ—æ€§ã‚¹ã‚­ãƒ«ã‚’é¸æŠã—ã¦ãã ã•ã„ã€‚\n\n");
+		printf("1:\"ç«œæ— Lv:%d\" ç«ç‚æ”¾å°„ã‚’é¸æŠã—ãŸå ´åˆåŠ¹æœãŒç™ºå‹•ã™ã‚‹ã€‚\n", sklLv[0]);
+		printf("åŠ¹æœ: ç›¸æ‰‹ã«ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’ä¸ãˆã€è‡ªåˆ†ã®èƒ½åŠ›ãŒå¼±ä½“åŒ–ã™ã‚‹ã€‚\nã“ã®èƒ½åŠ›ã¯1å›ã®å¯¾æˆ¦ã§1å›ä½¿ãˆã€æ”»æ’ƒã‚’å‘½ä¸­ã•ã›ã‚‹åº¦ã«å¨åŠ›ãŒä¸Šæ˜‡ã™ã‚‹ã€‚\n\n");
+		printf("2:\"é­”æ— Lv:%d\" ç‰¹æ®Šæ”»æ’ƒã‚’å‘½ä¸­ã•ã›ãŸéš›ã«åŠ¹æœãŒç™ºå‹•ã™ã‚‹ã€‚\n", sklLv[1]);
+		printf("åŠ¹æœ: å½“ãŸã£ãŸç›¸æ‰‹ã«ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’ä¸ãˆèƒ½åŠ›ã‚’å¼±ä½“åŒ–ã•ã›ã‚‹ã‚¹ã‚­ãƒ«ã‚’ç™ºå‹•ã™ã‚‹ã€‚å‘½ä¸­ç‡ã¯ã‚¹ã‚­ãƒ«ç™ºå‹•ã«å¤±æ•—ã™ã‚‹åº¦ã«ä¸Šæ˜‡ã™ã‚‹ã€‚\nã“ã®èƒ½åŠ›ç™ºå‹•æ™‚ã«å‘½ä¸­ç‡ã¯ãƒªã‚»ãƒƒãƒˆã•ã‚Œã‚‹ã€‚\n\n");
+		printf("3:\"æ©Ÿæ¢°æ— Lv:%d\" é€£ç¶šã§æ”»æ’ƒã‚’å‘½ä¸­ã•ã›ã‚‹ã¨åŠ¹æœãŒç™ºå‹•ã™ã‚‹ã€‚\n", sklLv[2]);
+		printf("åŠ¹æœ: ã‚·ãƒ¼ãƒ«ãƒ‰ã‚’ç²å¾—ã™ã‚‹ã€‚\nã“ã®å€¤ã¯é€£ç¶šã§æ”»æ’ƒã‚’å‘½ä¸­ã•ã›ã‚‹åº¦ã«å¢—åŠ ã™ã‚‹ã€‚\n\n");
 		a = 0;
 		do {
 			connum(&skill);
 			pla.SetSkill(skill);
 			switch (pla.GetSkill(true)) {
 			case 1:
-				printf("\a‚ ‚È‚½‚Í\"—³‘°\"‚ğ‘I‘ğ‚µ‚Ü‚µ‚½B\n");
+				printf("\aã‚ãªãŸã¯\"ç«œæ—\"ã‚’é¸æŠã—ã¾ã—ãŸã€‚\n");
 				ac = sklLv[0];
 				skpt = sklXp[0];
 				a = 1;
 				break;
 			case 2:
-				printf("\a‚ ‚È‚½‚Í\"–‚‘°\"‚ğ‘I‘ğ‚µ‚Ü‚µ‚½B\n");
+				printf("\aã‚ãªãŸã¯\"é­”æ—\"ã‚’é¸æŠã—ã¾ã—ãŸã€‚\n");
 				ac = sklLv[1];
 				skpt = sklXp[1];
 				a = 1;
 				break;
 			case 3:
-				printf("\a‚ ‚È‚½‚Í\"‹@ŠB‘°\"‚ğ‘I‘ğ‚µ‚Ü‚µ‚½B\n");
+				printf("\aã‚ãªãŸã¯\"æ©Ÿæ¢°æ—\"ã‚’é¸æŠã—ã¾ã—ãŸã€‚\n");
 				ac = sklLv[2];
 				skpt = sklXp[2];
 				a = 1;
@@ -243,32 +243,32 @@ int main(void)
 		strongBossSpawnChance = 20;//5.00%
 	}
 	else if (stgProgress < 1) {
-		printf("*‡T*\n");
+		printf("*â… *\n");
 		enemyVariety = 2;
 		strongBossSpawnChance = 100;//1.00%
 	}
 	else if (stgProgress < 2) {
-		printf("*‡U*\n");
+		printf("*â…¡*\n");
 		enemyVariety = 3;
 		strongBossSpawnChance = 90;//1.11%
 	}
 	else if (stgProgress < 3) {
-		printf("*‡V*\n");
+		printf("*â…¢*\n");
 		enemyVariety = 4;
 		strongBossSpawnChance = 80;//1.25%
 	}
 	else if (stgProgress < 4) {
-		printf("*‡W*\n");
+		printf("*â…£*\n");
 		enemyVariety = 5;
 		strongBossSpawnChance = 70;//1.43%
 	}
 	else if (stgProgress < 5) {
-		printf("*‡X*\n");
+		printf("*â…¤*\n");
 		enemyVariety = 6;
 		strongBossSpawnChance = 60;//1.67%
 	}
 	else if (stgProgress < 6) {
-		printf("**‡Y**\n");
+		printf("**â…¥**\n");
 		enemyVariety = 7;
 		strongBossSpawnChance = 50;//2.00%
 	}
@@ -279,7 +279,7 @@ int main(void)
 	}
 	calLV(data1[Mxp], &data1[MLV]);
 	oldLvl = data1[MLV];
-	printf("\nƒŒƒxƒ‹:%d\n\n", data1[MLV]);
+	printf("\nãƒ¬ãƒ™ãƒ«:%d\n\n", data1[MLV]);
 	timer(300);
 	ene.SetShieldNum(0, D_EQUAL);
 	do{
@@ -305,34 +305,34 @@ int main(void)
 		case 3:
 			if (cfg.getUnlocked() == 1) {
 				fcyellow;
-				printf("Œx:ŠJ”­Òƒ‚[ƒh‚Å‚·");
+				printf("è­¦å‘Š:é–‹ç™ºè€…ãƒ¢ãƒ¼ãƒ‰ã§ã™");
 			}
 			printf("\n------------------------\n");
-			printf("ƒo[ƒWƒ‡ƒ“: %d\n", VERSION);
-			printf("ƒLƒƒƒ‰ƒl[ƒ€: %s\n", name);
-			printf("ƒŒƒxƒ‹: %d\n", data1[MLV]);
-			printf("ƒXƒe[ƒW: %d\n", stage + 1);
-			printf("is“x: %d\n", stgProgress);
-			printf("ƒ|ƒCƒ“ƒg: %d\n", fpo);
-			printf("ƒ‰ƒ“ƒN: ");
+			printf("ãƒãƒ¼ã‚¸ãƒ§ãƒ³: %d\n", VERSION);
+			printf("ã‚­ãƒ£ãƒ©ãƒãƒ¼ãƒ : %s\n", name);
+			printf("ãƒ¬ãƒ™ãƒ«: %d\n", data1[MLV]);
+			printf("ã‚¹ãƒ†ãƒ¼ã‚¸: %d\n", stage + 1);
+			printf("é€²è¡Œåº¦: %d\n", stgProgress);
+			printf("ãƒã‚¤ãƒ³ãƒˆ: %d\n", fpo);
+			printf("ãƒ©ãƒ³ã‚¯: ");
 			rank();
 			if (cfg.getUnlocked() == 1)fcyellow;
-			printf("‹æ•ª‚¯: %d\n", getRankDiv());
-			printf("Šm’èƒ‰ƒ“ƒN: %s\n", rankName[APS.GetMaxAIdecideRank()]);
-			printf("‹æ•ª‚¯: %d\n", APS.GetMaxAIdecideRankDiv());
-			printf("ƒXƒLƒ‹: %d\n", pla.GetSkill(true));
-			printf("ƒXƒLƒ‹ƒŒƒxƒ‹: %d\n", (ac + 1));
-			printf("ƒXƒLƒ‹ƒ|ƒCƒ“ƒg: %.0f%%\n", (skpt / (float)MAX_SKPT * 100.0));
-			printf("ƒAƒCƒeƒ€ƒf[ƒ^: %llx\n", item);
-			printf("‡ŒvƒvƒŒƒC‰ñ”: %d\n", total_b);
-			printf("•½‹Ïx”z—¦: %.2lf%%\n", (double)dominated / total_b / 10.0);
-			printf("Å‚•]‰¿æ“¾”: %d\n", s_rate);
-			printf("Ÿ—˜”: %d\n", wlpattern[0]);
-			printf("Ÿ—¦: %.2lf%%\n", (double)wlpattern[0] / total_b * 100.0);
-			printf("—^‚¦‚½ƒ_ƒ[ƒW: %lld\n", calcDmg);
-			printf("•½‹Ïƒ_ƒ[ƒW: %.2lf\n", (double)calcDmg / total_b);
-			printf("ƒXƒgƒŠ[ƒN: %d\n", APS.GetStreak());
-			printf("Ø’f”: %d\n", dislike);
+			printf("åŒºåˆ†ã‘: %d\n", getRankDiv());
+			printf("ç¢ºå®šãƒ©ãƒ³ã‚¯: %s\n", rankName[APS.GetMaxAIdecideRank()]);
+			printf("åŒºåˆ†ã‘: %d\n", APS.GetMaxAIdecideRankDiv());
+			printf("ã‚¹ã‚­ãƒ«: %d\n", pla.GetSkill(true));
+			printf("ã‚¹ã‚­ãƒ«ãƒ¬ãƒ™ãƒ«: %d\n", (ac + 1));
+			printf("ã‚¹ã‚­ãƒ«ãƒã‚¤ãƒ³ãƒˆ: %.0f%%\n", (skpt / (float)MAX_SKPT * 100.0));
+			printf("ã‚¢ã‚¤ãƒ†ãƒ ãƒ‡ãƒ¼ã‚¿: %llx\n", item);
+			printf("åˆè¨ˆãƒ—ãƒ¬ã‚¤å›æ•°: %d\n", total_b);
+			printf("å¹³å‡æ”¯é…ç‡: %.2lf%%\n", (double)dominated / total_b / 10.0);
+			printf("æœ€é«˜è©•ä¾¡å–å¾—æ•°: %d\n", s_rate);
+			printf("å‹åˆ©æ•°: %d\n", wlpattern[0]);
+			printf("å‹ç‡: %.2lf%%\n", (double)wlpattern[0] / total_b * 100.0);
+			printf("ä¸ãˆãŸãƒ€ãƒ¡ãƒ¼ã‚¸: %lld\n", calcDmg);
+			printf("å¹³å‡ãƒ€ãƒ¡ãƒ¼ã‚¸: %.2lf\n", (double)calcDmg / total_b);
+			printf("ã‚¹ãƒˆãƒªãƒ¼ã‚¯: %d\n", APS.GetStreak());
+			printf("åˆ‡æ–­æ•°: %d\n", dislike);
 			printf("------------------------\n\n");
 			fcclear;
 			break;
@@ -348,13 +348,13 @@ int main(void)
 	pla.SetHP(1000, D_EQUAL);
 	pla.SetAT(50 + (data1[MLV] - 1), D_EQUAL);
 	if (item > 0) {
-		printf("ƒAƒCƒeƒ€‚ğg—p‚µ‚Ü‚·‚©? Yes=0\n");
+		printf("ã‚¢ã‚¤ãƒ†ãƒ ã‚’ä½¿ç”¨ã—ã¾ã™ã‹? Yes=0\n");
 		connum(&a);
 		if (a == 0) {
-			printf("‚Ç‚ÌƒAƒCƒeƒ€‚ğg—p‚µ‚Ü‚·‚©?\n");
+			printf("ã©ã®ã‚¢ã‚¤ãƒ†ãƒ ã‚’ä½¿ç”¨ã—ã¾ã™ã‹?\n");
 			for (a = 0; a < 11; a++) {
 				if (itemn[a] > 0) {
-					printf("%d:%s ŒÂ”:%x\n", a, flavor[a], itemn[a]);
+					printf("%d:%s å€‹æ•°:%x\n", a, flavor[a], itemn[a]);
 				}
 			}
 			a = 0;
@@ -367,21 +367,21 @@ int main(void)
 					data1[Mreborn] = 2;
 					itemn[0]--;
 					nofi = 1;
-					printf("ƒ_ƒ[ƒW”{—¦10%%Œ¸­&2‰ñ•œŠˆ‰Â”\!!\n");
+					printf("ãƒ€ãƒ¡ãƒ¼ã‚¸å€ç‡10%%æ¸›å°‘&2å›å¾©æ´»å¯èƒ½!!\n");
 				}
 				break;
 			case 1:
 				if (itemn[1] - 1 >= 0) {
 					itemn[1]--;
 					nofi = 2;
-					printf("æ“¾ŒoŒ±’l‹y‚Ñƒ|ƒCƒ“ƒg100%%‘‰Á!!\n");
+					printf("å–å¾—çµŒé¨“å€¤åŠã³ãƒã‚¤ãƒ³ãƒˆ100%%å¢—åŠ !!\n");
 				}
 				break;
 			case 2:
 				if (itemn[2] - 1 >= 0) {
 					itemn[2]--;
 					nofi = 3;
-					printf("‰ñ•œ—¦20%%‘‰Á!!\n");
+					printf("å›å¾©ç‡20%%å¢—åŠ !!\n");
 				}
 				break;
 			case 3:
@@ -389,7 +389,7 @@ int main(void)
 					strongBossSpawnChance = 3;
 					itemn[3]--;
 					nofi = 4;
-					printf("‰à‚ñ‚¾‹L‰¯oŒ»Šm—¦ã¸!!\n");
+					printf("éœã‚“ã è¨˜æ†¶å‡ºç¾ç¢ºç‡ä¸Šæ˜‡!!\n");
 				}
 				break;
 			case 4:
@@ -397,47 +397,47 @@ int main(void)
 					data1[Mreborn] = 2;
 					itemn[4]--;
 					nofi = 5;
-					printf("‘Ì—Í‚ª0ˆÈ‰º‚É‚È‚Á‚½‚Æ‚«‚É2‰ñ•œŠˆ!!\n");
+					printf("ä½“åŠ›ãŒ0ä»¥ä¸‹ã«ãªã£ãŸã¨ãã«2å›å¾©æ´»!!\n");
 				}
 				break;
 			case 5:
 				if (itemn[5] - 1 >= 0) {
 					itemn[5]--;
 					nofi = 6;
-					printf("HP‚ª50%%Œ¸­‚µ‚½Û‚É10%%‰ñ•œ!!\n");
+					printf("HPãŒ50%%æ¸›å°‘ã—ãŸéš›ã«10%%å›å¾©!!\n");
 				}
 				break;
 			case 6:
 				if (itemn[6] - 1 >= 0) {
 					itemn[6]--;
 					nofi = 7;
-					printf("‹}ŠUŒ‚‚É•K—v‚ÈSG‚ª1Œ¸‚Á‚½!!\n");
+					printf("æ€¥æ‰€æ”»æ’ƒã«å¿…è¦ãªSGãŒ1æ¸›ã£ãŸ!!\n");
 				}
 				break;
 			case 7:
 				if (itemn[7] - 1 >= 0) {
 					itemn[7]--;
 					nofi = 8;
-					printf("HP‚ª20%%ˆÈ‰º‚ÌÅ‘åHPŒÅ’è!!\n");
+					printf("HPãŒ20%%ä»¥ä¸‹ã®æ™‚æœ€å¤§HPå›ºå®š!!\n");
 				}
 				break;
 			case 8:
 				if (itemn[8] - 1 >= 0) {
 					itemn[8]--;
 					nofi = 9;
-					printf("HP‚ª10%%‘‰Á!!\n");
+					printf("HPãŒ10%%å¢—åŠ !!\n");
 				}
 				break;
 			case 9:
 				if (itemn[9] - 1 >= 0) {
-					printf("“V‚ÉŒü‚©‚Á‚Ä‹F‚è‚ğ•ù‚°‚½c\n");
+					printf("å¤©ã«å‘ã‹ã£ã¦ç¥ˆã‚Šã‚’æ§ã’ãŸâ€¦\n");
 					timer(700);
 					if (randnum(2) == 0) {
 						data1[Mreborn] = data1[Mreborn] + 1;
-						printf("Šè‚¢‚ª‚©‚È‚Á‚½‚æ‚¤‚È‹C‚ª‚µ‚½c\n");
+						printf("é¡˜ã„ãŒã‹ãªã£ãŸã‚ˆã†ãªæ°—ãŒã—ãŸâ€¦\n");
 					}
 					else {
-						printf("Šè‚¢‚Í‰½Ò‚©‚É‚æ‚Á‚Ä‚©‚«Á‚³‚ê‚½c\n");
+						printf("é¡˜ã„ã¯ä½•è€…ã‹ã«ã‚ˆã£ã¦ã‹ãæ¶ˆã•ã‚ŒãŸâ€¦\n");
 						shadowBossFlg = 1;
 						nofi = 10;
 					}
@@ -450,7 +450,7 @@ int main(void)
 					itemn[10]--;
 					nofi = 11;
 					APS.SetAIoutputFlg(true);
-					printf("‘Šè‚Ìs“®‚ª“Ç‚ß‚»‚¤‚¾!!\n");
+					printf("ç›¸æ‰‹ã®è¡Œå‹•ãŒèª­ã‚ãã†ã !!\n");
 				}
 			default:
 				break;
@@ -465,40 +465,40 @@ int main(void)
 	case 1:
 		spsk1 = 1;
 		fccyan;
-		printf("\"—³‘°\"");
+		printf("\"ç«œæ—\"");
 		fcwhite;
-		printf(" ‰Î‰Š•úË‚ğ‘I‘ğ‚µ‚½ê‡Œø‰Ê‚ª”­“®‚·‚éB\n");
-		printf("‘Šè‚É");
+		printf(" ç«ç‚æ”¾å°„ã‚’é¸æŠã—ãŸå ´åˆåŠ¹æœãŒç™ºå‹•ã™ã‚‹ã€‚\n");
+		printf("ç›¸æ‰‹ã«");
 		fcgreen;
 		printf("\"%s\"", sk1flaze[ac]);
 		fcwhite;
-		printf("ƒ_ƒ[ƒW‚ğ—^‚¦A©•ª‚Ì”\—Í‚ªã‘Ì‰»‚·‚éB\n‚±‚Ì”\—Í‚Í1‰ñ‚Ì‘Îí‚Å1‰ñg‚¦AUŒ‚‚ğ–½’†‚³‚¹‚é“x‚ÉˆĞ—Í‚ªã¸‚·‚éB\n");
+		printf("ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’ä¸ãˆã€è‡ªåˆ†ã®èƒ½åŠ›ãŒå¼±ä½“åŒ–ã™ã‚‹ã€‚\nã“ã®èƒ½åŠ›ã¯1å›ã®å¯¾æˆ¦ã§1å›ä½¿ãˆã€æ”»æ’ƒã‚’å‘½ä¸­ã•ã›ã‚‹åº¦ã«å¨åŠ›ãŒä¸Šæ˜‡ã™ã‚‹ã€‚\n");
 //		SG[0][0] = 10;
 		SGM.SetMaxSG(10, Pla);
 		break;
 	case 2:
 		fccyan;
-		printf("\"–‚‘°\"");
+		printf("\"é­”æ—\"");
 		fcwhite;
-		printf(" “ÁêUŒ‚‚ğ–½’†‚³‚¹‚½Û‚ÉŒø‰Ê‚ª”­“®‚·‚éB\n");
-		printf("“–‚½‚Á‚½‘Šè‚É");
+		printf(" ç‰¹æ®Šæ”»æ’ƒã‚’å‘½ä¸­ã•ã›ãŸéš›ã«åŠ¹æœãŒç™ºå‹•ã™ã‚‹ã€‚\n");
+		printf("å½“ãŸã£ãŸç›¸æ‰‹ã«");
 		fcgreen;
 		printf("\"%s\"", sk1flaze[ac]);
 		fcwhite;
-		printf("ƒ_ƒ[ƒW‚ğ—^‚¦”\—Í‚ğã‘Ì‰»‚·‚éƒXƒLƒ‹‚ğ”­“®‚·‚éB–½’†—¦‚ÍƒXƒLƒ‹”­“®‚É¸”s‚·‚é“x‚É%d%%ã¸‚·‚éB\n‚±‚Ì”\—Í”­“®‚É–½’†—¦‚ÍƒŠƒZƒbƒg‚³‚ê‚éB\n", MAZOKU_SKILL);
+		printf("ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’ä¸ãˆèƒ½åŠ›ã‚’å¼±ä½“åŒ–ã™ã‚‹ã‚¹ã‚­ãƒ«ã‚’ç™ºå‹•ã™ã‚‹ã€‚å‘½ä¸­ç‡ã¯ã‚¹ã‚­ãƒ«ç™ºå‹•ã«å¤±æ•—ã™ã‚‹åº¦ã«%d%%ä¸Šæ˜‡ã™ã‚‹ã€‚\nã“ã®èƒ½åŠ›ç™ºå‹•æ™‚ã«å‘½ä¸­ç‡ã¯ãƒªã‚»ãƒƒãƒˆã•ã‚Œã‚‹ã€‚\n", MAZOKU_SKILL);
 //		SG[0][0] = 10;
 		SGM.SetMaxSG(10, Pla);
 		break;
 	case 3:
 		fccyan;
-		printf("\"‹@ŠB‘°\"");
+		printf("\"æ©Ÿæ¢°æ—\"");
 		fcwhite;
-		printf(" ˜A‘±‚ÅUŒ‚‚ğ–½’†‚³‚¹‚é‚ÆŒø‰Ê‚ª”­“®‚·‚éB\n");
-		printf("1ƒ|ƒCƒ“ƒg‚ÌƒV[ƒ‹ƒh‚ğŠl“¾‚·‚éB\n‚±‚Ì’l‚Í˜A‘±‚ÅUŒ‚‚ğ–½’†‚³‚¹‚é‚Æ1ƒ|ƒCƒ“ƒg‚¸‚Â‘‰Á‚µAÅ‘å");
+		printf(" é€£ç¶šã§æ”»æ’ƒã‚’å‘½ä¸­ã•ã›ã‚‹ã¨åŠ¹æœãŒç™ºå‹•ã™ã‚‹ã€‚\n");
+		printf("1ãƒã‚¤ãƒ³ãƒˆã®ã‚·ãƒ¼ãƒ«ãƒ‰ã‚’ç²å¾—ã™ã‚‹ã€‚\nã“ã®å€¤ã¯é€£ç¶šã§æ”»æ’ƒã‚’å‘½ä¸­ã•ã›ã‚‹ã¨1ãƒã‚¤ãƒ³ãƒˆãšã¤å¢—åŠ ã—ã€æœ€å¤§");
 		fcgreen;
 		printf("\"%d\"", (ac + 1));
 		fcwhite;
-		printf("‘‰Á‚·‚éB\n");
+		printf("å¢—åŠ ã™ã‚‹ã€‚\n");
 //		SG[0][0] = 10;
 		SGM.SetMaxSG(10, Pla);
 		break;
@@ -538,7 +538,7 @@ int main(void)
 	}
 	printf("%s", name);
 	fcclear;
-	printf("‚ÌƒvƒƒtƒB[ƒ‹\n");
+	printf("ã®ãƒ—ãƒ­ãƒ•ã‚£ãƒ¼ãƒ«\n");
 	printf("HP:%d  AT:%d  LV:%d\n", pla.GetHP(), pla.GetAT(), data1[MLV]);
 	printf("_/_/_/_/_/_/_/_/_/_/_/_/_/\n");
 	startWait();
@@ -573,7 +573,7 @@ int main(void)
 //		SG[1][0] = 4;
 		SGM.SetMaxSG(4, Ene);
 	}
-	else if (randnum(strongBossSpawnChance) == 0) {//‰à‚ñ‚¾‹L‰¯
+	else if (randnum(strongBossSpawnChance) == 0) {//éœã‚“ã è¨˜æ†¶
 		printf("\a_/_/BOSS_/_/\n");
 		ene.SetHP(1, D_EQUAL);
 		ene.SetAT(1, D_EQUAL);
@@ -602,7 +602,7 @@ int main(void)
 		switch (stage) {
 		case 0:
 			switch (enemyVariety) {
-			case 0://ƒ]ƒ“ƒr
+			case 0://ã‚¾ãƒ³ãƒ“
 				ene.SetHP(900, D_EQUAL);
 				ene.SetAT(50, D_EQUAL);
 //				SG[1][0] = 11;
@@ -610,7 +610,7 @@ int main(void)
 				SGM.SetMaxSG(11, Ene);
 				break;
 
-			case 1://‹¶Œ¢
+			case 1://ç‹‚çŠ¬
 				ene.SetHP(800, D_EQUAL);
 				ene.SetAT(60, D_EQUAL);
 //				SG[1][0] = 13;
@@ -618,7 +618,7 @@ int main(void)
 				SGM.SetMaxSG(13, Ene);
 				break;
 
-			case 2://ƒS[ƒXƒg
+			case 2://ã‚´ãƒ¼ã‚¹ãƒˆ
 				ene.SetHP(pla.GetHP(), D_EQUAL);
 				ene.SetAT(50, D_EQUAL);
 				ene.SetShieldNum(250, D_EQUAL);
@@ -628,7 +628,7 @@ int main(void)
 				SGM.SetMaxSG(12, Ene);
 				break;
 
-			case 3://— ØÒ
+			case 3://è£åˆ‡è€…
 				ene.SetHP(1300, D_EQUAL);
 				ene.SetAT(50, D_EQUAL);
 				if (stgProgress >= 3)ene.SetSkill(1);
@@ -636,7 +636,7 @@ int main(void)
 				SGM.SetMaxSG(11, Ene);
 				break;
 
-			case 4://‹L‰¯‚Ì–Í•í
+			case 4://è¨˜æ†¶ã®æ¨¡å€£
 				ene.SetHP(pla.GetHP(), D_EQUAL);
 				ene.SetAT(pla.GetAT(), D_EQUAL);
 				ene.SetSkill(randnum(2) + 1);
@@ -644,7 +644,7 @@ int main(void)
 				SGM.SetMaxSG(10, Ene);
 				break;
 
-			case 5://ˆ«–²
+			case 5://æ‚ªå¤¢
 				ene.SetHP(1000, D_EQUAL);
 				ene.SetAT(80, D_EQUAL);
 				ene.SetPlusAT(2, D_EQUAL);
@@ -653,7 +653,7 @@ int main(void)
 				SGM.SetMaxSG(12, Ene);
 				break;
 
-			case 6://×_
+			case 6://é‚ªç¥
 				printf("\a_/_/Boss_/_/");
 				ene.SetHP(1400, D_EQUAL);
 				ene.SetAT(90, D_EQUAL);
@@ -661,7 +661,7 @@ int main(void)
 				SGM.SetMaxSG(13, Ene);
 				break;
 
-			case 7://×_‡U
+			case 7://é‚ªç¥â…¡
 				printf("\a_/_/Boss_/_/");
 				ene.SetHP(1600, D_EQUAL);
 				ene.SetAT(90, D_EQUAL);
@@ -673,7 +673,7 @@ int main(void)
 			break;
 		case 1:
 			switch (enemyVariety) {
-			case 0://ƒtƒ[ƒg
+			case 0://ãƒ•ãƒ­ãƒ¼ãƒˆ
 				ene.SetHP(pla.GetHP() / 2, D_EQUAL);
 				ene.SetAT(pla.GetAT(), D_EQUAL);
 				ene.SetSkill(5);
@@ -682,35 +682,35 @@ int main(void)
 //				SG[1][0] = 12;
 				SGM.SetMaxSG(12, Ene);
 				break;
-			case 1://ƒiƒ‹
+			case 1://ãƒŠãƒ«
 				ene.SetHP(1200, D_EQUAL);
 				ene.SetAT(70, D_EQUAL);
 				ene.SetSkill(2);
 //				SG[1][0] = 9;
 				SGM.SetMaxSG(9, Ene);
 				break;
-			case 2://ÀŒ±‘Ì‡T
+			case 2://å®Ÿé¨“ä½“â… 
 				ene.SetHP(1000, D_EQUAL);
 				ene.SetAT(90, D_EQUAL);
 				ene.SetSkill(1);
 //				SG[1][0] = 20;
 				SGM.SetMaxSG(20, Ene);
 				break;
-			case 3://‚ ‚Ì¢‚ÌgÒ
+			case 3://ã‚ã®ä¸–ã®ä½¿è€…
 				ene.SetHP(1300, D_EQUAL);
 				ene.SetAT(80, D_EQUAL);
 				ene.SetSkill(3);
 //				SG[1][0] = 13;
 				SGM.SetMaxSG(13, Ene);
 				break;
-			case 4://ƒAƒ‹ƒWƒIƒƒW[
+			case 4://ã‚¢ãƒ«ã‚¸ã‚ªãƒ­ã‚¸ãƒ¼
 				ene.SetHP(1600, D_EQUAL);
 				ene.SetAT(60, D_EQUAL);
 				ene.SetSkill(8);
 //				SG[1][0] = 16;
 				SGM.SetMaxSG(16, Ene);
 				break;
-			case 5://ƒ{ƒCƒh
+			case 5://ãƒœã‚¤ãƒ‰
 				ene.SetHP(1000, D_EQUAL);
 				ene.SetAT(20, D_EQUAL);
 				ene.SetShieldNum(1200, D_EQUAL);
@@ -718,7 +718,7 @@ int main(void)
 //				SG[1][0] = 20;
 				SGM.SetMaxSG(20, Ene);
 				break;
-			case 6://ƒtƒBƒj[ƒg
+			case 6://ãƒ•ã‚£ãƒ‹ãƒ¼ãƒˆ
 				printf("\a_/_/Boss_/_/");
 				ene.SetHP(2000, D_EQUAL);
 				ene.SetAT(100, D_EQUAL);
@@ -726,7 +726,7 @@ int main(void)
 //				SG[1][0] = 17;
 				SGM.SetMaxSG(17, Ene);
 				break;
-			case 7://ƒGƒ‹
+			case 7://ã‚¨ãƒ«
 				printf("\a_/_/Boss_/_/");
 				ene.SetHP(2000, D_EQUAL);
 				ene.SetAT(10, D_EQUAL);
@@ -737,7 +737,7 @@ int main(void)
 			}
 			break;
 
-		case 3://‹U‚è‚ÌŠó–]
+		case 3://å½ã‚Šã®å¸Œæœ›
 			switch (enemyVariety) {
 			case 0:
 				printf("\a_/_/Boss_/_/");
@@ -767,39 +767,39 @@ int main(void)
 		ene.SetDmgBoost(false);
 		ene.SetShield(false);
 		fcyellow;
-		printf("\n“ïˆÕ“x’²®");
+		printf("\né›£æ˜“åº¦èª¿æ•´");
 		fcwhite;
-		printf("\nƒvƒŒƒCƒ„[\n");
+		printf("\nãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼\n");
 		fcyellow;
-		printf("Œ—ŠOƒ‰ƒ“ƒN‚Ì‚½‚ß‘S‚Ä‚Ì”\—Í‚ğ—LŒø\n\n");
+		printf("åœå¤–ãƒ©ãƒ³ã‚¯ã®ãŸã‚å…¨ã¦ã®èƒ½åŠ›ã‚’æœ‰åŠ¹\n\n");
 		fcclear;
 
 	}
 	printf("\n_/_/_/_/_/_/_/_/_/_/_/_/_/\n");
-	printf("“Gƒf[ƒ^\nName:%s HP:%d  AT:%d\n", charbox, ene.GetHP(), ene.GetAT());
-	printf("ƒXƒLƒ‹:%s\n", eskname[ene.GetSkill(false)]);
+	printf("æ•µãƒ‡ãƒ¼ã‚¿\nName:%s HP:%d  AT:%d\n", charbox, ene.GetHP(), ene.GetAT());
+	printf("ã‚¹ã‚­ãƒ«:%s\n", eskname[ene.GetSkill(false)]);
 	printf("_/_/_/_/_/_/_/_/_/_/_/_/_/\n\n");
 	fccyan;
 	printf("\"%s\" ", eskname[ene.GetSkill(false)]);
 	fcwhite;
 	printf("%s\n\n", eskchips[ene.GetSkill(false)]);
 	fcclear;
-	printf("Œ‹‰Ê—\‘z: %s\n\n", expect[pla.ExpectResult()]);
+	printf("çµæœäºˆæƒ³: %s\n\n", expect[pla.ExpectResult()]);
 #ifdef RELEASE
 	dislike++;
 #endif
-	dataSave();//“r’†ƒZ[ƒu
+	dataSave();//é€”ä¸­ã‚»ãƒ¼ãƒ–
 #ifdef RELEASE
 	dislike--;
 #endif
 	timer(400);
-	printf("‘Îí‚ğn‚ß‚Ü‚·\n");
+	printf("å¯¾æˆ¦ã‚’å§‹ã‚ã¾ã™\n");
 	startWait();
 	printf("\n");
 	for (a = 0; a < 12; a++) {
 		addition[a] = 0;
 	}
-	/*ƒAƒCƒeƒ€ˆ—*/
+	/*ã‚¢ã‚¤ãƒ†ãƒ å‡¦ç†*/
 	if (nofi == 1)addition[10] -= 10;
 	if (nofi == 3)addition[6] += 20;
 	if (nofi == 9)addition[8] += 10;
@@ -824,27 +824,27 @@ int main(void)
 		}
 		else*/
 		SetColor();
-		/* ‰à‚ñ‚¾‹L‰¯ˆ— */
+		/* éœã‚“ã è¨˜æ†¶å‡¦ç† */
 		if ((EM.GetEi() == 8) && (data2[Etier] != strongBossTier)) {
 			fcyellow;
-			if (data2[Etier] == 1) {//ƒeƒBƒA2
+			if (data2[Etier] == 1) {//ãƒ†ã‚£ã‚¢2
 				ene.SetHP(1000, D_EQUAL);
 				ene.SetMaxHP(ene.GetHP(), D_EQUAL);
 				ene.SetAT(60, D_EQUAL);
 				ene.SetShieldNum(1000, D_EQUAL);
-				printf("\a‰à‚ñ‚¾‹L‰¯‚Í™X‚É—Í‚ğ•t‚¯‚Ä‚¢‚éc\n");
+				printf("\aéœã‚“ã è¨˜æ†¶ã¯å¾ã€…ã«åŠ›ã‚’ä»˜ã‘ã¦ã„ã‚‹â€¦\n");
 			}
-			else if (data2[Etier] == 2) {//ƒeƒBƒA3
+			else if (data2[Etier] == 2) {//ãƒ†ã‚£ã‚¢3
 				ene.SetShield(true);
-				printf("\a‰à‚ñ‚¾‹L‰¯‚ÉƒV[ƒ‹ƒhÄ¶”\—Í‚ª•t—^‚³‚ê‚½\n");
+				printf("\aéœã‚“ã è¨˜æ†¶ã«ã‚·ãƒ¼ãƒ«ãƒ‰å†ç”Ÿèƒ½åŠ›ãŒä»˜ä¸ã•ã‚ŒãŸ\n");
 			}
-			else if (data2[Etier] == 3) {//ƒeƒBƒA4
+			else if (data2[Etier] == 3) {//ãƒ†ã‚£ã‚¢4
 				ene.SetDmgBoost(true);
-				printf("\a‰à‚ñ‚¾‹L‰¯‚Éƒ_ƒ[ƒWƒu[ƒXƒg‚ª•t—^‚³‚ê‚½\n");
+				printf("\aéœã‚“ã è¨˜æ†¶ã«ãƒ€ãƒ¡ãƒ¼ã‚¸ãƒ–ãƒ¼ã‚¹ãƒˆãŒä»˜ä¸ã•ã‚ŒãŸ\n");
 			}
-			else if (data2[Etier] == 4) {//ƒeƒBƒA5
+			else if (data2[Etier] == 4) {//ãƒ†ã‚£ã‚¢5
 				pla.SetSkillFlg(false);
-				printf("\aƒXƒLƒ‹‚ª–³Œø‰»‚³‚ê‚½B\n");
+				printf("\aã‚¹ã‚­ãƒ«ãŒç„¡åŠ¹åŒ–ã•ã‚ŒãŸã€‚\n");
 			}
 			strongBossTier = data2[Etier];
 			SetColor();
@@ -856,7 +856,7 @@ int main(void)
 			if (ene.GetHpPer() == 1.0) {
 				ene.SetPlusAT(5, D_EQUAL);
 				fcred;
-				printf("‰à‚ñ‚¾‹L‰¯‚Í‚»‚Ìg‚Éâ‘å‚Èƒpƒ[‚ğh‚µ‚Ä‚¢‚éc\n");
+				printf("éœã‚“ã è¨˜æ†¶ã¯ãã®èº«ã«çµ¶å¤§ãªãƒ‘ãƒ¯ãƒ¼ã‚’å®¿ã—ã¦ã„ã‚‹â€¦\n");
 				SetColor();
 			}
 			else {
@@ -864,27 +864,27 @@ int main(void)
 			}
 		}
 		printf("\n");
-		//		if (end == 1)printf("<ƒoƒO”­¶>\n");
-		printf("ƒ^[ƒ“:%d\n", T.GetTurn());
-		printf("_/_/_/_/_/%s‚ÌƒXƒe[ƒ^ƒX HP:%d[%d](%.1lf%%) AT:%d", name, pla.GetHP(), pla.GetShieldNum(), (double)pla.GetHpPer() * 100.0, pla.GetAT());
+		//		if (end == 1)printf("<ãƒã‚°ç™ºç”Ÿ>\n");
+		printf("ã‚¿ãƒ¼ãƒ³:%d\n", T.GetTurn());
+		printf("_/_/_/_/_/%sã®ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ HP:%d[%d](%.1lf%%) AT:%d", name, pla.GetHP(), pla.GetShieldNum(), (double)pla.GetHpPer() * 100.0, pla.GetAT());
 		if (pla.GetPlusAT() > 0) {
 			fcred;
 			printf("+%d", pla.GetPlusAT() * PLUSNUM);
 			SetColor();
 		}
-		if (pla.GetDmgBoost())printf(" [¢]");
-		if (pla.GetShield())printf(" [ ]");
-		if (pla.GetRevenge())printf(" [¤]");
+		if (pla.GetDmgBoost())printf(" [â–³]");
+		if (pla.GetShield())printf(" [â–¡]");
+		if (pla.GetRevenge())printf(" [â–½]");
 		printf(" _/_/_/_/_/");
-		printf("\n_/_/_/_/_/%s‚ÌƒXƒe[ƒ^ƒX HP:%d[%d](%.1lf%%) AT:%d", charbox, ene.GetHP(), ene.GetShieldNum(), (double)ene.GetHpPer() * 100.0, ene.GetAT());
+		printf("\n_/_/_/_/_/%sã®ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ HP:%d[%d](%.1lf%%) AT:%d", charbox, ene.GetHP(), ene.GetShieldNum(), (double)ene.GetHpPer() * 100.0, ene.GetAT());
 		if (ene.GetPlusAT() > 0) {
 			fcred;
 			printf("+%d", ene.GetPlusAT() * PLUSNUM);
 			SetColor();
 		}
-		if (ene.GetDmgBoost())printf(" [¢]");
-		if (ene.GetShield())printf(" [ ]");
-		if (ene.GetRevenge())printf(" [¤]");
+		if (ene.GetDmgBoost())printf(" [â–³]");
+		if (ene.GetShield())printf(" [â–¡]");
+		if (ene.GetRevenge())printf(" [â–½]");
 		if (EM.GetEi() == 8) {
 			if (data2[Etier] >= 5) {
 				printf(" Tier:5");
@@ -894,26 +894,26 @@ int main(void)
 			}
 		}
 		printf(" _/_/_/_/_/\n\n");
-		/*if (end == 0)*/printf("\t%sƒ_ƒ[ƒW”{—¦:\t%.0lf%%(+%.0lf%%)\t“Gƒ_ƒ[ƒW”{—¦:\t%.0lf%%(+%.0lf%%)\n", name, floor(pla.GetDmgPer()),floor(pla.GetDmgPerInc()), floor(ene.GetDmgPer()), floor(ene.GetDmgPerInc()));
-		printf("\t      ‹}Š”{—¦:\t\t%d%%\t\t“G‹}Š”{—¦:\t%d%%\n", pla.GetCritPer(), ene.GetCritPer());
-		printf("\t      ‰ñ•œ—¦:\t\t%.0lf%%\t\t‰ñ•œ—¦:\t\t%.0lf%%\n", floor(pla.GetHealPer()), floor(ene.GetHealPer()));
-		printf("\t      ³‹C“x:\t\t%s\t\t³‹C“x:\t\t%s\n\n", sensesFlavor[(int)(pla.GetSenses() + TO_INT)], sensesFlavor[(int)(ene.GetSenses() + TO_INT)]);
+		/*if (end == 0)*/printf("\t%sãƒ€ãƒ¡ãƒ¼ã‚¸å€ç‡:\t%.0lf%%(+%.0lf%%)\tæ•µãƒ€ãƒ¡ãƒ¼ã‚¸å€ç‡:\t%.0lf%%(+%.0lf%%)\n", name, floor(pla.GetDmgPer()),floor(pla.GetDmgPerInc()), floor(ene.GetDmgPer()), floor(ene.GetDmgPerInc()));
+		printf("\t      æ€¥æ‰€å€ç‡:\t\t%d%%\t\tæ•µæ€¥æ‰€å€ç‡:\t%d%%\n", pla.GetCritPer(), ene.GetCritPer());
+		printf("\t      å›å¾©ç‡:\t\t%.0lf%%\t\tå›å¾©ç‡:\t\t%.0lf%%\n", floor(pla.GetHealPer()), floor(ene.GetHealPer()));
+		printf("\t      æ­£æ°—åº¦:\t\t%s\t\tæ­£æ°—åº¦:\t\t%s\n\n", sensesFlavor[(int)(pla.GetSenses() + TO_INT)], sensesFlavor[(int)(ene.GetSenses() + TO_INT)]);
 		printf("%s:", name);
 		pla.ResetDmgPerBef();
 		ene.ResetDmgPerBef();
 		for (a = 1; a <= 10; a++) {
 			if (((pla.GetShieldNum() / (float)pla.GetMaxHP()) * 10.0 >= 11 - a) && (pla.GetShieldNum() > 0)) {
 				fccyan;
-				printf("„ª„ª");
+				printf("â”â”");
 				SetColor();
 			}
 			else if (pla.GetHpPer() * 10.0 >= a) {
 				fcgreen;
-				printf("„ª„ª");
+				printf("â”â”");
 			}
 			else {
 				fcclear;
-				printf("„ª„ª");
+				printf("â”â”");
 			}
 		}
 		SetColor();
@@ -921,16 +921,16 @@ int main(void)
 		for (a = 1; a <= 10; a++) {
 			if (((ene.GetShieldNum() / (float)ene.GetMaxHP()) * 10.0 >= 11 - a) && (ene.GetShieldNum() > 0)) {
 				fccyan;
-				printf("„ª„ª");
+				printf("â”â”");
 				SetColor();
 			}
 			else if (ene.GetHpPer() * 10.0 >= a) {
 				fcgreen;
-				printf("„ª„ª");
+				printf("â”â”");
 			}
 			else {
 				fcclear;
-				printf("„ª„ª");
+				printf("â”â”");
 			}
 		}
 		SetColor();
@@ -944,11 +944,11 @@ int main(void)
 				else {
 					fccyan;
 				}
-				printf("„ª„ª");
+				printf("â”â”");
 			}
 			else {
 				fcclear;
-				printf("„ª„ª");
+				printf("â”â”");
 			}
 		}
 		SetColor();
@@ -964,17 +964,17 @@ int main(void)
 				else {
 					fccyan;
 				}
-				printf("„ª„ª");
+				printf("â”â”");
 			}
 			else
 			{
 				fcclear;
-				printf("„ª„ª");
+				printf("â”â”");
 			}
 		}
 		SetColor();
 		printf("\n");
-		/* s“®‘I‘ğ */
+		/* è¡Œå‹•é¸æŠ */
 		if (T.GetTurn() > 0 && stgProgress > 0) {
 //			eneCommand = AIpat(plaCommandBef - 1, eneCommandBef);
 			eneCommand = APS.AIpat();
@@ -985,7 +985,7 @@ int main(void)
 			}
 		}
 		do {
-			printf("s“®‘I‘ğ\n’ÊíUŒ‚");
+			printf("è¡Œå‹•é¸æŠ\né€šå¸¸æ”»æ’ƒ");
 			if (!SGM.GetSf(Pla)) {
 				printf("(%.0lf)", pla.CalcAT() * NOMAL_MAGN * (ene.GetDmgPer() / 100.0));
 			}
@@ -994,7 +994,7 @@ int main(void)
 				printf("(%.0lf)", pla.CalcAT() * NOMAL_MAGN * (ene.GetDmgPer() / 100.0) * (ene.GetCritPer() / 100.0));
 				SetColor();
 			}
-			printf(" :1 “ÁêUŒ‚");
+			printf(" :1 ç‰¹æ®Šæ”»æ’ƒ");
 			if (!SGM.GetSf(Pla)) {
 				printf("(%.0lf)", pla.CalcAT() * SPECL_MAGN * (ene.GetDmgPer() / 100.0));
 			}
@@ -1003,18 +1003,18 @@ int main(void)
 				printf("(%.0lf)", pla.CalcAT() * SPECL_MAGN * (ene.GetDmgPer() / 100.0) * (ene.GetCritPer() / 100.0));
 				SetColor();
 			}
-			printf(" : 2 ‰ñ”ğs“®");
+			printf(" : 2 å›é¿è¡Œå‹•");
 			if (!plaCruciFlg) {
 				printf("(%.0lf%%)", pla.GetAvoidPer());
 			}
 			else {
 				printf("(0%%)");
 			}
-			printf(" : 3 “ÁêUŒ‚•Ç");
+			printf(" : 3 ç‰¹æ®Šæ”»æ’ƒå£");
 			printf("(%.0lf)", ene.GetAT() * SPECL_MAGN * (ene.GetDmgPer() / 100.0));
 			printf(" : 4");
 			if ((pla.GetSkill(false) == 1) && (spsk1 > 0)) {
-				printf(" ‰Î‰Š•úË:5(+%d)", data1[Mskc]);
+				printf(" ç«ç‚æ”¾å°„:5(+%d)", data1[Mskc]);
 			}
 			printf("\n");
 			connum_int16(&plaCommand);
@@ -1023,7 +1023,7 @@ int main(void)
 			}
 		} while ((plaCommand == plaCommandBef) || (plaCommand < 1) || (plaCommand > 4));
 		if (plaCommand == 5) {
-			printf("%s‚Í‰Î‰Š•úË‚ğg‚Á‚½!!\n", name);
+			printf("%sã¯ç«ç‚æ”¾å°„ã‚’ä½¿ã£ãŸ!!\n", name);
 			float dmgcntr = 0.0;
 			for (a = 1; a <= data1[Mskc]; a++) {
 				dmgcntr = (float)(dmgcntr + (((ac * 0.1) + 0.20) / a) * pla.GetAT());
@@ -1037,7 +1037,7 @@ int main(void)
 		ene.PatternPlus(eneCommand);
 		/*
 		if (randnum(100) <= (99 - dislike) / 2) {
-			printf("ƒvƒŒƒCƒ„[‚Æ%s‚Í‘§‚ª‚Ò‚Á‚½‚è‚¾!!\n", name);
+			printf("ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¨%sã¯æ¯ãŒã´ã£ãŸã‚Šã !!\n", name);
 			c14;
 			bond = 1;
 		}
@@ -1056,57 +1056,57 @@ int main(void)
 			chardata[1].Fs = true;
 		}*/
 		/******************************************************************************************************************/
-		if ((plaCommand == 1) && (eneCommand == 0)) {//’Êí@’Êí
+		if ((plaCommand == 1) && (eneCommand == 0)) {//é€šå¸¸ã€€é€šå¸¸
 			ene.Atk();
 			pla.Atk();
 			sk1cp;
-			printf("%s‚Ì’ÊíUŒ‚!! %s‚Ì’ÊíUŒ‚!!\n", name, charbox);
+			printf("%sã®é€šå¸¸æ”»æ’ƒ!! %sã®é€šå¸¸æ”»æ’ƒ!!\n", name, charbox);
 			pla.Decr();
 			ene.Decr();
 			Perform(2);
 			c23ptc();
 		}
-		else if ((plaCommand == 1) && (eneCommand == 1)) {//’Êí@“Áê
+		else if ((plaCommand == 1) && (eneCommand == 1)) {//é€šå¸¸ã€€ç‰¹æ®Š
 			ene.SpAtk();
 			pla.Boost();
 			ent;
 			enttier;
-			printf("%s‚Ì’ÊíUŒ‚!! ‚µ‚©‚µ%s‚Í‹——£‚ğæ‚Á‚Ä‚¢‚éc\n%s‚Ì“ÁêUŒ‚!!\n", name, charbox, charbox);
+			printf("%sã®é€šå¸¸æ”»æ’ƒ!! ã—ã‹ã—%sã¯è·é›¢ã‚’å–ã£ã¦ã„ã‚‹â€¦\n%sã®ç‰¹æ®Šæ”»æ’ƒ!!\n", name, charbox, charbox);
 			ene.Decr();
 			decc23();
 		}
-		else if ((plaCommand == 1) && (eneCommand == 2)) {//’Êí@‰ñ”ğ
+		else if ((plaCommand == 1) && (eneCommand == 2)) {//é€šå¸¸ã€€å›é¿
 			if (randnum(100) < ene.GetAvoidPer()) {
 				ene.Heal();
 				if (ene.GetDmg() < 0)ene.SetDmg(ene.GetDmg() / 2, D_EQUAL);
 				ene.Shield();
 				pla.Boost();
-				printf("%s‚Ì’ÊíUŒ‚!! ‚µ‚©‚µ%s‚Ì‰ñ”ğs“®‚É‚æ‚Á‚Ä‰ñ”ğ‚³‚ê‚½B\n", name, charbox);
+				printf("%sã®é€šå¸¸æ”»æ’ƒ!! ã—ã‹ã—%sã®å›é¿è¡Œå‹•ã«ã‚ˆã£ã¦å›é¿ã•ã‚ŒãŸã€‚\n", name, charbox);
 				decc23();
 				Perform(20);
 			}
 			else {
 				pla.Atk();
 				sk1cp;
-				printf("%s‚Ì’ÊíUŒ‚!! %s‚Í‰ñ”ğ‚É¸”s‚µ‚½!!\n", name, charbox);
+				printf("%sã®é€šå¸¸æ”»æ’ƒ!! %sã¯å›é¿ã«å¤±æ•—ã—ãŸ!!\n", name, charbox);
 				pla.Decr();
 				Perform(2);
 				Perform(21);
 				c23ptc();
 			}
 		}
-		else if ((plaCommand == 1) && (eneCommand == 3)) {//’Êí@•Ç
+		else if ((plaCommand == 1) && (eneCommand == 3)) {//é€šå¸¸ã€€å£
 			pla.Atk();
 			sk1cp;
-			printf("%s‚Ì’ÊíUŒ‚!! %s‚ÍUŒ‚”½Ë‚É¸”s‚µ‚½!!\n", name, charbox);
+			printf("%sã®é€šå¸¸æ”»æ’ƒ!! %sã¯æ”»æ’ƒåå°„ã«å¤±æ•—ã—ãŸ!!\n", name, charbox);
 			pla.Decr();
 			Perform(2);
 			c23ptc();
 		}
 		/******************************************************************************************************************/
-		else if ((plaCommand == 2) && (eneCommand == 0)) {//“Áê@’Êí
+		else if ((plaCommand == 2) && (eneCommand == 0)) {//ç‰¹æ®Šã€€é€šå¸¸
 			if (spsk1 < 0) {
-				printf("%s‚Í%s‚ÌÜ”M‚Ì‰Š‚Å”R‚â‚³‚ê‚Ä‚¢‚é!!\n", charbox, name);
+				printf("%sã¯%sã®ç¼ç†±ã®ç‚ã§ç‡ƒã‚„ã•ã‚Œã¦ã„ã‚‹!!\n", charbox, name);
 				pla.Weak();
 				pla.Decr();
 				spsk1 = 0;
@@ -1118,15 +1118,15 @@ int main(void)
 				}
 				ene.Boost();
 				sk1cp;
-				printf("%s‚Ì“ÁêUŒ‚!! %s‚ÌUŒ‚‚Í‹——£‚ª‚ ‚Á‚Ä“Í‚©‚È‚¢!!\n", name, charbox);
+				printf("%sã®ç‰¹æ®Šæ”»æ’ƒ!! %sã®æ”»æ’ƒã¯è·é›¢ãŒã‚ã£ã¦å±Šã‹ãªã„!!\n", name, charbox);
 				pla.Decr();
 				Perform(2);
 				c23ptc();
 			}
 		}
-		else if ((plaCommand == 2) && (eneCommand == 1)) {//“Áê@“Áê
+		else if ((plaCommand == 2) && (eneCommand == 1)) {//ç‰¹æ®Šã€€ç‰¹æ®Š
 			if (spsk1 < 0) {
-				printf("%s‚Í%s‚ÌÜ”M‚Ì‰Š‚Å”R‚â‚³‚ê‚Ä‚¢‚é!!\n", charbox, name);
+				printf("%sã¯%sã®ç¼ç†±ã®ç‚ã§ç‡ƒã‚„ã•ã‚Œã¦ã„ã‚‹!!\n", charbox, name);
 				pla.Weak();
 				pla.Decr();
 				spsk1 = 0;
@@ -1140,16 +1140,16 @@ int main(void)
 				ent;
 				enttier;
 				sk1cp;
-				printf("%s‚Ì“ÁêUŒ‚!! %s‚Ì“ÁêUŒ‚!!\n", name, charbox);
+				printf("%sã®ç‰¹æ®Šæ”»æ’ƒ!! %sã®ç‰¹æ®Šæ”»æ’ƒ!!\n", name, charbox);
 				pla.Decr();
 				ene.Decr();
 				Perform(2);
 				c23ptc();
 			}
 		}
-		else if ((plaCommand == 2) && (eneCommand == 2)) {//“Áê@‰ñ”ğ
+		else if ((plaCommand == 2) && (eneCommand == 2)) {//ç‰¹æ®Šã€€å›é¿
 			if (spsk1 < 0) {
-				printf("%s‚Í%s‚ÌÜ”M‚Ì‰Š‚Å”R‚â‚³‚ê‚Ä‚¢‚é!!\n", charbox, name);
+				printf("%sã¯%sã®ç¼ç†±ã®ç‚ã§ç‡ƒã‚„ã•ã‚Œã¦ã„ã‚‹!!\n", charbox, name);
 				pla.Weak();
 				pla.Decr();
 				spsk1 = 0;
@@ -1160,7 +1160,7 @@ int main(void)
 					ene.Shield();
 					if (ene.GetDmg() < 0)ene.SetDmg(ene.GetDmg() / 3, D_EQUAL);
 					pla.Boost();
-					printf("%s‚Ì“ÁêUŒ‚!! ‚µ‚©‚µ%s‚Ì‰ñ”ğs“®‚É‚æ‚Á‚Ä‰ñ”ğ‚³‚ê‚½B\n", name, charbox);
+					printf("%sã®ç‰¹æ®Šæ”»æ’ƒ!! ã—ã‹ã—%sã®å›é¿è¡Œå‹•ã«ã‚ˆã£ã¦å›é¿ã•ã‚ŒãŸã€‚\n", name, charbox);
 					decc23();
 					Perform(20);
 				}
@@ -1170,7 +1170,7 @@ int main(void)
 						sk2();
 					}
 					sk1cp;
-					printf("%s‚Ì“ÁêUŒ‚!! %s‚Í‰ñ”ğ‚É¸”s‚µ‚½!!\n", name, charbox);
+					printf("%sã®ç‰¹æ®Šæ”»æ’ƒ!! %sã¯å›é¿ã«å¤±æ•—ã—ãŸ!!\n", name, charbox);
 					pla.Decr();
 					Perform(2);
 					Perform(21);
@@ -1178,9 +1178,9 @@ int main(void)
 				}
 			}
 		}
-		else if ((plaCommand == 2) && (eneCommand == 3)) {//“Áê@•Ç
+		else if ((plaCommand == 2) && (eneCommand == 3)) {//ç‰¹æ®Šã€€å£
 			if (spsk1 < 0) {
-				printf("%s‚Í%s‚ÌÜ”M‚Ì‰Š‚Å”R‚â‚³‚ê‚Ä‚¢‚é!!\n", charbox, name);
+				printf("%sã¯%sã®ç¼ç†±ã®ç‚ã§ç‡ƒã‚„ã•ã‚Œã¦ã„ã‚‹!!\n", charbox, name);
 				pla.Weak();
 				pla.Decr();
 				spsk1 = 0;
@@ -1189,29 +1189,29 @@ int main(void)
 				ene.Ref();
 				if (data1[Mill] != 1)pla.Boost();
 				painin();
-				printf("%s‚Ì“ÁêUŒ‚!! ‚µ‚©‚µ%s‚Ì“ÁêUŒ‚•Ç‚É‚æ‚Á‚Ä”½Ë‚³‚ê‚½B\n", name, charbox);
+				printf("%sã®ç‰¹æ®Šæ”»æ’ƒ!! ã—ã‹ã—%sã®ç‰¹æ®Šæ”»æ’ƒå£ã«ã‚ˆã£ã¦åå°„ã•ã‚ŒãŸã€‚\n", name, charbox);
 				decc23();
 			}
 		}
 		/******************************************************************************************************************/
-		else if ((plaCommand == 3) && (eneCommand == 0)) {//‰ñ”ğ@’Êí
+		else if ((plaCommand == 3) && (eneCommand == 0)) {//å›é¿ã€€é€šå¸¸
 			if (randnum(100) < (pla.GetAvoidPer()) && !plaCruciFlg) {
 				pla.Shield();
 				pla.Heal();
 				if (pla.GetDmg() < 0)pla.SetDmg(pla.GetDmg() / 2, D_EQUAL);
 				ene.Boost();
 				espain();
-				printf("%s‚Ì’ÊíUŒ‚!! ‚µ‚©‚µ%s‚ÍUŒ‚‚ğ‰ñ”ğ‚µ‚½!!\n", charbox, name);
+				printf("%sã®é€šå¸¸æ”»æ’ƒ!! ã—ã‹ã—%sã¯æ”»æ’ƒã‚’å›é¿ã—ãŸ!!\n", charbox, name);
 				Perform(3);
 				Perform(24);
 			}
 			else {
 				ene.Atk();
-				printf("%s‚Ì’ÊíUŒ‚!! %s‚Í‰ñ”ğ‚É¸”s‚µ‚½B\n", charbox, name);
+				printf("%sã®é€šå¸¸æ”»æ’ƒ!! %sã¯å›é¿ã«å¤±æ•—ã—ãŸã€‚\n", charbox, name);
 				ene.Decr();
 			}
 		}
-		else if ((plaCommand == 3) && (eneCommand == 1)) {//‰ñ”ğ@“Áê
+		else if ((plaCommand == 3) && (eneCommand == 1)) {//å›é¿ã€€ç‰¹æ®Š
 			ent;
 			enttier;
 			if (randnum(100) < pla.GetAvoidPer() / 2 && !plaCruciFlg) {
@@ -1220,59 +1220,59 @@ int main(void)
 				if (pla.GetDmg() < 0)pla.SetDmg(pla.GetDmg() / 3, D_EQUAL);
 				ene.Boost();
 				espain();
-				printf("%s‚Ì“ÁêUŒ‚!! %s‚Í‰ñ”ğ‚µ‚½!!\n", charbox, name);
+				printf("%sã®ç‰¹æ®Šæ”»æ’ƒ!! %sã¯å›é¿ã—ãŸ!!\n", charbox, name);
 				Perform(3);
 				Perform(24);
 			}
 			else {
 				ene.SpAtk();
-				printf("%s‚Ì“ÁêUŒ‚!! %s‚Í‰ñ”ğ‚É¸”s‚µ‚Ä‚µ‚Ü‚Á‚½B\n", charbox, name);
+				printf("%sã®ç‰¹æ®Šæ”»æ’ƒ!! %sã¯å›é¿ã«å¤±æ•—ã—ã¦ã—ã¾ã£ãŸã€‚\n", charbox, name);
 				ene.Decr();
 			}
 		}
-		else if ((plaCommand == 3) && (eneCommand == 2)) {//‰ñ”ğ@‰ñ”ğ
+		else if ((plaCommand == 3) && (eneCommand == 2)) {//å›é¿ã€€å›é¿
 			pla.Heal();
 			ene.Heal();
 			pla.Shield();
 			ene.Shield();
 			espain();
-			printf("%s‚Æ%s‚Ì‰ñ”ğs“®c ‚¨Œİ‚¢‚ÉáÉ‚İ‚ ‚Á‚Ä‚¢‚éB\n", name, charbox);
+			printf("%sã¨%sã®å›é¿è¡Œå‹•â€¦ ãŠäº’ã„ã«ç¨ã¿ã‚ã£ã¦ã„ã‚‹ã€‚\n", name, charbox);
 			Perform(24);
 		}
-		else if ((plaCommand == 3) && (eneCommand == 3)) {//‰ñ”ğ@•Ç
+		else if ((plaCommand == 3) && (eneCommand == 3)) {//å›é¿ã€€å£
 			pla.Shield();
 			pla.Heal();
 			painin();
-			printf("%s‚Ì‰ñ”ğs“®!! %s‚Í“Áê”½Ë‚Ì\‚¦‚É“ü‚Á‚Ä‚¢‚éB\n", name, charbox);
+			printf("%sã®å›é¿è¡Œå‹•!! %sã¯ç‰¹æ®Šåå°„ã®æ§‹ãˆã«å…¥ã£ã¦ã„ã‚‹ã€‚\n", name, charbox);
 			Perform(24);
 		}
 		/******************************************************************************************************************/
-		else if ((plaCommand == 4) && (eneCommand == 0)) {//•Ç@’Êí
+		else if ((plaCommand == 4) && (eneCommand == 0)) {//å£ã€€é€šå¸¸
 			ene.Atk();
-			printf("%s‚Í“Áê”½Ë‚Ì\‚¦‚É“ü‚Á‚Ä‚¢‚éc %s‚Ì’ÊíUŒ‚!!\n", name, charbox);
+			printf("%sã¯ç‰¹æ®Šåå°„ã®æ§‹ãˆã«å…¥ã£ã¦ã„ã‚‹â€¦ %sã®é€šå¸¸æ”»æ’ƒ!!\n", name, charbox);
 			ene.Decr();
 		}
-		else if ((plaCommand == 4) && (eneCommand == 1)) {//•Ç@“Áê
+		else if ((plaCommand == 4) && (eneCommand == 1)) {//å£ã€€ç‰¹æ®Š
 			pla.Ref();
 			ene.Boost();
-			printf("%s‚Ì“ÁêUŒ‚!! ‚µ‚©‚µ%s‚Ì“Áê”½Ë•Ç‚É‚æ‚Á‚Ä”½Ë‚µ‚½!!\n", charbox, name);
+			printf("%sã®ç‰¹æ®Šæ”»æ’ƒ!! ã—ã‹ã—%sã®ç‰¹æ®Šåå°„å£ã«ã‚ˆã£ã¦åå°„ã—ãŸ!!\n", charbox, name);
 			Perform(4);
 		}
-		else if ((plaCommand == 4) && (eneCommand == 2)) {//•Ç@‰ñ”ğ
+		else if ((plaCommand == 4) && (eneCommand == 2)) {//å£ã€€å›é¿
 			ene.Heal();
 			ene.Shield();
-			printf("%s‚Í“Áê”½Ë‚Ì\‚¦‚É“ü‚Á‚Ä‚¢‚éc %s‚Í‰ñ”ğ‰^“®‚ğ‚µ‚Ä‚¢‚éc\n", name, charbox);
+			printf("%sã¯ç‰¹æ®Šåå°„ã®æ§‹ãˆã«å…¥ã£ã¦ã„ã‚‹â€¦ %sã¯å›é¿é‹å‹•ã‚’ã—ã¦ã„ã‚‹â€¦\n", name, charbox);
 		}
-		else if ((plaCommand == 4) && (eneCommand == 3)) {//•Ç@•Ç
+		else if ((plaCommand == 4) && (eneCommand == 3)) {//å£ã€€å£
 			painin();
-			printf("‚¨Œİ‚¢‚ÉáÉ‚İ‚ ‚Á‚Ä‚¢‚é\n");
+			printf("ãŠäº’ã„ã«ç¨ã¿ã‚ã£ã¦ã„ã‚‹\n");
 		}
 		/******************************************************************************************************************/
 		if ((T.TurnRemains()) <= 5 && (T.TurnRemains() >= 0)) {
-			printf("\n\aƒZƒbƒg‚Ü‚Å‚ ‚Æ%dƒ^[ƒ“\n\n", T.TurnRemains());
+			printf("\n\aã‚»ãƒƒãƒˆã¾ã§ã‚ã¨%dã‚¿ãƒ¼ãƒ³\n\n", T.TurnRemains());
 		}
 		if (T.TurnRemains() == 0) {
-			printf("\nƒZƒbƒg!!\n");
+			printf("\nã‚»ãƒƒãƒˆ!!\n");
 			set_flg = true;
 		}
 		if ((plaCommandBef == 1) || (plaCommandBef == 2))pen++; else pen = 0;
@@ -1280,7 +1280,7 @@ int main(void)
 			Perform(25);
 		}
 		//		if ((T.GetTurn() <= 0) && (end == 1))end = 0, dmg[0] = 100000000, dmg[1] = 100000000, totalpo = totalpo + 3000, chardata[0].Dmgper = 1000, chardata[1].Dmgper = 1000, turn = 75;
-		/*“GƒXƒLƒ‹ˆ—*/
+		/*æ•µã‚¹ã‚­ãƒ«å‡¦ç†*/
 		switch (ene.GetSkill(false)) {
 		case 0:
 			break;
@@ -1298,7 +1298,7 @@ int main(void)
 			if ((pla.GetDmg() > 0) && ((eneCommandBef == 0) || (eneCommandBef == 1))) {
 				if (randnum(2) == 0 || data2[Ecnt] == 0) {
 					data2[Ecnt]++;
-					printf("%s‚Í—Í‚ğ‚½‚ß‚Ä‚¢‚éc\n", charbox);
+					printf("%sã¯åŠ›ã‚’ãŸã‚ã¦ã„ã‚‹â€¦\n", charbox);
 				}
 				else {
 					for (a = 0, b = ene.GetAT(); a < data2[Ecnt]; a++) {
@@ -1306,7 +1306,7 @@ int main(void)
 					}
 					data2[Ecnt] = 0;
 					pla.SetDmg(ene.Dmgd(b), D_PLUS);
-					printf("%s‚Í—Í‚ğŠJ•ú‚µ‚½B\n", charbox);
+					printf("%sã¯åŠ›ã‚’é–‹æ”¾ã—ãŸã€‚\n", charbox);
 
 				}
 			}
@@ -1319,11 +1319,11 @@ int main(void)
 				if (randnum(100) <= data2[Ecnt]) {
 					Mres[0] = 0;
 					pla.SetDmg(pla.GetHP() + pla.GetShieldNum(), D_EQUAL);
-					printf("%s‚ÌƒXƒLƒ‹‚É‚æ‚è%s‚Í‘¦€‚µ‚½B\n", charbox, name);
+					printf("%sã®ã‚¹ã‚­ãƒ«ã«ã‚ˆã‚Š%sã¯å³æ­»ã—ãŸã€‚\n", charbox, name);
 				}
 				else {
 					data2[Ecnt]++;
-					printf("ˆÅ‚Ì–¶‚Ì”Z“x:%d%%\n", data2[Ecnt]);
+					printf("é—‡ã®éœ§ã®æ¿ƒåº¦:%d%%\n", data2[Ecnt]);
 				}
 			}
 			break;
@@ -1345,7 +1345,7 @@ int main(void)
 						data1[Mill] = 4;
 						plaCruciFlg = 1;
 						illcnt = 2;
-						printf("ö—Ç‚ª”­Ç‚µ‚½B\n");
+						printf("éŒ¯ä¹±ç—‡ãŒç™ºç—‡ã—ãŸã€‚\n");
 					}
 					else if (data1[Mill] != 4) {
 						timer(1);
@@ -1353,51 +1353,51 @@ int main(void)
 						if (a == 0) {
 							illcnt = 3;
 							data1[Mill] = 1;
-							printf("ŠãÇ‚ª”­Ç‚µ‚½B\n");
+							printf("è¡°å¼±ç—‡ãŒç™ºç—‡ã—ãŸã€‚\n");
 						}
 						else if (a == 1) {
 							illcnt = 2;
 							data1[Mill] = 2;
-							printf("“fŒŒÇ‚ª”­Ç‚µ‚½B\n");
+							printf("åè¡€ç—‡ãŒç™ºç—‡ã—ãŸã€‚\n");
 						}
 						else if (a == 2) {
 							illcnt = 4;
 							data1[Mill] = 3;
-							printf("‰ó€Ç‚ª”­Ç‚µ‚½B\n");
+							printf("å£Šæ­»ç—‡ãŒç™ºç—‡ã—ãŸã€‚\n");
 						}
 					}
 					argePer -= 2;
 				}
 			}
 			if (data1[Mill] == 1) {
-				printf("—Í‚ªŠ‚¦‚Ä‚ä‚­c\n");
+				printf("åŠ›ãŒè¡°ãˆã¦ã‚†ãâ€¦\n");
 				pla.SetAT(2, D_MINUS);
 				illcnt--;
 				if (illcnt <= 0) {
 					data1[Mill] = 0;
 					illcnt = 0;
-					printf("ŠãÇ‚ªŠ®¡‚µ‚½!!\n");
+					printf("è¡°å¼±ç—‡ãŒå®Œæ²»ã—ãŸ!!\n");
 				}
 			}
 			else if (data1[Mill] == 2) {
-				printf("‘Ì—Í‚ªŠ‚¦‚Ä‚ä‚­c\n");
+				printf("ä½“åŠ›ãŒè¡°ãˆã¦ã‚†ãâ€¦\n");
 				pla.SetDmg((int)(pla.GetHP() * 0.1), D_PLUS);
 				illcnt--;
 				if (illcnt <= 0) {
 					data1[Mill] = 0;
 					illcnt = 0;
-					printf("“fŒŒÇ‚ªŠ®¡‚µ‚½!!\n");
+					printf("åè¡€ç—‡ãŒå®Œæ²»ã—ãŸ!!\n");
 				}
 			}
 			else if (data1[Mill] == 3) {
-				printf("v‚¤‚æ‚¤‚É‘Ì‚ª“®‚©‚È‚¢c\n");
+				printf("æ€ã†ã‚ˆã†ã«ä½“ãŒå‹•ã‹ãªã„â€¦\n");
 				plaCruciFlg = 1;
 				illcnt--;
 				if (illcnt <= 0) {
 					data1[Mill] = 0;
 					illcnt = 0;
 					plaCruciFlg = 0;
-					printf("‰ó€Ç‚ªŠ®¡‚µ‚½B\n");
+					printf("å£Šæ­»ç—‡ãŒå®Œæ²»ã—ãŸã€‚\n");
 				}
 			}
 			else if (data1[Mill] == 4) {
@@ -1422,7 +1422,7 @@ int main(void)
 					data1[Mill] = 0;
 					illcnt = 0;
 					plaCruciFlg = 0;
-					printf("ö—Ç‚ªŠ®¡‚µ‚½B\n");
+					printf("éŒ¯ä¹±ç—‡ãŒå®Œæ²»ã—ãŸã€‚\n");
 				}
 			}
 			break;
@@ -1433,7 +1433,7 @@ int main(void)
 			break;
 		case 11:
 			if (randnum((int)(pla.GetHpPer() * 200.0)) == 0 && pla.GetDmg() > 0) {
-				printf("¦‚Ü‚¶‚¢ÕŒ‚”g‚Í%s‚ğ‚«”ò‚Î‚µ‚½B\n", name);
+				printf("å‡„ã¾ã˜ã„è¡æ’ƒæ³¢ã¯%sã‚’å¹ãé£›ã°ã—ãŸã€‚\n", name);
 				Mres[0] = 0;
 				pla.SetDmg(pla.GetHP() + pla.GetShieldNum(), D_EQUAL);
 			}
@@ -1441,8 +1441,8 @@ int main(void)
 		}
 		pla.Revenge();
 		ene.Revenge();
-		/*if (end != 1)*/T.PlusTurn();//ƒ^[ƒ“‘‰Á
-//		if (end == 1)turn--;//ƒ^[ƒ“Œ¸­
+		/*if (end != 1)*/T.PlusTurn();//ã‚¿ãƒ¼ãƒ³å¢—åŠ 
+//		if (end == 1)turn--;//ã‚¿ãƒ¼ãƒ³æ¸›å°‘
 		if (pla.GetDmg() > 0) {
 			DM.SetData(2);
 		}
@@ -1458,7 +1458,7 @@ int main(void)
 		}
 		if ((SGM.GetSf(Ene)) && ((eneCommandBef == 0) || (eneCommandBef == 1)) && (pla.GetDmg() > 0)) {
 			fcred;
-			printf("\a%s‚Í‹¯‚ñ‚¾!!\n", name);
+			printf("\a%sã¯æ€¯ã‚“ã !!\n", name);
 			SetColor();
 			pla.Crit();
 			SGM.ClearSF(Ene);
@@ -1468,7 +1468,7 @@ int main(void)
 		}
 		if ((SGM.GetSf(Pla)) && ((plaCommandBef == 1) || (plaCommandBef == 2)) && (ene.GetDmg() > 0)) {
 			fcred;
-			printf("\a%s‚Í‹¯‚ñ‚¾!!\n", charbox);
+			printf("\a%sã¯æ€¯ã‚“ã !!\n", charbox);
 			SetColor();
 			ene.Crit();
 			Perform(5);
@@ -1479,10 +1479,10 @@ int main(void)
 			SGM.ClearSF(Pla);
 		}
 		if ((ene.GetSkill(false) == 10) && (ene.GetDmg() > 0))pain = pain + (int)(ene.GetDmg() * 0.1);
-		if (slowpain == 1)pla.SetDmg(pain, D_PLUS), printf("‹ê‚µ‚İ‚ª%s‚ğP‚¤!!\n", name);
+		if (slowpain == 1)pla.SetDmg(pain, D_PLUS), printf("è‹¦ã—ã¿ãŒ%sã‚’è¥²ã†!!\n", name);
 		if (slowpain == 2)slowpain = 1;
 		if ((ene.GetSkill(false) == 5) && (ene.GetDmg() > 50) && (ene.GetShieldNum() > 0)) {
-			printf("“G‚ÌƒXƒLƒ‹‚É‚æ‚èƒ_ƒ[ƒW‚ª‹zû‚³‚ê‚½!!\n");
+			printf("æ•µã®ã‚¹ã‚­ãƒ«ã«ã‚ˆã‚Šãƒ€ãƒ¡ãƒ¼ã‚¸ãŒå¸åã•ã‚ŒãŸ!!\n");
 			ene.SetDmg(50, D_EQUAL);
 			data2[Ecnt]++;
 		}
@@ -1495,7 +1495,7 @@ int main(void)
 			Perform(17);
 		}
 		if (pla.GetTotalDmg() > 0) {
-			printf("%s‚É", name);
+			printf("%sã«", name);
 			if (pla.GetTotalDmg() >= 200) {
 				fcred;
 			}
@@ -1504,18 +1504,18 @@ int main(void)
 			}
 			printf("%d", pla.GetTotalDmg());
 			SetColor();
-			printf("ƒ_ƒ[ƒW!!");
+			printf("ãƒ€ãƒ¡ãƒ¼ã‚¸!!");
 		}
 		else if (pla.GetTotalDmg() < 0) {
-			printf("%s‚Í", name);
+			printf("%sã¯", name);
 			fccyan;
 			printf("%d", pla.GetTotalDmg() * -1);
 			SetColor();
-			printf("‰ñ•œ!!");
+			printf("å›å¾©!!");
 		}
 		printf("\n");
 		if (ene.GetTotalDmg() > 0) {
-			printf("%s‚É", charbox);
+			printf("%sã«", charbox);
 			if (ene.GetTotalDmg() >= 200) {
 				fcred;
 			}
@@ -1524,17 +1524,17 @@ int main(void)
 			}
 			printf("%d", ene.GetTotalDmg());
 			SetColor();
-			printf("ƒ_ƒ[ƒW!!");
+			printf("ãƒ€ãƒ¡ãƒ¼ã‚¸!!");
 		}
 		else if (ene.GetTotalDmg() < 0) {
-			printf("%s‚Í", charbox);
+			printf("%sã¯", charbox);
 			fccyan;
 			printf("%d", ene.GetTotalDmg() * -1);
 			SetColor();
-			printf("‰ñ•œ!!");
+			printf("å›å¾©!!");
 		}
 		printf("\n");
-		/*****************************************ƒ_ƒ[ƒWˆ—************************************************/
+		/*****************************************ãƒ€ãƒ¡ãƒ¼ã‚¸å‡¦ç†************************************************/
 		pla.Dmg();
 		ene.Dmg();
 		if (ene.GetDmg() > 0) {
@@ -1547,12 +1547,12 @@ int main(void)
 		if ((nofi == 6) && ((pla.GetHpPer()) <= 0.5)) {
 			pla.SetHP((int)(pla.GetMaxHP() * 0.1), D_PLUS);
 			nofi = 0;
-			printf("ƒAƒCƒeƒ€‚Ì”\—Í‚ÅHP‚ğ‰ñ•œ!!\n");
+			printf("ã‚¢ã‚¤ãƒ†ãƒ ã®èƒ½åŠ›ã§HPã‚’å›å¾©!!\n");
 		}
 		if ((nofi == 8) && ((pla.GetHpPer()) <= 0.2)) {
 			pla.SetMaxHP(pla.GetHP(), D_EQUAL);
 			nofi = 0;
-			printf("ƒAƒCƒeƒ€‚Ì”\—Í‚ÅÅ‘åHP‚ğŒÅ’è!!\n");
+			printf("ã‚¢ã‚¤ãƒ†ãƒ ã®èƒ½åŠ›ã§æœ€å¤§HPã‚’å›ºå®š!!\n");
 		}
 		if (pla.GetHP() + pla.GetShieldNum() < (ene.GetAT() * pla.GetDmgPer() / 100)) { Perform(7); }
 		if ((rageHP[0][0] <= rageHP[0][1]) && rageflg[0] == false && pla.GetHP() > 0) {
@@ -1560,7 +1560,7 @@ int main(void)
 			ene.SetCritper(25, D_PLUS);
 			rageflg[0] = true;
 			rageflg[1] = true;
-			printf("\a%s‚ÍŒƒ“{‚µ‚½!!\n", name);
+			printf("\a%sã¯æ¿€æ€’ã—ãŸ!!\n", name);
 			Perform(10);
 		}
 		if ((rageHP[1][0] <= rageHP[1][1]) && rageflg[1] == false && ene.GetHP() > 0) {
@@ -1568,17 +1568,17 @@ int main(void)
 			pla.SetCritper(25, D_PLUS);
 			rageflg[0] = true;
 			rageflg[1] = true;
-			printf("\a%s‚ÍŒƒ“{‚µ‚½!!\n", charbox);
+			printf("\a%sã¯æ¿€æ€’ã—ãŸ!!\n", charbox);
 		}
 		if ((ene.GetSkill(false) == 3) && (ene.GetHP() <= ene.GetMaxHP() / 2)) {
 			ene.SetAT(ene.GetAT() / 2, D_PLUS);
 			ene.SetMaxHP(ene.GetHP(), D_EQUAL);
-			printf("%s‚Í•ª—ô‚µ‚½!!\n", charbox);
+			printf("%sã¯åˆ†è£‚ã—ãŸ!!\n", charbox);
 		}
 		datalimit(1);
 		if (reborneflg == 1)reborneflg = 0;
 		if ((pla.GetHP() <= 0) && (data1[Mreborn] > 0)) {
-			printf("\a%s‚Í•œŠˆ‚µ‚½!!\n", name);
+			printf("\a%sã¯å¾©æ´»ã—ãŸ!!\n", name);
 			pla.SetHP(1, D_EQUAL);
 			data1[Mreborn] = data1[Mreborn] - 1;
 			reborneflg = 1;
@@ -1587,7 +1587,7 @@ int main(void)
 		/*		if (((chardata[0].Dmgper + spdp <= 0) || (chardata[1].Dmgper <= 0)) && end != 1) {
 					end = 1;
 					turn = turn / 4;
-					printf("\aƒoƒO”­¶!!\n");
+					printf("\aãƒã‚°ç™ºç”Ÿ!!\n");
 				}*/
 		pla.PlusAvoidCnt();
 		ene.PlusAvoidCnt();
@@ -1650,53 +1650,53 @@ int main(void)
 					DM.SetTena(0.0);
 					break;
 				}
-				printf("\a•]‰¿:\n");
-				printf("\"x”z\":");
+				printf("\aè©•ä¾¡:\n");
+				printf("\"æ”¯é…\":");
 				for (a = 1; a <= 10; a++) {
 					timer(50);
 					if (DM.GetTrueDomi() < DM.GetE(1)) {
 						if (DM.GetPerc(0) * 10.0 >= (float)a) {
 							fcgreen;
-							printf("„ª„ª");
+							printf("â”â”");
 							fcclear;
 						}
 						else {
 							fcclear;
-							printf("„ª„ª");
+							printf("â”â”");
 						}
 					}
 					else {
 						fcgreen;
-						printf("„ª„ª");
+						printf("â”â”");
 						fcclear;
 					}
 				}
 				printf("%dpts/%dpts", (int)DM.GetTrueDomi(), DM.GetE(1));
-				printf("\n\"·”O\":");
+				printf("\n\"åŸ·å¿µ\":");
 				for (a = 1; a <= 10; a++) {
 					timer(50);
 					if (DM.GetPerc(1) * 10 >= (float)a) {
 						fcgreen;
-						printf("„ª„ª");
+						printf("â”â”");
 						fcclear;
 					}
 					else {
 						fcclear;
-						printf("„ª„ª");
+						printf("â”â”");
 					}
 				}
 				printf("%dpts/%dpts", (int)DM.GetTena(), DM.GetE(2));
-				printf("\n\"‰‰o\":");
+				printf("\n\"æ¼”å‡º\":");
 				for (a = 1; a <= 10; a++) {
 					timer(50);
 					if (DM.GetPerc(2) * 10 >= (float)a) {
 						fcgreen;
-						printf("„ª„ª");
+						printf("â”â”");
 						fcclear;
 					}
 					else {
 						fcclear;
-						printf("„ª„ª");
+						printf("â”â”");
 					}
 				}
 				printf("%dpts/%dpts\n", DM.GetPerf(), DM.GetE(3));
@@ -1707,14 +1707,14 @@ int main(void)
 				if (b >= 3)s_rate++;
 				dominated += (int)DM.GetDomi();
 				APS.SetRateClass(wl);
-				/*ƒ|ƒCƒ“ƒgŒvZ*/
+				/*ãƒã‚¤ãƒ³ãƒˆè¨ˆç®—*/
 				totalpo = (unsigned int)((DM.GetDomi() + DM.GetPerf() * 10) * (1.0 + DM.GetTena() / 100));
 				/**************/
-				if (nofi == 2)totalpo = totalpo * 2, printf("ƒAƒCƒeƒ€‚ÌŒø‰Ê‚Åæ“¾ŒoŒ±’l+100%%\n");
+				if (nofi == 2)totalpo = totalpo * 2, printf("ã‚¢ã‚¤ãƒ†ãƒ ã®åŠ¹æœã§å–å¾—çµŒé¨“å€¤+100%%\n");
 				if ((wl != WIN) && (b >= 3)) {
 					if ((((stgProgress > 0) && (EM.GetEi() == stgProgress + 1)) || ((stgProgress == 0) && (EM.GetEi() <= 1))) && (stgProgress <= 6)) {
 						stgProgress++;
-						printf("‰œ‚Éi‚ñ‚¾!!\n");
+						printf("å¥¥ã«é€²ã‚“ã !!\n");
 					}
 				}
 				//				data.s0 = data.s0 + skpt;
@@ -1723,17 +1723,17 @@ int main(void)
 				if ((skpt > MAX_SKPT) && (ac >= 4)) {
 					skpt = MAX_SKPT;
 					fcyellow;
-					printf("\n\a–");
+					printf("\n\aï¼Š");
 					fcclear;
-					printf("ŒoŒ±’l‚É‚æ‚Á‚Ä‚±‚êˆÈãƒXƒLƒ‹ƒŒƒxƒ‹‚Íã‚ª‚è‚Ü‚¹‚ñB\n");
+					printf("çµŒé¨“å€¤ã«ã‚ˆã£ã¦ã“ã‚Œä»¥ä¸Šã‚¹ã‚­ãƒ«ãƒ¬ãƒ™ãƒ«ã¯ä¸ŠãŒã‚Šã¾ã›ã‚“ã€‚\n");
 					fccyan;
-					printf("\"ƒVƒ‡ƒbƒv\"");
+					printf("\"ã‚·ãƒ§ãƒƒãƒ—\"");
 					fcclear;
-					printf("‚Ì");
+					printf("ã®");
 					fccyan;
-					printf("\"ƒXƒLƒ‹‹­‰»\"");
+					printf("\"ã‚¹ã‚­ãƒ«å¼·åŒ–\"");
 					fcclear;
-					printf("‚ğ—˜—p‚µ‚Ä‚­‚¾‚³‚¢B\n\n");
+					printf("ã‚’åˆ©ç”¨ã—ã¦ãã ã•ã„ã€‚\n\n");
 				}
 				else {
 					while (skpt > MAX_SKPT) {
@@ -1742,43 +1742,43 @@ int main(void)
 							skpt = MAX_SKPT;
 							break;
 						}
-						printf("\aƒXƒLƒ‹ƒŒƒxƒ‹‚ªƒAƒbƒv‚µ‚Ü‚µ‚½B\n\n");
+						printf("\aã‚¹ã‚­ãƒ«ãƒ¬ãƒ™ãƒ«ãŒã‚¢ãƒƒãƒ—ã—ã¾ã—ãŸã€‚\n\n");
 						skpt -= MAX_SKPT;
 						ac++;
 					}
 				}
 				switch (wl) {
 				case LOSE:
-					printf("\a“G‚ÌŸ—˜c “GHP:%d\n", ene.GetHP());
+					printf("\aæ•µã®å‹åˆ©â€¦ æ•µHP:%d\n", ene.GetHP());
 					wlpattern[1]++;
 					break;
 
 				case WIN:
 					if ((((stgProgress > 0) && (EM.GetEi() == stgProgress + 1)) || ((stgProgress == 0) && (EM.GetEi() <= 1))) && (stgProgress <= 6)) {
 						stgProgress++;
-						printf("‰œ‚Éi‚ñ‚¾!!\n");
+						printf("å¥¥ã«é€²ã‚“ã !!\n");
 					}
-					if (EM.GetEi() == 7) {//ŸƒXƒe[ƒW‚Ö
-						printf("‹L‰¯‚Ì[‘w‚É‘«‚ği‚ß‚éc\n");
+					if (EM.GetEi() == 7) {//æ¬¡ã‚¹ãƒ†ãƒ¼ã‚¸ã¸
+						printf("è¨˜æ†¶ã®æ·±å±¤ã«è¶³ã‚’é€²ã‚ã‚‹â€¦\n");
 						nextStage();
 						stage++;
 					}
 					if (EM.GetEi() == 8) {
 						if (itemn[10] < 7)itemn[10]++;
-						printf("ŠìŠy‚Ì‹L‰¯‚ğè‚É“ü‚ê‚½!!\n");
+						printf("å–œæ¥½ã®è¨˜æ†¶ã‚’æ‰‹ã«å…¥ã‚ŒãŸ!!\n");
 					}
-					printf("\a%s‚ÌŸ—˜!! c‚èHP:%d\n", name, pla.GetHP());
+					printf("\a%sã®å‹åˆ©!! æ®‹ã‚ŠHP:%d\n", name, pla.GetHP());
 					wlpattern[0]++;
 					break;
 
 				case DRAW:
-					printf("\aˆø‚«•ª‚¯\n");
+					printf("\aå¼•ãåˆ†ã‘\n");
 					break;
 				}
 				if (stgProgress > 6)stgProgress = 6;
-				printf("ƒ‰ƒ“ƒN: ");
+				printf("ãƒ©ãƒ³ã‚¯: ");
 				int oldRank = rank();
-				printf("‹æ•ª‚¯: ");
+				printf("åŒºåˆ†ã‘: ");
 				fcyellow;
 				printf("%d\n\n", getRankDiv());
 				fcclear;
@@ -1786,28 +1786,28 @@ int main(void)
 				data1[Mxp] += totalpo;
 				int oldPo = fpo;
 				fpo += totalpo;
-				printf("Œ»İ‚Ìƒ|ƒCƒ“ƒg:%d +%d\n\n", fpo, fpo - oldPo);
-				printf("ƒXƒLƒ‹ƒŒƒxƒ‹:%d\n", (ac + 1));
-				printf("ƒXƒLƒ‹ƒ|ƒCƒ“ƒg:%.0f%%\n\n", (skpt / (float)MAX_SKPT * 100.0));
+				printf("ç¾åœ¨ã®ãƒã‚¤ãƒ³ãƒˆ:%d +%d\n\n", fpo, fpo - oldPo);
+				printf("ã‚¹ã‚­ãƒ«ãƒ¬ãƒ™ãƒ«:%d\n", (ac + 1));
+				printf("ã‚¹ã‚­ãƒ«ãƒã‚¤ãƒ³ãƒˆ:%.0f%%\n\n", (skpt / (float)MAX_SKPT * 100.0));
 				sklLv[pla.GetSkill(true) - 1] = ac;
 				sklXp[pla.GetSkill(true) - 1] = skpt;
 				a = 0;
 				calLV(data1[Mxp], &data1[MLV]);
-				printf("Œ»İ‚ÌLV:%d (+%d)\n\n", data1[MLV], (data1[MLV] - oldLvl));
+				printf("ç¾åœ¨ã®LV:%d (+%d)\n\n", data1[MLV], (data1[MLV] - oldLvl));
 				printf("\n");
 				if (wl == WIN) {
 					if (stage == 3) {
-						printf("ƒ{ƒX‚ğ“|‚µ‚½!!\a\n");
+						printf("ãƒœã‚¹ã‚’å€’ã—ãŸ!!\a\n");
 						stgProgress = 0;
 					}
 				}
 				timer(1000);
-				printf("ƒf[ƒ^‚Ì•Û‘¶’†c\n");
+				printf("ãƒ‡ãƒ¼ã‚¿ã®ä¿å­˜ä¸­â€¦\n");
 				itemc(WRITE);
 				dataSave();
 #ifdef OUT_AI_RATE
-				printf("\nAIƒŒ[ƒg:%d\n", APS.GetAIrate());
-				printf("•Ï“®:");
+				printf("\nAIãƒ¬ãƒ¼ãƒˆ:%d\n", APS.GetAIrate());
+				printf("å¤‰å‹•:");
 				if (APS.GetAIDiff() >= 0) {
 					fcgreen;
 					printf("+%d\n", APS.GetAIDiff());
@@ -1819,24 +1819,24 @@ int main(void)
 					fcclear;
 				}
 				if (getRankChange() < 0) {
-					printf("ƒ‰ƒ“ƒN¸Ši‚Ü‚Å:");
+					printf("ãƒ©ãƒ³ã‚¯æ˜‡æ ¼ã¾ã§:");
 					fcgreen;
 					printf("%d\n\n", getRankChange() * -1);
 					fcclear;
 				}
 				else {
-					printf("ƒ‰ƒ“ƒN~Ši‚Ü‚Å:");
+					printf("ãƒ©ãƒ³ã‚¯é™æ ¼ã¾ã§:");
 					fcred;
 					printf("%d\n\n", getRankChange());
 					fcclear;
 				}
 #endif
-				printf("íÑ“K—pŒã‚Ìƒ‰ƒ“ƒN\n");
+				printf("æˆ¦ç¸¾é©ç”¨å¾Œã®ãƒ©ãƒ³ã‚¯\n");
 				int newRank = rank();
 				if (oldRank != newRank) {
 					printf("%s", rankText[newRank]);
 				}
-				printf("‹æ•ª‚¯: ");
+				printf("åŒºåˆ†ã‘: ");
 				fcyellow;
 				printf("%d\n\n", getRankDiv());
 				fcclear;
