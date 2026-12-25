@@ -6,11 +6,15 @@
 #define EPIQ 5
 #define LEGENDARY 1
 
-class ItemClass {
-public:
+typedef struct ItemClass {
 	char name[25];
 	char description[255];
 	char skillDesc[255];
 	int price;
 	int reality;
-};
+} ItemClass;
+
+void ItemClass_Init(ItemClass* self);
+
+extern ItemClass* ItemPtr;
+void InitItems(void);
