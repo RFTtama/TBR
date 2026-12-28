@@ -1,22 +1,54 @@
-# TBR (TB++)
+# TBR
 
-昔作ったコンソールゲームのリファクタリング中。言語は生C。
+ターン制コンソールRPG。敵AIがプレイヤーの行動パターンを学習し、
+AIレート・ランク・評価（支配／執念／演出）・報酬・ショップに連動します。
 
-## ビルド
+旧C版からC#（.NET 8）へ設計し直したものです。ゲーム動作・表示文言・
+セーブ形式（`LV.tb` / `LV2.tb`）は旧版と互換を維持しています。
 
-### Visual Studio
-`TB++.sln` を開いてビルドする。
+## 実行
 
-### CMake
+.NET 8 SDK が必要です。
+
 ```sh
-cmake -S . -B build
-cmake --build build
+dotnet run --project src/TBR/TBR.csproj
 ```
 
-Windows依存（windows.h、MSVCの `_s` 系関数など）はプラットフォーム層への分離を進めている途中（#14）で、現時点ではWindowsでのビルドを前提とする。
+セーブファイル `LV.tb` / `LV2.tb` はカレントディレクトリに作成されます。
+1回の実行で1戦闘まで進み、結果と報酬を保存して終了します。
+
+## テスト
+
+```sh
+dotnet run --project tests/TBR.Tests/TBR.Tests.csproj
+```
+
+セーブ形式の互換（旧セーブの読み書き）、MT19937の乱数列、
+レベル・ランク計算、ダメージ計算、敵AIの学習・レート計算を検証します。
 
 ## 構成
-- `TB++/TB.c` — main
-- `TB++/Data.c` / `Class.c` / `TBAI.c` / `Config.c` / `shop.c` — 旧クラスの構造体＋関数
-- `TB++/TBfunc.c` — ゲーム進行まわりの関数
-- `TB++/MT.c` — Mersenne Twister（ライセンスは MT.h 参照）
+
+| ファイル | 役割 |
+| --- | --- |
+| `src/TBR/Game.cs` | ゲーム進行・戦闘・報酬（旧 TB.c） |
+| `src/TBR/Combatant.cs` | プレイヤー／敵ステータスとダメージ計算、SG管理 |
+| `src/TBR/EnemyAi.cs` | 敵AIの行動学習とAIレート |
+| `src/TBR/SaveData.cs` | `LV.tb` / `LV2.tb` の読み書きと整合性チェック |
+| `src/TBR/Shop.cs` | ショップ（不思議な箱・気まぐれショップ・スキル強化） |
+| `src/TBR/CommandMode.cs` | コマンドモード（上級者向け） |
+| `src/TBR/Evaluation.cs` | 評価（支配・執念・演出）とレベル・ランク計算 |
+| `src/TBR/GameText.cs` | アイテム名・敵名・スキル説明などの文言 |
+| `src/TBR/MersenneTwister.cs` | MT19937乱数（旧版と同じ列を再現） |
+| `src/TBR/ConsoleIo.cs` | コンソール入出力（色・入力・ウェイト） |
+
+## 旧版との差異
+
+動作互換を優先し、旧版の仕様（SG最大値設定が相手側の急所倍率を変える点、
+AIレート帯ヒストグラムの21件目が毎回0に戻る点、闇の猟犬の出現時刻条件が
+到達不能な点など）はそのまま保持しています。変更したのは次の点です。
+
+- 入力EOF時に無限ループせず終了する
+- AIレート3100以上でランク配列の範囲外になる旧不具合を上限に丸める
+- 名前はUTF-8で6バイト以内（旧版はShift_JIS前提の6バイト）
+- 到達不能だった `Mmode==1` の分岐、`tb_config.cfg` の未使用設定、
+  `Battle.txt` ログは移植していない
