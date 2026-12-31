@@ -1,5 +1,7 @@
 bin/
 obj/
 *.tb
+save.json
+save.json.tmp
 ErrorLog.txt
 Battle.txt

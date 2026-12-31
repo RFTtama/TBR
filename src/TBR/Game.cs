@@ -85,7 +85,7 @@ public sealed class Game
         }
         if (_state.Dislike >= 4)
         {
-            _saves.DeleteSaveFiles();
+            _saves.DeleteSaveFile();
             _io.WriteLine("\a\n複数回に及ぶ不正が確認されたため、ゲームデータをリセットします");
             _io.StartWait();
             throw new GameExitException(1);

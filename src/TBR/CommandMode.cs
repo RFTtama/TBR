@@ -37,7 +37,7 @@ public sealed class CommandMode
                     _io.WriteLine($"あなたのAIrateは {ai.Rate} です");
                     break;
                 case "REMOVEDATA":
-                    saves.DeleteSaveFiles();
+                    saves.DeleteSaveFile();
                     throw new GameExitException(1);
                 case "CHANGEPLAYERNAME":
                     while (true)

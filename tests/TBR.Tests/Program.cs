@@ -1,4 +1,4 @@
-using System.Text;
+using System.Text.Json;
 using TBR;
 
 int failures = 0;
@@ -52,7 +52,7 @@ Eq(7, state2.ItemCounts[0], "item pack [0]");
 Eq(3, state2.ItemCounts[10], "item pack [10]");
 Eq(5, state2.ItemCounts[17], "item pack [17]");
 
-// セーブ往復（旧形式）
+// セーブ往復（Version 200 / save.json）
 string dir = Path.Combine(Path.GetTempPath(), "tbr-tests-" + Guid.NewGuid().ToString("N"));
 Directory.CreateDirectory(dir);
 try
@@ -61,12 +61,12 @@ try
     var random = new GameRandom();
     random.Seed(42);
     var saves = new SaveRepository(dir, io, random);
-    var evaluation = new Evaluation();
-    var ai = new EnemyAi(random, io) { Evaluation = evaluation };
+    var evaluation = new Evaluation { TotalBattles = 12 };
+    var ai = new EnemyAi(random, io) { Evaluation = evaluation, Streak = 3, MaxRate = 1500 };
 
     var save = new SaveState
     {
-        NamePadded = SaveRepository.PadName("tama"),
+        NamePadded = SaveRepository.PadName("たま"),
         Level = 15,
         Xp = 79452,
         StageProgress = 5,
@@ -76,28 +76,28 @@ try
         SkillLevel = 2,
         SkillPoints = 6587,
         UnlockKey = 77232826,
+        TotalDamageDealt = 9007199254740993UL,
     };
     save.ItemCounts[1] = 2;
-    save.PackItems();
+    save.AiDecide[0] = 4;
+    save.AiDecide[20] = 99;
     saves.Save(save, ai, evaluation);
 
-    byte[] lv = File.ReadAllBytes(Path.Combine(dir, "LV.tb"));
-    Eq("TheBattle", Encoding.ASCII.GetString(lv, 0, 9), "save header");
-    Eq("tama  ", Encoding.UTF8.GetString(lv, 11, 6), "save name field");
-    string numbersText = Encoding.ASCII.GetString(lv, 18, lv.Length - 18);
-    long[] numbers = SaveRepository.ParseNumbers(numbersText);
-    Eq(15L, numbers[0], "save level");
-    Eq(79452L, numbers[1], "save xp");
-    Eq(130L, numbers[38], "save version");
-    Eq(77232826L, numbers[39], "save unlock key");
+    string savePath = Path.Combine(dir, SaveRepository.FileName);
+    Check(File.Exists(savePath), "save.json exists");
+    Check(!File.Exists(Path.Combine(dir, "LV.tb")), "LV.tb is not created");
+    Check(!File.Exists(Path.Combine(dir, "LV2.tb")), "LV2.tb is not created");
 
-    string mirrorText = File.ReadAllText(Path.Combine(dir, "LV2.tb"), Encoding.ASCII);
-    long[] mirror = SaveRepository.ParseNumbers(mirrorText);
-    bool mirrorOk = true;
-    for (int i = 0; i < 66; i++)
-        if ((mirror[i] ^ 77232826L) != numbers[i]) mirrorOk = false;
-    Check(mirrorOk, "LV2 xor mirror");
-    Eq(0L, mirror[39], "LV2 unlock key position is 0");
+    string json = File.ReadAllText(savePath);
+    Check(json.Contains("たま"), "save name is readable UTF-8 JSON");
+    using JsonDocument document = JsonDocument.Parse(json);
+    JsonElement root = document.RootElement;
+    Eq(200, root.GetProperty("version").GetInt32(), "save version");
+    Eq("たま", root.GetProperty("name").GetString(), "save name");
+    Eq(15, root.GetProperty("level").GetInt32(), "save level");
+    Eq(2, root.GetProperty("itemCounts")[1].GetInt32(), "save item count");
+    Eq(77232826u, root.GetProperty("unlockKey").GetUInt32(), "save unlock key");
+    Eq(12, root.GetProperty("totalBattles").GetInt32(), "save total battles");
 
     // 読み戻し
     var evaluation2 = new Evaluation();
@@ -107,7 +107,44 @@ try
     Eq(79452, loaded.Xp, "load xp");
     Eq(2, loaded.Skill, "load skill");
     Eq(2, loaded.ItemCounts[1], "load item count");
-    Eq("tama", loaded.Name, "load name");
+    Eq("たま", loaded.Name, "load name");
+    Eq(12, loaded.TotalBattles, "load total battles");
+    Eq(9007199254740993UL, loaded.TotalDamageDealt, "load total damage exactly");
+    Eq(4, loaded.AiDecide[0], "load AI decide");
+    Eq(0, loaded.AiDecide[20], "AI decide [20] resets on load");
+    Eq(3, ai2.Streak, "load AI streak");
+    Eq(1500, ai2.MaxRate, "load AI max rate");
+    Eq(0x0001000100010001UL, ai2.LogAi[0, 0], "load AI log");
+
+    // 旧バージョンのJSONはリセットされる
+    File.WriteAllText(savePath, json.Replace("\"version\": 200", "\"version\": 199"));
+    bool oldVersionReset = false;
+    try { saves.Load(ai2, evaluation2); }
+    catch (GameExitException) { oldVersionReset = true; }
+    Check(oldVersionReset, "old version save exits for reset");
+    Check(!File.Exists(savePath), "old version save is deleted");
+
+    // 壊れたJSONもリセットされる
+    File.WriteAllText(savePath, "{");
+    bool corruptReset = false;
+    try { saves.Load(ai2, evaluation2); }
+    catch (GameExitException) { corruptReset = true; }
+    Check(corruptReset, "corrupt JSON exits for reset");
+    Check(!File.Exists(savePath), "corrupt JSON is deleted");
+
+    // 旧形式ファイルがあっても読まず、save.jsonを新規作成する
+    string legacyPath = Path.Combine(dir, "LV.tb");
+    File.WriteAllText(legacyPath, "TheBattle  legacy");
+    var newIo = new ConsoleIo(new StringReader("new\n1\n"), new StringWriter(), useColor: false, useDelay: false);
+    var newSaves = new SaveRepository(dir, newIo, random);
+    var newEvaluation = new Evaluation();
+    var newAi = new EnemyAi(random, newIo) { Evaluation = newEvaluation };
+    SaveState created = newSaves.Load(newAi, newEvaluation);
+    Check(created.IsNew, "legacy save is ignored");
+    Eq("new", created.Name, "new save name");
+    Check(File.Exists(savePath), "new save.json is created");
+    Check(File.Exists(legacyPath), "legacy save file is left untouched");
+    Eq(0x0001000100010001UL, newAi.LogAi[0, 0], "new AI log is initialized");
 }
 finally
 {

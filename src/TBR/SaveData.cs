@@ -1,17 +1,16 @@
-using System.Globalization;
 using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 
 namespace TBR;
 
 /// <summary>
-/// 旧セーブ形式 LV.tb / LV2.tb と互換の読み書き。
-/// LV.tb: "TheBattle  " + 名前6バイト + " " + 数値66個（空白区切り、改行なし）
-/// LV2.tb: 数値66個を unlock_key で XOR したもの（各値の後に空白）
+/// Version 200 のセーブデータ。旧形式（LV.tb / LV2.tb）とは互換性を持たず、
+/// カレントディレクトリの save.json に JSON で保存する。
 /// </summary>
 public sealed class SaveState
 {
-    public const int Version = 130;
-    public const int NumberCount = 66;
+    public const int Version = 200;
 
     public string NamePadded { get; set; } = "      ";
     public string Name => NamePadded.TrimEnd(' ');
@@ -33,7 +32,6 @@ public sealed class SaveState
     public int Dominated { get; set; }
     public int[] SkillXp { get; } = new int[3];
     public int[] SkillLv { get; } = new int[3];
-    public int OldVersion { get; set; } = Version;
     public uint UnlockKey { get; set; }
     public ulong FirstCont { get; set; } = 0x0001000100010001UL;
     public ulong TotalDamageDealt { get; set; }
@@ -65,70 +63,22 @@ public sealed class SaveState
         }
         ItemPacked = item;
     }
-
-    public long[] ToNumbers(EnemyAi ai, Evaluation evaluation)
-    {
-        var n = new long[NumberCount];
-        n[0] = Level; n[1] = Xp; n[2] = StageProgress; n[3] = Points;
-        n[4] = ItemPacked; n[5] = Stage; n[6] = Skill; n[7] = SkillLevel; n[8] = SkillPoints;
-        int index = 9;
-        for (int a = 0; a < 4; a++)
-            for (int b = 0; b < 4; b++)
-                n[index++] = unchecked((long)ai.LogAi[a, b]);
-        n[25] = ai.Rate;
-        n[26] = Dislike;
-        n[27] = evaluation.TotalBattles;
-        n[28] = WinLose[0]; n[29] = WinLose[1];
-        n[30] = SRate; n[31] = Dominated;
-        for (int i = 0; i < 3; i++)
-        {
-            n[32 + i * 2] = SkillXp[i];
-            n[33 + i * 2] = SkillLv[i];
-        }
-        n[38] = Version;
-        n[39] = UnlockKey;
-        n[40] = unchecked((long)ai.FirstCont);
-        n[41] = unchecked((long)TotalDamageDealt);
-        n[42] = ai.Streak;
-        n[43] = ai.MaxRate;
-        n[44] = Unlocked ? 1 : 0;
-        for (int i = 0; i < 21; i++) n[45 + i] = AiDecide[i];
-        return n;
-    }
-
-    public void FromNumbers(long[] n)
-    {
-        Level = (int)n[0]; Xp = (int)n[1]; StageProgress = (int)n[2]; Points = (int)n[3];
-        ItemPacked = n[4]; Stage = (int)n[5]; Skill = (int)n[6];
-        SkillLevel = (int)n[7]; SkillPoints = (int)n[8];
-        int index = 9;
-        for (int a = 0; a < 4; a++)
-            for (int b = 0; b < 4; b++)
-                LogAi[a, b] = unchecked((ulong)n[index++]);
-        Rate = (int)n[25]; Dislike = (int)n[26]; TotalBattles = (int)n[27];
-        WinLose[0] = (int)n[28]; WinLose[1] = (int)n[29];
-        SRate = (int)n[30]; Dominated = (int)n[31];
-        for (int i = 0; i < 3; i++)
-        {
-            SkillXp[i] = (int)n[32 + i * 2];
-            SkillLv[i] = (int)n[33 + i * 2];
-        }
-        OldVersion = (int)n[38];
-        UnlockKey = unchecked((uint)n[39]);
-        FirstCont = unchecked((ulong)n[40]);
-        TotalDamageDealt = unchecked((ulong)n[41]);
-        Streak = (int)n[42];
-        MaxRate = (int)n[43];
-        Unlocked = n[44] == 1;
-        // 旧 load.c は20件だけ読むため、21件目は毎回0に戻る仕様を保持する
-        for (int i = 0; i < 20; i++) AiDecide[i] = (int)n[45 + i];
-        AiDecide[20] = 0;
-        UnpackItems();
-    }
 }
 
 public sealed class SaveRepository
 {
+    public const string FileName = "save.json";
+
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        PropertyNameCaseInsensitive = true,
+        WriteIndented = true,
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        AllowTrailingCommas = true,
+        ReadCommentHandling = JsonCommentHandling.Skip,
+    };
+
     private readonly string _directory;
     private readonly ConsoleIo _io;
     private readonly GameRandom _random;
@@ -140,15 +90,18 @@ public sealed class SaveRepository
         _random = random;
     }
 
-    private string LvPath => Path.Combine(_directory, "LV.tb");
-    private string Lv2Path => Path.Combine(_directory, "LV2.tb");
+    private string SavePath => Path.Combine(_directory, FileName);
+    private string TempPath => SavePath + ".tmp";
     private string ErrorLogPath => Path.Combine(_directory, "ErrorLog.txt");
 
     public void ErrorOutput(string message)
     {
         _io.WriteLine($"\aError: {message}\n");
         try { File.AppendAllText(ErrorLogPath, $"Error: {message}\n\n"); }
-        catch (IOException) { _io.WriteLine("Error: Log output failed"); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _io.WriteLine("Error: Log output failed");
+        }
         _io.StartWait();
     }
 
@@ -156,167 +109,164 @@ public sealed class SaveRepository
     {
         _io.WriteLine($"Error Num: {ex.HResult}");
         ErrorOutput(ex.Message);
-        _io.StartWait();
         throw new GameExitException(-1);
     }
 
-    /// <summary>旧 data_check() + loadGameData()。初期化が必要なら名前入力から行う。</summary>
+    /// <summary>
+    /// save.json を読み込む。無ければ名前入力から初期化する。
+    /// 旧形式の LV.tb / LV2.tb は読まない。
+    /// </summary>
     public SaveState Load(EnemyAi ai, Evaluation evaluation)
     {
         var state = new SaveState();
         _io.WriteLine("セーブデータのチェックをします。");
         _io.Delay(300);
-        byte[] existing;
-        try
-        {
-            if (!File.Exists(LvPath)) File.WriteAllBytes(LvPath, Array.Empty<byte>());
-            existing = File.ReadAllBytes(LvPath);
-        }
-        catch (IOException ex) { FileError(ex); throw; }
 
-        string header = existing.Length >= 9 ? Encoding.ASCII.GetString(existing, 0, 9) : "";
-        if (header == "TheBattle")
+        if (!File.Exists(SavePath))
         {
-            _io.WriteLine("セーブデータが見つかりました。");
+            InitializeNewSave(state, ai, evaluation);
         }
         else
         {
-            _io.Write("\aセーブデータが無い可能性があります。\nセーブデータを初期化します。");
-            state.IsNew = true;
-            ai.IsNew = true;
-            while (true)
-            {
-                _io.WriteLine("キャラクターの名前は何ですか？ 6文字以内で入力してください。(全角3文字)");
-                string? name = _io.ReadLine() ?? "";
-                if (Encoding.UTF8.GetByteCount(name) <= 6)
-                {
-                    state.NamePadded = PadName(name);
-                    break;
-                }
-            }
-            state.UnlockKey = (uint)(_random.Next(0x7ffffffe) + 1);
-            state.OldVersion = SaveState.Version;
-            _io.StartWait();
-            Save(state, ai, evaluation);
+            _io.WriteLine("セーブデータが見つかりました。");
         }
 
-        long[] numbers;
-        try
-        {
-            byte[] bytes = File.ReadAllBytes(LvPath);
-            state.NamePadded = bytes.Length >= 17
-                ? Encoding.UTF8.GetString(bytes, 11, 6)
-                : PadName("");
-            string text = bytes.Length > 18 ? Encoding.ASCII.GetString(bytes, 18, bytes.Length - 18) : "";
-            numbers = ParseNumbers(text);
-        }
-        catch (IOException ex) { FileError(ex); throw; }
-
-        state.FromNumbers(numbers);
-        ai.LoadFrom(state);
-        evaluation.TotalBattles = state.TotalBattles;
-
-        if (state.OldVersion < 110)
+        SaveFile data = ReadSaveFile();
+        if (data.Version < SaveState.Version)
         {
             _io.WriteLine("\nゲームのバージョンが新しくなりました\n");
             _io.WriteLine("データをリセットします");
-            DeleteSaveFiles();
+            DeleteSaveFile();
             _io.StartWait();
             throw new GameExitException(1);
         }
-        if (state.OldVersion > SaveState.Version)
+        if (data.Version > SaveState.Version)
         {
             _io.SetColor(GameColor.Red);
             _io.WriteLine("\a\nセーブデータとゲームデータのバージョンが違います");
             _io.WriteLine("互換性が確認できないためゲームの起動を中止します");
-            ErrorOutput("Unavailable game version");
-            _io.StartWait();
             _io.SetColor(GameColor.Clear);
+            ErrorOutput("Unavailable game version");
             throw new GameExitException(1);
+        }
+        if (!IsValid(data))
+        {
+            ResetCorruptSave();
         }
 
-        int errors = VerifyMirror(numbers, state.UnlockKey);
-        if (errors > 0)
-        {
-            _io.WriteLine($"エラー数:{errors}\n");
-            _io.WriteLine("エラーが発生したためデータをリセットします");
-            DeleteSaveFiles();
-            _io.StartWait();
-            throw new GameExitException(1);
-        }
+        Apply(data, state);
+        ai.LoadFrom(state);
+        evaluation.TotalBattles = state.TotalBattles;
         return state;
     }
 
-    private int VerifyMirror(long[] numbers, uint unlockKey)
+    private void InitializeNewSave(SaveState state, EnemyAi ai, Evaluation evaluation)
     {
-        _io.WriteLine("データの整合性を確認します…");
-        int errors = 0;
-        if (unlockKey == 0)
+        _io.Write("\aセーブデータが無い可能性があります。\nセーブデータを初期化します。");
+        state.IsNew = true;
+        ai.IsNew = true;
+        while (true)
         {
-            ErrorOutput("Unknown cipher key");
-            errors++;
-        }
-        long[] mirror;
-        try
-        {
-            if (!File.Exists(Lv2Path)) File.WriteAllBytes(Lv2Path, Array.Empty<byte>());
-            mirror = ParseNumbers(File.ReadAllText(Lv2Path, Encoding.ASCII));
-        }
-        catch (IOException ex) { FileError(ex); throw; }
-        for (int i = 0; i < numbers.Length; i++)
-        {
-            long expected = i < mirror.Length ? mirror[i] ^ unlockKey : 0;
-            if (numbers[i] != expected)
+            _io.WriteLine("キャラクターの名前は何ですか？ 6文字以内で入力してください。(全角3文字)");
+            string name = _io.ReadLine() ?? "";
+            if (Encoding.UTF8.GetByteCount(name) <= 6)
             {
-                ErrorOutput("Mismatch data");
-                errors++;
+                state.NamePadded = PadName(name);
+                break;
             }
         }
-        return errors;
+        state.UnlockKey = (uint)(_random.Next(0x7ffffffe) + 1);
+        _io.StartWait();
+        Save(state, ai, evaluation);
+    }
+
+    private SaveFile ReadSaveFile()
+    {
+        try
+        {
+            string json = File.ReadAllText(SavePath, Encoding.UTF8);
+            SaveFile? data = JsonSerializer.Deserialize<SaveFile>(json, JsonOptions);
+            if (data is null) ResetCorruptSave();
+            return data!;
+        }
+        catch (JsonException)
+        {
+            ResetCorruptSave();
+            throw; // ResetCorruptSave は必ず例外を投げる
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            FileError(ex);
+            throw; // FileError は必ず例外を投げる
+        }
+    }
+
+    private void ResetCorruptSave()
+    {
+        _io.WriteLine("セーブデータが壊れているためデータをリセットします");
+        DeleteSaveFile();
+        _io.StartWait();
+        throw new GameExitException(1);
     }
 
     public void Save(SaveState state, EnemyAi ai, Evaluation evaluation)
     {
         ai.CalculateRate();
-        long[] numbers = state.ToNumbers(ai, evaluation);
-        int errors = 0;
+        state.PackItems();
+
+        // アイテム数は旧形式と同じく3bit詰め込み後の値に正規化して保存する
+        var normalizedItems = new SaveState { ItemPacked = state.ItemPacked };
+        normalizedItems.UnpackItems();
+
+        var data = new SaveFile
+        {
+            Version = SaveState.Version,
+            Name = state.Name,
+            Level = state.Level,
+            Xp = state.Xp,
+            StageProgress = state.StageProgress,
+            Points = state.Points,
+            ItemCounts = normalizedItems.ItemCounts,
+            Stage = state.Stage,
+            Skill = state.Skill,
+            SkillLevel = state.SkillLevel,
+            SkillPoints = state.SkillPoints,
+            AiLog = ToJaggedArray(ai.LogAi),
+            AiRate = ai.Rate,
+            Dislike = state.Dislike,
+            TotalBattles = evaluation.TotalBattles,
+            WinLose = (int[])state.WinLose.Clone(),
+            SRate = state.SRate,
+            Dominated = state.Dominated,
+            SkillXp = (int[])state.SkillXp.Clone(),
+            SkillLv = (int[])state.SkillLv.Clone(),
+            UnlockKey = state.UnlockKey,
+            AiFirstCont = ai.FirstCont,
+            TotalDamageDealt = state.TotalDamageDealt,
+            AiStreak = ai.Streak,
+            AiMaxRate = ai.MaxRate,
+            Unlocked = state.Unlocked,
+            AiDecide = (int[])state.AiDecide.Clone(),
+        };
+
         try
         {
-            using (var stream = new FileStream(LvPath, FileMode.Create, FileAccess.Write))
-            {
-                byte[] head = Encoding.ASCII.GetBytes("TheBattle  ");
-                stream.Write(head, 0, head.Length);
-                byte[] nameBytes = NameBytes(state.NamePadded);
-                stream.Write(nameBytes, 0, nameBytes.Length);
-                byte[] body = Encoding.ASCII.GetBytes(
-                    " " + string.Join(" ", numbers.Select(n => n.ToString(CultureInfo.InvariantCulture))));
-                stream.Write(body, 0, body.Length);
-            }
-            _io.SetColor(GameColor.Red);
-            if (state.UnlockKey == 0)
-            {
-                ErrorOutput("Unknown cipher key");
-                errors++;
-            }
-            string mirror = string.Concat(numbers.Select(n =>
-                (n ^ state.UnlockKey).ToString(CultureInfo.InvariantCulture) + " "));
-            File.WriteAllText(Lv2Path, mirror, Encoding.ASCII);
+            string json = JsonSerializer.Serialize(data, JsonOptions);
+            File.WriteAllText(TempPath, json + "\n", Encoding.UTF8);
+            File.Move(TempPath, SavePath, overwrite: true);
         }
-        catch (IOException ex) { FileError(ex); }
-        _io.SetColor(GameColor.Clear);
-        if (errors > 0)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            _io.WriteLine("エラーが発生したためデータをリセットします");
-            DeleteSaveFiles();
-            _io.StartWait();
-            throw new GameExitException(1);
+            FileError(ex);
         }
     }
 
-    public void DeleteSaveFiles()
+    public void DeleteSaveFile()
     {
-        try { File.Delete(LvPath); } catch (IOException) { }
-        try { File.Delete(Lv2Path); } catch (IOException) { }
+        try { File.Delete(SavePath); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        try { File.Delete(TempPath); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 
     public static string PadName(string name)
@@ -326,23 +276,97 @@ public sealed class SaveRepository
         return Encoding.UTF8.GetString(bytes).PadRight(6 - (bytes.Length - Encoding.UTF8.GetString(bytes).Length), ' ');
     }
 
-    private static byte[] NameBytes(string padded)
+    private static bool IsValid(SaveFile data)
     {
-        byte[] bytes = Encoding.UTF8.GetBytes(padded);
-        var result = new byte[6];
-        Array.Fill(result, (byte)' ');
-        Array.Copy(bytes, result, Math.Min(6, bytes.Length));
+        return data.Name is not null
+            && Encoding.UTF8.GetByteCount(data.Name) <= 6
+            && data.UnlockKey != 0
+            && data.ItemCounts is { Length: 18 }
+            && data.ItemCounts.All(count => count is >= 0 and <= 7)
+            && data.AiLog is { Length: 4 }
+            && data.AiLog.All(row => row is { Length: 4 })
+            && data.WinLose is { Length: 2 }
+            && data.SkillXp is { Length: 3 }
+            && data.SkillLv is { Length: 3 }
+            && data.AiDecide is { Length: 21 };
+    }
+
+    private static void Apply(SaveFile data, SaveState state)
+    {
+        state.NamePadded = PadName(data.Name);
+        state.Level = data.Level;
+        state.Xp = data.Xp;
+        state.StageProgress = data.StageProgress;
+        state.Points = data.Points;
+        Array.Copy(data.ItemCounts, state.ItemCounts, state.ItemCounts.Length);
+        state.PackItems();
+        state.Stage = data.Stage;
+        state.Skill = data.Skill;
+        state.SkillLevel = data.SkillLevel;
+        state.SkillPoints = data.SkillPoints;
+        for (int a = 0; a < 4; a++)
+            for (int b = 0; b < 4; b++)
+                state.LogAi[a, b] = data.AiLog[a][b];
+        state.Rate = data.AiRate;
+        state.Dislike = data.Dislike;
+        state.TotalBattles = data.TotalBattles;
+        Array.Copy(data.WinLose, state.WinLose, state.WinLose.Length);
+        state.SRate = data.SRate;
+        state.Dominated = data.Dominated;
+        Array.Copy(data.SkillXp, state.SkillXp, state.SkillXp.Length);
+        Array.Copy(data.SkillLv, state.SkillLv, state.SkillLv.Length);
+        state.UnlockKey = data.UnlockKey;
+        state.FirstCont = data.AiFirstCont;
+        state.TotalDamageDealt = data.TotalDamageDealt;
+        state.Streak = data.AiStreak;
+        state.MaxRate = data.AiMaxRate;
+        state.Unlocked = data.Unlocked;
+        // 旧形式では21件目が毎回0に戻る仕様だったため、その挙動を維持する
+        Array.Copy(data.AiDecide, state.AiDecide, 20);
+        state.AiDecide[20] = 0;
+    }
+
+    private static ulong[][] ToJaggedArray(ulong[,] values)
+    {
+        var result = new ulong[4][];
+        for (int a = 0; a < 4; a++)
+        {
+            result[a] = new ulong[4];
+            for (int b = 0; b < 4; b++)
+                result[a][b] = values[a, b];
+        }
         return result;
     }
 
-    public static long[] ParseNumbers(string text)
+    /// <summary>save.json のスキーマ。プロパティ名は camelCase で出力される。</summary>
+    private sealed class SaveFile
     {
-        var result = new long[SaveState.NumberCount];
-        string[] parts = text.Split(new[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
-        for (int i = 0; i < Math.Min(parts.Length, result.Length); i++)
-        {
-            long.TryParse(parts[i], NumberStyles.Integer, CultureInfo.InvariantCulture, out result[i]);
-        }
-        return result;
+        public required int Version { get; set; }
+        public required string Name { get; set; }
+        public required int Level { get; set; }
+        public required int Xp { get; set; }
+        public required int StageProgress { get; set; }
+        public required int Points { get; set; }
+        public required int[] ItemCounts { get; set; }
+        public required int Stage { get; set; }
+        public required int Skill { get; set; }
+        public required int SkillLevel { get; set; }
+        public required int SkillPoints { get; set; }
+        public required ulong[][] AiLog { get; set; }
+        public required int AiRate { get; set; }
+        public required int Dislike { get; set; }
+        public required int TotalBattles { get; set; }
+        public required int[] WinLose { get; set; }
+        public required int SRate { get; set; }
+        public required int Dominated { get; set; }
+        public required int[] SkillXp { get; set; }
+        public required int[] SkillLv { get; set; }
+        public required uint UnlockKey { get; set; }
+        public required ulong AiFirstCont { get; set; }
+        public required ulong TotalDamageDealt { get; set; }
+        public required int AiStreak { get; set; }
+        public required int AiMaxRate { get; set; }
+        public required bool Unlocked { get; set; }
+        public required int[] AiDecide { get; set; }
     }
 }
